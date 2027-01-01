@@ -1,0 +1,25 @@
+#!/bin/sh
+# Run this from either the research project or the standalone source archive.
+set -eu
+cd "$(dirname "$0")/.."
+if ! command -v lake >/dev/null 2>&1 && [ -f "$HOME/.elan/env" ]; then
+  . "$HOME/.elan/env"
+fi
+
+case "$#:${1:-}" in
+  0:|1:--fresh) ;;
+  *) echo "usage: sh scripts/check-main.sh [--fresh]" >&2; exit 2 ;;
+esac
+lake --wfail build PCF.Main
+lake env lean -DwarningAsError=true scripts/MainAudit.lean
+if ! report=$(lake env lean -DwarningAsError=true scripts/MainStatements.lean); then
+  printf '%s\n' "$report" >&2
+  exit 1
+fi
+echo "Public theorem and literature statements checked."
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+if [ "$#" -eq 1 ]; then
+  lake env leanchecker --fresh -v PCF.Main
+else
+  lake env leanchecker -v PCF.Main
+fi

@@ -1,0 +1,130 @@
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+import PCF.Main
+
+/- Run in the full project or the standalone main-line source archive.
+The only application import must be the public entry point under test. -/
+set_option autoImplicit false
+set_option warningAsError true
+open Lean
+
+-- Record nested implications as well as outer binders. This detects a
+-- convergence hypothesis moved in front of the existential for the flow.
+private partial def signature (e : Expr) : List Name :=
+  match e with
+  | .forallE _ a t _ =>
+    let premise := match a with
+      | .forallE _ _ body _ => body.getAppFn.constName?.getD `quantified
+      | _ => a.getAppFn.constName?.getD `space
+    premise :: signature t
+  | .letE _ _ _ t _ | .lam _ _ t _ | .mdata _ t => signature t
+  | _ =>
+    if e.isAppOf `Exists then `Exists :: signature e.appArg!
+    else if e.isAppOf `And then `And ::
+      (e.getAppArgs[0]!.getAppFn.constName?.getD `unknown) :: signature e.appArg!
+    else [e.getAppFn.constName?.getD `unknown]
+
+private def verifyType (env : Environment) (name : Name) (expected : List Name) :
+    Elab.Command.CommandElabM Unit := do
+  let some info := env.checked.get.find? name | throwError "Missing {name}"
+  unless info.isTheorem && signature info.type == expected do
+    throwError "Review the statement of {name}. Current signature is {signature info.type}"
+
+run_cmd do
+  let env ← getEnv
+  let space := [`space, `TopologicalSpace, `CompactSpace, `T2Space, `ConnectedSpace,
+    `MeasurableSpace, `BorelSpace]
+  let metrics := [`ChartedSpace, `IsManifold, `Kahler.HermitianField, `Kahler.HermitianField,
+    `Kahler.HermitianField.IsKahler, `Kahler.HermitianField.IsKahler, `Nonempty]
+  let flow := [`Exists, `Exists, `And, `PCF.Flow.TangentFlow]
+  let limit := [`Kahler.ComplexCover.Form.ProperModulo, `Exists, `Exists, `PCF.Flow.TangentLimit]
+  let staticRefs := [`Kahler.ComplexCover.Form.DarvasPathBound,
+    `Kahler.ComplexCover.Form.BermanMinimum, `Kahler.ComplexCover.Form.BermanUniqueness]
+  verifyType env `PCF.Flow.manifold_global_and_limit
+    (space ++ [`Nat] ++ metrics ++ [`LT.lt, `PCF.Flow.GlobalReferences] ++
+      flow ++ [`PCF.Flow.LimitReferences] ++ limit)
+  verifyType env `PCF.Flow.manifold_curve_global_and_limit
+    (space ++ metrics ++ [`Kahler.ComplexCover.Potential.RiemannianHeat,
+      `Kahler.Schauder.Lunardi, `Kahler.Schauder.Lunardi, `Kahler.ComplexCover.Form.YauEquation] ++
+      flow ++ staticRefs ++ limit)
+  verifyType env `PCF.Flow.manifold_higher_global_and_limit
+    (space ++ [`Nat] ++ metrics ++ [`LE.le, `Kahler.ComplexCover.BallReference,
+      `Kahler.ComplexCover.Potential.RiemannianHeat, `Kahler.ComplexCover.LiYauReference,
+      `Kahler.DemaillyPoint, `Kahler.DemaillyC2, `Kahler.ComplexCover.LiSchoen,
+      `Kahler.Schauder.Lunardi, `Kahler.ComplexCover.Potential.NashSobolevAt,
+      `Kahler.ComplexCover.Potential.ChenHeReference, `Kahler.ComplexCover.Form.YauEquation,
+      `Kahler.ComplexCover.Form.YauEquation] ++ flow ++ staticRefs ++ limit)
+
+-- Check proof-term dependencies, including private definitions. An
+-- import alone does not witness use of a theorem in a proof.
+private def proofs (env : Environment) (root : Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo := #[root]
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some info := env.checked.get.find? n | continue
+    let some v := info.value? (allowOpaque := true) | continue
+    for d in v.getUsedConstants do
+      let owner := privateToUserName d
+      if (`PCF).isPrefixOf owner || (`Kahler).isPrefixOf owner then
+        unless seen.contains d do todo := todo.push d
+  return seen
+
+run_cmd do
+  let env ← getEnv
+  for (name,branch) in #[
+      (`PCF.Flow.manifold_curve_global_and_limit, `PCF.Flow.GlobalReferences.curve_iff),
+      (`PCF.Flow.manifold_higher_global_and_limit, `PCF.Flow.GlobalReferences.higher_iff)] do
+    let some info := env.checked.get.find? name | throwError "Missing {name}"
+    let some value := info.value? (allowOpaque := true) | throwError "Missing proof of {name}"
+    for n in #[branch, `PCF.Flow.manifold_global_and_limit] do
+      unless value.getUsedConstants.contains n do throwError "{name} no longer applies {n}"
+  let existence := proofs env `PCF.Flow.global_metric
+  for n in #[`PCF.Flow.GlobalReferences.global, `PCF.Flow.NormalizedChart.global,
+      `PCF.Flow.GlobalReferences.potentialEstimate, `PCF.Flow.CoverModel.Analysis.long_time] do
+    unless existence.contains n do throwError "Missing existence step {n}"
+  for n in #[`PCF.Flow.GlobalReferences.limit, `PCF.Flow.LimitReferences,
+      `PCF.Flow.NormalizedChart.original_convergence, `PCF.Flow.NormalizedChart.ProperEnergy,
+      `Kahler.ComplexCover.Form.ProperModulo, `Kahler.ComplexCover.Form.BermanMinimum.inClass,
+      `Kahler.ComplexCover.Form.BermanUniqueness.inClass] do
+    if existence.contains n then throwError "Existence now uses {n}"
+  let equation := proofs env `PCF.Flow.TangentFlow.curvatureAt
+  for n in #[`PCF.Flow.ScalarFlowAt.iff_pressure, `PCF.Flow.ScalarFlowAt.iff_curvature] do
+    unless equation.contains n do throwError "Missing velocity identity {n}"
+  let main := proofs env `PCF.Flow.manifold_global_and_limit
+  for n in #[`PCF.Flow.global_metric, `PCF.Flow.GlobalReferences.limit,
+      `PCF.Flow.UniqueMetricFlow.tangentFlow, `PCF.Flow.TangentFlow.limit,
+      `PCF.Flow.NormalizedChart.original_convergence, `PCF.Flow.CscKLimitOn.covariant] do
+    unless main.contains n do throwError "Missing main proof step {n}"
+  logInfo "Checked the dimension split, hypothesis order and proof dependencies."
+
+run_cmd do
+  let env ← getEnv
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let listing := (← IO.getEnv "PCF_MAIN_LIST") == some "1"
+  let mut count : Nat := 0
+  let mut files : Nat := 0
+  for n in env.header.moduleNames, data in env.header.moduleData do
+    if (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n ||
+        #[`PCF, `PCF.ToricFlow, `PCF.Regularity, `Kahler.Lieberman].contains n then
+      throwError "Unexpected main-line import {n}"
+    unless (`Kahler).isPrefixOf n || (`PCF).isPrefixOf n do continue
+    if (`Kahler).isPrefixOf n && data.imports.any (fun i => (`PCF).isPrefixOf i.module) then
+      throwError "Shared module {n} imports PCF"
+    if listing then IO.println s!"SOURCE {n}"
+    files := files + 1
+    for decl in data.constants do
+      if let .axiomInfo _ := decl then throwError "Local axiom {decl.name}"
+      for ax in ← collectAxioms decl.name do
+        unless allowed.contains ax do throwError "{decl.name} depends on {ax}"
+      if decl.isTheorem then count := count + 1
+  if count == 0 then throwError "Empty project audit"
+  logInfo m!"PCF.Main audit passed ({files} project modules, {count} theorem declarations including generated lemmas)."
+
+#print axioms PCF.Flow.TangentFlow.curvatureAt
+#print axioms PCF.Flow.manifold_global_and_limit
+#print axioms PCF.Flow.manifold_curve_global_and_limit
+#print axioms PCF.Flow.manifold_higher_global_and_limit
