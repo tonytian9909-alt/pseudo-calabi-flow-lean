@@ -32,7 +32,7 @@ fi
 
 if [ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Init.olean ]; then
   echo "Fetching the pinned dependencies and mathlib cache..."
-  lake exe cache get
+  lake exe cache get PCF PCF.Projection LCMA
 fi
 echo "Building the libraries and checking theorem statements and proof dependencies..."
 sh scripts/check-main.sh "$@"

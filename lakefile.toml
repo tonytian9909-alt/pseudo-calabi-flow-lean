@@ -23,3 +23,7 @@ name = "LCMA"
 
 [[lean_lib]]
 name = "PCF"
+
+[[lean_lib]]
+name = "ProofAudit"
+srcDir = "scripts"

@@ -1,34 +1,36 @@
-# 到 cscK 轨道的最近点投影
+# Nearest-point projection onto the cscK orbit
 
-给定紧连通正复维 Kähler 流形上的光滑 cscK 背景 $\omega$。在 Aubin–Mabuchi 能量为零的光滑势切片 $\mathcal H_0$ 中，令 $\mathcal E_0$ 为背景度量在 $\mathrm{Aut}_0(X)$ 下的归一化拉回轨道。[投影入口](../../Projection.lean)实现 [Chen–Zheng §7.2](https://arxiv.org/pdf/1004.2663v3#page=33) 的构造。投影的目标是 $\mathcal E_0$，距离是移动概率体积下的 Mabuchi $d_2$。properness 则使用 $d_1$。
+Let $\omega$ be a smooth cscK metric on a compact connected Kähler manifold of positive complex dimension. Write $\mathcal H_0$ for the slice of smooth potentials with zero Aubin–Mabuchi energy. The normalized pullbacks of $\omega$ by $\mathrm{Aut}_0(X)$ form an orbit $\mathcal E_0\subset\mathcal H_0$. The [projection theorem](../../Projection.lean) formalizes the construction in [Chen–Zheng, §7.2](https://arxiv.org/pdf/1004.2663v3#page=33). Projection uses the Mabuchi distance $d_2$ with moving probability volume. Properness uses $d_1$.
 
 $$
 \Pi u=\underset{\rho\in\mathcal E_0}{\operatorname{argmin}}\ d_2(u,\rho).
 $$
 
-## 构造与连续性
+For fixed coefficient matrices and potentials, the [volume convention of Chen–Zheng](../../../Kahler/PathDistance/MabuchiVolumeUnit.lean) multiplies the top power by $2^{-n}$. With $V$ the unscaled mass, the paper's distance is $\sqrt{2^{-n}V}\,d_2$. This [positive common factor](../../../Kahler/PathDistance/MabuchiNearest.lean) preserves all nearest-point comparisons. The normalized energy slice also stays the same.
 
-1. [存在性](ManifoldOrbit.lean)只要比较 $d_2(u,\rho)\le d_2(u,0)$ 的点。它们满足 $d_1(0,\rho)\le 2d_2(0,u)$。用[静止解紧性](CriticalCompact.lean)和同类 cscK 唯一性构造有界轨道的紧覆盖。存在性无需测地线外引。
-2. [唯一性](ManifoldOrbitUnique.lean)用轨道测地线及中点比较推出 $d_2(u,\Pi u)^2+d_2(\Pi u,y)^2\le d_2(u,y)^2$，其中 $y$ 是任意轨道点。最近势唯一，提升可以随稳定子改变。
-3. [最近点的变化](../../../Kahler/PathDistance/NearestVariation.lean)独立于流。令 $e=d_2(u,v)$、$a=d_2(u,\Pi u)$，则 $|a-d_2(v,\Pi v)|\le e$ 且 $d_2(\Pi u,\Pi v)^2\le4e(a+e)$。结合有界轨道紧性，[投影](../../../Kahler/PathDistance/OrbitRetraction.lean)将 $d_2$ 收敛送到一致收敛，固定点集恰是 $\mathcal E_0$。这也给出 $\Pi^2=\Pi$。
+## Existence, uniqueness and continuity
 
-## 在同一提升下重心化
+1. [Existence](ManifoldOrbit.lean) only requires competitors with $d_2(u,\rho)\le d_2(u,0)$. They satisfy $d_1(0,\rho)\le 2d_2(0,u)$. [Compactness of stationary solutions](CriticalCompact.lean) and uniqueness of cscK metrics modulo automorphisms give a compact cover of bounded orbit balls. This step requires no geodesic comparison.
+2. [Uniqueness](ManifoldOrbitUnique.lean) follows from orbit geodesics and a midpoint inequality. For every $y\in\mathcal E_0$ the proof gives $d_2(u,\Pi u)^2+d_2(\Pi u,y)^2\le d_2(u,y)^2$. The nearest potential is unique. Lifts can differ by an element of the stabilizer.
+3. [Variation of the nearest point](../../../Kahler/PathDistance/NearestVariation.lean) is independent of the flow. For $e=d_2(u,v)$ and $a=d_2(u,\Pi u)$, one has $|a-d_2(v,\Pi v)|\le e$ and $d_2(\Pi u,\Pi v)^2\le 4e(a+e)$. Compactness of bounded orbit balls then shows that [the projection](../../../Kahler/PathDistance/OrbitRetraction.lean) sends $d_2$ convergence to uniform convergence. Its fixed points form exactly $\mathcal E_0$, and $\Pi^2=\Pi$.
 
-选 $\sigma^*\omega=\omega_{\Pi u}$ 并令 $w=(u-\Pi u)\circ\sigma^{-1}$。[拉回等距](../../../Kahler/PathDistance/MabuchiIsometry.lean)和[轨道上竞争点的搬运](../../../Kahler/PathDistance/OrbitRecenter.lean)给出 $\Pi w=0$ 与 $d_2(w,0)=d_2(u,\Pi u)$。[相对能量](../../../Kahler/PathDistance/ProjectionLift.lean)同时给出 $E(w)=0$，再用 cscK 极小性得到 $\mathcal K(w)=\mathcal K(u)$。
+## Recentering with one lift
 
-| 原文 | Lean 声明 | 量词和用途 |
+Choose $\sigma$ with $\sigma^*\omega=\omega_{\Pi u}$ and set $w=(u-\Pi u)\circ\sigma^{-1}$. The [pullback isometry](../../../Kahler/PathDistance/MabuchiIsometry.lean) and [transport of orbit competitors](../../../Kahler/PathDistance/OrbitRecenter.lean) give $\Pi w=0$ and $d_2(w,0)=d_2(u,\Pi u)$. The [relative energy identity](../../../Kahler/PathDistance/ProjectionLift.lean) gives $E(w)=0$. Minimality of cscK metrics then gives $\mathcal K(w)=\mathcal K(u)$.
+
+| Chen–Zheng | Lean declaration | Scope and parameter order |
 | --- | --- | --- |
-| §7.2 | `manifoldProjection`、`manifold_projection_retraction` | 在整个光滑切片上构造连续投影 |
-| 引理 7.4–7.5 | `manifold_projection_bounds` | 先给半径和阶数，再选势与群元界，最后给目标和指数。取 $k=3$ 得原文的阶数 |
-| 引理 7.6 | `manifold_recenter` | 任意提升均保持 K 能量，不要求最近性 |
-| 引理 7.7 | `manifold_projection_window` | 固定密度界、正等待时间、阶数和容差后，选取统一的低能量阈值。对后半窗目标和同一个提升，得到全部 $0\le\alpha\le1$ 的 $C^{k,\alpha}$ 界。重启用 $k=2$ |
+| [§7.2](https://arxiv.org/pdf/1004.2663v3#page=33) | `manifoldProjection`, `manifold_projection_retraction` | A continuous projection on the entire smooth energy slice. |
+| [Lemmas 7.4–7.5](https://arxiv.org/pdf/1004.2663v3#page=34) | `manifold_projection_bounds` | For fixed $R,k$, choose $C,L$ before $u,\varepsilon,\alpha$. If $\lVert u\rVert_\infty\le\varepsilon\le R$, then $d_2(0,\Pi u)\le\varepsilon$, the local $C^{k,\alpha}$ bound is $C\varepsilon$ and the group distance is at most $L$. Taking $k=3$ recovers the order in the paper. |
+| [Lemma 7.6](https://arxiv.org/pdf/1004.2663v3#page=34) | [`manifold_recenter`](ManifoldRecenter.lean) | Every lift of a normalized orbit point preserves K-energy under recentering. No nearest-point hypothesis is needed. |
+| [Lemma 7.7](https://arxiv.org/pdf/1004.2663v3#page=35) | `manifold_projection_window` | Fix the log density bound, positive waiting time, derivative order and tolerance. One threshold works for all projections and times in the second half of the window at which the energy is below that threshold. At a chosen time, the same lift gives all $C^{k,\alpha}$ bounds for $0\le\alpha\le1$. Take $k=2$ for restarting. |
 
-## 额外的文献前提
+## Additional literature hypotheses
 
-[测地线输入](../../../Kahler/PathDistance/MabuchiReferences.lean)仅用于构造唯一投影。[主定理](../../Main.lean)独立使用固定坐标的稳定性。下列各项都没有把投影本身作为假设。
+[Three geodesic hypotheses](../../../Kahler/PathDistance/MabuchiReferences.lean) enter the proof of uniqueness. The [main flow theorem](../../Main.lean) uses stability in fixed coordinates, independently of this projection. None of the three hypotheses presupposes a projection.
 
-- [Mabuchi](https://ir.library.osaka-u.ac.jp/repo/ouka/all/7518/ojm24_02_01.pdf) 给出同一轨道上的水平测地线。
-- [Chen](https://arxiv.org/abs/math/0007057) 给出光滑测地线的长度极小性。
-- [Darvas–Lu](https://arxiv.org/abs/1810.04661) 给出 $p=2$ 的距离线段比较。
+- [Mabuchi](https://ir.library.osaka-u.ac.jp/repo/ouka/all/7518/ojm24_02_01.pdf#page=21) supplies horizontal geodesics within one orbit.
+- [Chen](https://arxiv.org/pdf/math/0007057#page=19) supplies length minimality for smooth geodesics.
+- [Darvas–Lu](https://arxiv.org/pdf/1810.04661v4#page=3) supplies the distance comparison along metric segments at $p=2$.
 
-`import PCF.Projection` 即可使用。运行 `sh scripts/check-main.sh` 同时检查两个独立入口。[投影审计](../../../scripts/CheckProjection.lean)检查具体证明依赖、隔离性和公理。
+The [literature review](../../LimitInputs.md) explains the normalization and use of each result. Import `PCF.Projection` to access the theorems. Run `sh scripts/check-main.sh` from the repository root to check both the main and projection branches. The [projection audit](../../../scripts/CheckProjection.lean) checks proof dependencies, separation of the two branches and allowed axioms.

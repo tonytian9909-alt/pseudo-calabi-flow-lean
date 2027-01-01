@@ -1,12 +1,11 @@
-import Lean.Util.CollectAxioms
-import Lean.Elab.Command
+import ProofAudit
 import PCF.Main
 
 /- Run in the full project or the standalone main-line source archive.
 The only application import must be the public entry point under test. -/
 set_option autoImplicit false
 set_option warningAsError true
-open Lean
+open Lean ProofAudit
 
 -- Record nested implications as well as outer binders. This detects a
 -- convergence hypothesis moved in front of the existential for the flow.
@@ -75,26 +74,6 @@ run_cmd do
               throwError "{name} changed the unit-volume background"
           else unless cond.getAppArgs.any original do
             throwError "{name} no longer asks for {head} on the background metric"
-
--- Check proof-term dependencies, including private definitions. An
--- import alone does not witness use of a theorem in a proof.
-private def proofs (env : Environment) (root : Name) : NameSet := Id.run do
-  let mut seen : NameSet := {}
-  let mut todo := #[root]
-  while !todo.isEmpty do
-    let n := todo.back!
-    todo := todo.pop
-    if seen.contains n then continue
-    seen := seen.insert n
-    let some info := env.checked.get.find? n | continue
-    let some v := info.value? (allowOpaque := true) | continue
-    for d in v.getUsedConstants do
-      let owner := privateToUserName d
-      if (`PCF).isPrefixOf owner || (`LCMA).isPrefixOf owner || (`Kahler).isPrefixOf owner then
-        unless seen.contains d do todo := todo.push d
-      else
-        seen := seen.insert d
-  return seen
 
 run_cmd do
   let env ← getEnv
@@ -192,39 +171,9 @@ run_cmd do
     unless main.contains n do throwError "Missing main proof step {n}"
   logInfo "Checked the dimension split, hypothesis order and proof dependencies."
 
-run_cmd do
-  let env ← getEnv
-  let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  let listing := (← IO.getEnv "PCF_MAIN_LIST") == some "1"
-  let mut count : Nat := 0
-  let mut files : Nat := 0
-  for n in env.header.moduleNames, data in env.header.moduleData do
-    if (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n ||
-        #[`PCF, `PCF.ToricFlow, `PCF.Regularity, `Kahler.Lieberman].contains n then
-      throwError "Unexpected main-line import {n}"
-    if n == `PCF.Projection || (`PCF.Stability.Projection).isPrefixOf n ||
-        n == `Kahler.PathDistance.MabuchiReferences then
-      throwError "Orbit projection entered the main import closure via {n}"
-    unless (`Kahler).isPrefixOf n || (`LCMA).isPrefixOf n || (`PCF).isPrefixOf n do continue
-    for i in data.imports do
-      if (`Kahler).isPrefixOf n &&
-          ((`LCMA).isPrefixOf i.module || (`PCF).isPrefixOf i.module) then
-        throwError "Shared geometry {n} imports {i.module}"
-      if (`LCMA).isPrefixOf n && (`PCF).isPrefixOf i.module then
-        throwError "Elliptic theory {n} imports {i.module}"
-      if ((`PCF.W1pEstimate.Static).isPrefixOf n || n == `PCF.W1pEstimate.Modulus) &&
-          (`PCF).isPrefixOf i.module && !(`PCF.W1pEstimate.Static).isPrefixOf i.module &&
-          i.module != `PCF.W1pEstimate.Modulus then
-        throwError "Static calculation {n} imports {i.module}"
-    if listing then IO.println s!"SOURCE {n}"
-    files := files + 1
-    for decl in data.constants do
-      if let .axiomInfo _ := decl then throwError "Local axiom {decl.name}"
-      for ax in ← collectAxioms decl.name do
-        unless allowed.contains ax do throwError "{decl.name} depends on {ax}"
-      if decl.isTheorem then count := count + 1
-  if count == 0 then throwError "Empty project audit"
-  logInfo m!"PCF.Main audit passed ({files} project modules, {count} theorem declarations including generated lemmas)."
+run_cmd checkClosure `PCF.Main fun n =>
+  #[`PCF, `PCF.Regularity, `Kahler.Lieberman, `PCF.Projection, `Kahler.PathDistance.MabuchiReferences].contains n ||
+    (`PCF.Stability.Projection).isPrefixOf n
 
 #print axioms PCF.Flow.TangentFlow.potential_iff
 #print axioms PCF.Flow.TangentLimit.potential_iff

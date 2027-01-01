@@ -1,11 +1,10 @@
-import Lean.Util.CollectAxioms
-import Lean.Elab.Command
+import ProofAudit
 import PCF.Projection
 
 /- Check the orbit construction independently of the global flow theorem. -/
 set_option autoImplicit false
 set_option warningAsError true
-open Lean
+open Lean ProofAudit
 
 -- Follow proofs through private helpers as well as public statements.
 private def checkProof (env : Environment) (root : Name) (steps : Array Name)
@@ -15,19 +14,7 @@ private def checkProof (env : Environment) (root : Name) (steps : Array Name)
   let premises := info.type.getUsedConstants
   unless premises.contains `Kahler.ComplexCover.Form.GeodesicReferences == geodesic do
     throwError "Review the geodesic hypotheses of {root}"
-  let mut seen : NameSet := {}
-  let mut todo := #[root]
-  while !todo.isEmpty do
-    let n := todo.back!
-    todo := todo.pop
-    if seen.contains n then continue
-    seen := seen.insert n
-    let some decl := env.checked.get.find? n | continue
-    let some value := decl.value? (allowOpaque := true) | continue
-    for d in value.getUsedConstants do
-      let owner := privateToUserName d
-      if (`PCF).isPrefixOf owner || (`Kahler).isPrefixOf owner then
-        unless seen.contains d do todo := todo.push d
+  let seen := proofs env root
   for d in steps do
     unless seen.contains d do throwError "{root} no longer uses {d}"
   for d in #[`PCF.Flow.manifold_global_and_limit, `Kahler.ComplexCover.Form.ProperModulo] do
@@ -72,31 +59,7 @@ run_cmd do
     `Kahler.ComplexCover.Form.OrbitProjection.energy,
     `Kahler.Spatial.small_holder]
 
--- Emit the actual import closure for packaging, including private imports.
-run_cmd do
-  let env ← getEnv
-  let listing := (← IO.getEnv "PCF_MAIN_LIST") == some "1"
-  let mut files : Nat := 0
-  let mut count : Nat := 0
-  for n in env.header.moduleNames, data in env.header.moduleData do
-    if #[`PCF, `PCF.Main, `PCF.ToricFlow].contains n ||
-        (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n then
-      throwError "Unexpected projection import {n}"
-    unless (`Kahler).isPrefixOf n || (`PCF).isPrefixOf n || (`LCMA).isPrefixOf n do continue
-    for i in data.imports do
-      if (`Kahler).isPrefixOf n &&
-          ((`PCF).isPrefixOf i.module || (`LCMA).isPrefixOf i.module) then
-        throwError "Shared geometry {n} imports {i.module}"
-    if listing then IO.println s!"SOURCE {n}"
-    files := files + 1
-    for decl in data.constants do
-      if let .axiomInfo _ := decl then throwError "Local axiom {decl.name}"
-      for ax in ← collectAxioms decl.name do
-        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
-          throwError "{decl.name} depends on {ax}"
-      if decl.isTheorem then count := count + 1
-  if count == 0 then throwError "Empty projection audit"
-  logInfo m!"PCF.Projection audit passed ({files} project modules, {count} theorem declarations including generated lemmas)."
+run_cmd checkClosure `PCF.Projection fun n => n == `PCF || n == `PCF.Main
 
 #print axioms PCF.Flow.manifold_unique_projection
 #print axioms PCF.Flow.manifold_projection_gap

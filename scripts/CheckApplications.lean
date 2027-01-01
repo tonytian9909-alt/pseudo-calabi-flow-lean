@@ -1,5 +1,4 @@
-import Lean.Util.CollectAxioms
-import Lean.Elab.Command
+import ProofAudit
 import LCMA
 import PCF.Applications
 import PCF.StaticEstimates
@@ -8,50 +7,10 @@ import PCF.StaticEstimates
 This also enumerates their actual Lean imports for the source archive. -/
 set_option autoImplicit false
 set_option warningAsError true
-open Lean
-
--- Follow proof terms, including private helper declarations.
-private def proofs (env : Environment) (root : Name) : NameSet := Id.run do
-  let mut seen : NameSet := {}
-  let mut todo := #[root]
-  while !todo.isEmpty do
-    let n := todo.back!
-    todo := todo.pop
-    if seen.contains n then continue
-    seen := seen.insert n
-    let some info := env.checked.get.find? n | continue
-    let some v := info.value? (allowOpaque := true) | continue
-    for d in v.getUsedConstants do
-      let owner := privateToUserName d
-      if (`PCF).isPrefixOf owner || (`LCMA).isPrefixOf owner || (`Kahler).isPrefixOf owner then
-        unless seen.contains d do todo := todo.push d
-      else
-        seen := seen.insert d
-  return seen
+open Lean ProofAudit
 
 run_cmd do
   let env ← getEnv
-  let listing := (← IO.getEnv "PCF_MAIN_LIST") == some "1"
-  let mut files : Nat := 0
-  for n in env.header.moduleNames, data in env.header.moduleData do
-    if #[`PCF, `PCF.Main, `PCF.Projection, `PCF.ToricFlow].contains n ||
-        (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n then
-      throwError "Unexpected application import {n}"
-    let elliptic := (`LCMA).isPrefixOf n
-    unless elliptic || (`Kahler).isPrefixOf n || (`PCF).isPrefixOf n do continue
-    for i in data.imports do
-      let ie := (`LCMA).isPrefixOf i.module
-      if elliptic && (`PCF).isPrefixOf i.module && !ie then
-        throwError "Elliptic theory {n} imports {i.module}"
-      if (`Kahler).isPrefixOf n && (ie || (`PCF).isPrefixOf i.module) then
-        throwError "Shared geometry {n} imports {i.module}"
-    if listing then IO.println s!"SOURCE {n}"
-    files := files + 1
-    for decl in data.constants do
-      if let .axiomInfo _ := decl then throwError "Local axiom {decl.name}"
-      for ax in ← collectAxioms decl.name do
-        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
-          throwError "{decl.name} depends on {ax}"
   for name in #[`PCF.Flow.manifold_volume_form, `PCF.Flow.manifold_window_moments,
       `PCF.Flow.CoverModel.ContactEstimates.contact_eq, `PCF.Flow.manifold_stability,
       `PCF.Flow.manifold_strong, `PCF.Flow.manifold_short_time, `PCF.Flow.manifold_lcma,
@@ -193,4 +152,6 @@ run_cmd do
     let deps := proofs env root
     for step in steps do
       unless deps.contains step do throwError "{root} no longer uses {step}"
-  logInfo m!"PCF.Applications audit passed ({files} project modules, including static applications)."
+
+run_cmd checkClosure `PCF.Applications fun n =>
+  #[`PCF, `PCF.Main, `PCF.Projection].contains n

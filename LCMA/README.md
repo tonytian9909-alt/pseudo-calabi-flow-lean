@@ -1,8 +1,8 @@
-# 线性化复 Monge–Ampère 方程的 Hölder 估计
+# Hölder estimates for the linearized complex Monge–Ampère equation
 
-This library studies the linearized complex Monge–Ampère equation on families of Kähler metrics. Its imports are independent of the flow. Section 4 of the [paper](../paper/Formalization-of-Pseudo-Calabi-Flow-in-Lean.pdf) covers weak solvability, moduli of continuity, sharp examples and super-potentials. The [pressure estimate](../PCF/Continuation/PressureModulus.lean) applies the uniform trace bound to the flow.
+This library studies elliptic equations on families of Kähler metrics. The index $h$ can be any parameter. Nothing in `import LCMA` requires a time derivative, an evolution equation or a flow solution. Build the library from the repository root with `lake --wfail build LCMA`.
 
-这里研究一族椭圆方程。指标 $h$ 可以是任意参数，定理不要求时间导数、演化方程或某个流的解。单独构建可运行 `lake --wfail build LCMA`。
+Section 4 of the [paper](../paper/Formalization-of-Pseudo-Calabi-Flow-in-Lean.pdf) covers weak solvability, moduli of continuity, sharp examples and super-potentials. The [pressure estimate](../PCF/Continuation/PressureModulus.lean) applies the uniform trace bound to the flow. The [external input review](ExternalInputs.md) identifies the additional hypotheses of the independent elliptic results.
 
 ```lean
 import LCMA
@@ -15,83 +15,83 @@ import LCMA
 #check LCMA.UniformDecay.poissonHolder
 ```
 
-## 综述第四节的证明入口
+## Guide to Section 4
 
-本表对应 *Formalization of Pseudo-Calabi Flow in Lean*。先固定背景概率体积 $\nu$，记 $\mu_g=\rho\nu$，$L_g=\rho\Delta_g$。归一化是 $\int u\,d\nu=0$，相容性是 $\int f\,d\mu_g=0$。度量、右端和尺度均在体积比上下界及公共常数之后选取。$D$ 是平滑常数，$T$ 是迹障碍常数，$C$ 是连续逼近常数。
+Fix the background probability measure $\nu$ and write $\mu_g=\rho\nu$ and $L_g=\rho\Delta_g$. Normalize the solution by $\int u\,d\nu=0$ and impose the compatibility condition $\int f\,d\mu_g=0$ on the source. Fix the density bounds and the common constants before choosing a metric, source or scale. The constants $D$, $T$ and $C$ control smoothing, the trace barrier and continuous approximation, respectively.
 
-| 节 | Lean 入口 | 可直接使用的结论 |
+| Section | Lean files | Result |
 | --- | --- | --- |
-| 4.1 | [Linearization](Linearization.lean) · [TraceRegularity](TraceRegularity.lean) | 体积比的方向导数、共同正定区间及背景体积下的对称性。§4.1 的经典估计对 $C^2$ 解成立，指数 $\alpha\eta$，系数 $2(1+D)T$。 |
-| 4.2 | [Solvability](Solvability.lean) · [SourceRegularity](SourceRegularity.lean) · [WeakEstimates](WeakEstimates.lean) | 单个尺度误差有限推出能量对偶条件。相容源项的有界、连续和 Hölder 解分别由单位尺度有限、误差趋零、幂次衰减刻画。 |
-| 4.3 | [DistanceCriterion](DistanceCriterion.lean) · [DistanceMoment](DistanceMoment.lean) | 迹势、连续函数、距离函数三种测试等价。后者可换成对角一阶矩或单位 Lipschitz 球，后两次替换都不放大常数。 |
-| 4.4 | [BoundedMeasure](BoundedMeasure.lean) · [MixedApplications](MixedApplications.lean) | 有界 PSH 势的顶次幂与一次混合测度各自唯一。混合支配可在光滑测试或 Borel 集上检验。最小余项为 $(\lvert f\rvert-A-KT_g)_+$。 |
-| 4.5 | [ConditionA](ConditionA.lean) · [LpEstimates](LpEstimates.lean) · [UniformLp](UniformLp.lean) · [PowerCorollaries](PowerCorollaries.lean) | 容量单位转换、任意严格次临界指数、纯源与混合源的区别、逐尺度截断。 |
-| 4.6 | [CurveLog](CurveLog.lean) · [HigherLog](HigherLog.lean) · [MixedExample](MixedExample.lean) · [LogObstruction](LogObstruction.lean) | 曲线与高维的对数模、混合条件严格更弱、在预先给定的任意正矩界下排除更强指数。反例使用平坦紧商上的周期测试，允许改变零测集上的值。 |
-| 4.7 | [SuperEstimates](SuperEstimates.lean) · [SuperMetric](SuperMetric.lean) | 超势配对、双向误差、指定指数的对偶距离及差商等式。有限的最佳常数在唯一连续代表上取到。 |
+| 4.1 | [Linearization](Linearization.lean) · [TraceRegularity](TraceRegularity.lean) | Directional derivative of the volume ratio, a common positivity interval and symmetry for the background volume. The classical estimate holds for $C^2$ solutions with exponent $\alpha\eta$ and coefficient $2(1+D)T$. |
+| 4.2 | [Solvability](Solvability.lean) · [SourceRegularity](SourceRegularity.lean) · [WeakEstimates](WeakEstimates.lean) | Finite error at one scale implies the energy dual condition. For compatible sources, finite error at unit scale, vanishing error and power decay characterize bounded, continuous and Hölder solutions, respectively. |
+| 4.3 | [DistanceCriterion](DistanceCriterion.lean) · [DistanceMoment](DistanceMoment.lean) | Tests by trace potentials, continuous functions and distance functions are equivalent. A diagonal first moment or the unit Lipschitz ball can replace the distance test without increasing the constant. |
+| 4.4 | [BoundedMeasure](BoundedMeasure.lean) · [MixedApplications](MixedApplications.lean) | Uniqueness of the top power and first mixed measure for a bounded plurisubharmonic (PSH) potential. Smooth tests and Borel sets give equivalent domination tests. The least residual is $(\lvert f\rvert-A-KT_g)_+$. |
+| 4.5 | [ConditionA](ConditionA.lean) · [LpEstimates](LpEstimates.lean) · [UniformLp](UniformLp.lean) · [PowerCorollaries](PowerCorollaries.lean) | Conversion of capacity units, all strictly subcritical exponents, pure and mixed sources, and truncation at each scale. |
+| 4.6 | [CurveLog](CurveLog.lean) · [HigherLog](HigherLog.lean) · [MixedExample](MixedExample.lean) · [LogObstruction](LogObstruction.lean) | Logarithmic moduli on curves and in higher dimensions. The mixed condition is strictly weaker. Periodic tests on flat compact quotients rule out stronger exponents for any prescribed positive moment bound, even after changes on null sets. |
+| 4.7 | [SuperEstimates](SuperEstimates.lean) · [SuperMetric](SuperMetric.lean) | Super-potential pairing, two-sided error bounds, the dual distance for a prescribed exponent and equality of optimal seminorms. The unique continuous representative realizes the finite optimal bound. |
 
-### 从源项开始
+### Starting from the source
 
-在流形上用 [`PCF.Flow.manifold_lcma_sources`](../PCF/StaticEstimates/ManifoldSources.lean) 得到整族 `UniformSourceEstimates`。对每个可容许的度量，源项可解性要求且只要求移动均值为零以及 $-\rho f$ 在背景能量空间上定义连续泛函。证明先解 $(1-L_g)z=-\rho f$。常数测试给出 $\int z\,d\nu=0$，因而可以用零均值 Green 算子 $G=(-L_g)^{-1}$ 取 $u=z+Gz$。唯一性先在 $L^2(\nu)$ 中成立。满支撑性使两个连续代表处处相同。
+On a manifold, [`PCF.Flow.manifold_lcma_sources`](../PCF/StaticEstimates/ManifoldSources.lean) gives `UniformSourceEstimates` for the whole family. For each admissible metric, solvability is equivalent to zero moving mean and continuity of the functional defined by $-\rho f$ on the background energy space. First solve $(1-L_g)z=-\rho f$. Testing against constants gives $\int z\,d\nu=0$, so the mean-zero Green operator $G=(-L_g)^{-1}$ yields $u=z+Gz$. Uniqueness holds in $L^2(\nu)$. Full support then gives pointwise uniqueness of continuous representatives.
 
-- `SourceEstimates.solve_trace` 对可测的迹控制源项直接给出唯一连续弱解、每个尺度的误差和两个范数界。这里不需要额外给出解或其先验界。
-- [IntegrableData](IntegrableData.lean) 在 $p>n$ 且 $p\ge 2$ 时从相容源项得到纯源和混合源的解，在 $n\ge 2$ 时同样处理条件 (A) 与超临界对数矩。仅对单个切片使用迹函数有界性，最终系数仍取自整族估计。
-- 不在上述范围内时，原来的估计仍适用于给定的归一化弱解。例如曲线上 $1<p<2$、临界对数矩以及一般混合测度支配。只有零均值的任意 $L^1$ 源项未必定义能量对偶泛函。
-- 正斜率方程、椭圆正则性、混合幂比较与容量定理按分支显式传入。[独立陈述检查](../scripts/CheckEllipticStatement.lean)从静态假设核对 (4.1)、(4.2)、零界与非零常数源项。
+- [`SourceEstimates.solve_trace`](TraceRegularity.lean) takes a compatible measurable source controlled by the trace and returns a unique continuous weak solution, an error bound at each scale and both norm bounds. It requires no prior estimate on a solution.
+- [IntegrableData](IntegrableData.lean) solves for pure and mixed sources when $p>n$ and $p\ge 2$. In dimension $n\ge 2$ it also covers condition (A) and supercritical logarithmic moments. Only the integrability step uses boundedness of the trace on a single metric. The final coefficients are uniform over the family.
+- The estimates for a given normalized weak solution also cover $1<p<2$ on curves, critical logarithmic moments and general mixed domination. A mean-zero $L^1$ source need not define a continuous functional on the energy space.
+- The individual results specify when they need the positive-slope equation, elliptic regularity, mixed power comparison or capacity theorems. The [independent statement checks](../scripts/CheckEllipticStatement.lean) cover the smooth case of (4.1), inequality (4.2), a zero forcing bound and a nonzero constant source. [`UniformWeakEstimates.classical_trace`](TraceRegularity.lean) gives the $C^2$ version.
 
-## 由迹控制源项
+## Trace control
 
-[Family 和 TraceEstimate](Trace.lean)固定对数体积比 $F_h$、逆迹 $T_h=\operatorname{tr}_{\omega_h}\omega_0$、背景均值和求解关系。在几何实现中，若 $|F_h|\le B$、$\Delta_h u=f$、$u$ 的背景均值为零且 $|f|\le K T_h$，则目标是
+[`Family` and `TraceEstimate`](Trace.lean) specify the log volume ratio $F_h$, the inverse trace $T_h=\operatorname{tr}_{\omega_h}\omega_0$, the background mean and the solution relation. In the geometric setting assume $|F_h|\le B$, $\Delta_h u=f$, zero background mean for $u$ and $|f|\le K T_h$. The conclusion is
 
 $$
 \|u\|_\infty\le CK,\qquad |u(x)-u(y)|\le CK\,d(x,y)^\beta.
 $$
 
-先固定 $B$，再选 $0<\beta<1$ 和 $C\ge0$，最后才指定 $h,u,f,K$。[从预解式得到 Hölder 界](Holder.lean)的关键是同时控制近似误差和近似函数的振荡。`UniformResolvent.traceEstimate` 取 $\beta=\alpha\eta$。
+Given $B$, choose $0<\beta<1$ and $C\ge0$ before specifying $h,u,f,K$. The [resolvent proof](Holder.lean) controls both the approximation error and the oscillation of the approximating function. `UniformResolvent.traceEstimate` uses $\beta=\alpha\eta$.
 
-## 高维局部估计
+## Local estimates in higher dimensions
 
-[局部屏障](Spatial.lean)直接使用[已证的点延拓估计](../Kahler/Dbar/ChartPointExtension.lean)。在欧氏体积的 $a$ 倍下，直径上界 $D>0$ 给出的常数为 $aD^{2n}(16\pi)^n$。选择域、权和延拓点之前就能固定这个常数。带矩阵权的 $\bar\partial$ 估计仍是独立前提，见[基础库对照](../PCF/Dependencies.md)。
+The [local barrier](Spatial.lean) uses the [point extension estimate](../Kahler/Dbar/ChartPointExtension.lean). For $a$ times Euclidean volume and a diameter bound $D>0$, the constant is $aD^{2n}(16\pi)^n$. It precedes the choice of domain, weight and extension point. The matrix-weighted $\bar\partial$ estimate remains an explicit hypothesis in the [dependency inventory](../PCF/Dependencies.md).
 
-## 选择入口
+## Choosing an entry point
 
-| 已有数据 | 入口 |
+| Available data | Entry point |
 | --- | --- |
-| 同一 Kähler 类中的光滑度量族和所需几何估计 | [SmoothFamily](SmoothFamily.lean) 按维数选用[高维空间估计](Spatial.lean)或[曲面嵌入](SurfaceEmbedding.lean) |
-| 度量族上的迹界、振荡衰减和移位方程解算子 | [ShiftedCover](ShiftedCover.lean) · [Cover](Cover.lean) · [Testing](Testing.lean) |
-| 右端具有迹控制，已知统一预解式估计 | [Trace](Trace.lean) |
-| 经过密度加权的泊松方程，右端逐点有界 | [PoissonSmoothing](PoissonSmoothing.lean) |
+| Smooth metrics in one Kähler class and geometric estimates | [SmoothFamily](SmoothFamily.lean) uses the [spatial estimates](Spatial.lean) in higher dimensions or the [surface embedding](SurfaceEmbedding.lean) on curves. |
+| Trace bounds, oscillation decay and a shifted solver for a family | [ShiftedCover](ShiftedCover.lean) · [Cover](Cover.lean) · [Testing](Testing.lean) |
+| A source controlled by the trace and uniform resolvent estimates | [Trace](Trace.lean) |
+| A density-weighted Poisson equation with pointwise bounded source | [PoissonSmoothing](PoissonSmoothing.lean) |
 
-[独立导入测试](../scripts/CheckLCMA.lean)只导入 `LCMA`。[压力方程的应用](../PCF/Continuation/PressureModulus.lean)在 PCF 一侧处理背景均值与移动均值的差别。
+The [standalone import check](../scripts/CheckLCMA.lean) imports only `LCMA`. The [pressure application](../PCF/Continuation/PressureModulus.lean) handles the change from background mean to moving mean on the PCF side.
 
-## 一般源项与弱解
+## General sources and weak solutions
 
-[归一化弱解](SourceError.lean)要求逐图 $W^{1,2}$、背景均值为零、右端在移动体积下可积，并在测试函数上满足方程。以下原始估计从给定弱解出发，另有上文的源项可解性定理。下面各入口对度量族使用同一组常数，先固定 $0<\lambda\le\rho\le\Lambda$，再选择度量、右端、分解和尺度。
+A [normalized weak solution](SourceError.lean) belongs to $W^{1,2}$ in each chart, has zero background mean and satisfies the equation against test functions with a source integrable for the moving volume. The following estimates start from such a solution. Fix $0<\lambda\le\rho\le\Lambda$ and the family constants before choosing the metric, source, decomposition and scale. The numbering below refers to [Tian and Zheng](https://arxiv.org/pdf/2612.44063v1).
 
-| 要验证的结论 | 入口和假设 |
+| Reference | Entry point and hypotheses |
 | --- | --- |
-| 命题 5.9 | [ChartResolvent.distanceCriterion](DistanceCriterion.lean) 证明迹势、全体连续函数的模、所有距离函数的测试三者等价。一般版允许不同上同调类，输入为各切片的移位预解式。 |
-| 推论 1.8(i) | [boundedPower](BoundedPower.lean) 对有界相对 PSH 势给出本质上界。[continuousPower](PowerCorollaries.lean) 在同一个连续代表上给出上界、连续模及指数 $\alpha\eta\gamma/2$ 的 Hölder 估计。 |
-| 推论 1.8(ii) | [conditionA](ConditionA.lean) 对 $F=|r|^n/\|r\|_n^n$ 使用共同容量控制。$0<\|r\|_n$ 是归一化的前提。由概率体积换至总质量 $V$ 的外幂体积时，参数变为 $VA/2^n$ 和 $h(2y)$。 |
-| Claim 5.12 | [truncation](PowerCorollaries.lean) 允许每个尺度重选辅助势与余项。常数为 $\max(\Lambda,T,cT,c)$，其中 $c=\Lambda^{1/n}/n$。用 $t A(t)\to0$ 和 $B(t)(1+\operatorname{osc}\psi_t)\to0$ 推出连续代表。 |
-| §5.3.5 | [square_example](MixedExample.lean) 在每个复维 $n\ge2$ 构造周期为 $8,8i$ 的椭圆曲线的乘积。相对 PSH 势为 Lipschitz，混合密度为 $n+f$，但 $f\in L^1\setminus L^n$。任何有限测度都不能在允许的分解中支配余项的 $n$ 次幂。 |
-| 命题 5.24 | [proposition_5_24](LogTorus.lean) 在实维 $2n$ 的平坦紧商上验证中心化、弱导数和弱方程。$m=n-1$ 时解本质无界，$m>n-1$ 时对每个 $\gamma>(m-n+1)/n$，$\log(e/d)^\gamma\Omega_u(d)$ 在 $d\downarrow0$ 时趋于正无穷。 |
+| Proposition 5.9 | [`ChartResolvent.distanceCriterion`](DistanceCriterion.lean) proves the equivalence of trace potentials, moduli for continuous functions and tests by all distance functions. The general version allows varying cohomology classes and takes a shifted resolvent on each metric. |
+| Corollary 1.8(i) | [`boundedPower`](BoundedPower.lean) gives an essential bound for a bounded relative PSH potential. [`continuousPower`](PowerCorollaries.lean) gives a bound, a modulus and a Hölder estimate of exponent $\alpha\eta\gamma/2$ on the same continuous representative when the continuous potential is $\gamma$-Hölder, $0<\gamma\le1$. |
+| Corollary 1.8(ii) | [`conditionA`](ConditionA.lean) uses common capacity control for $F=\lvert r\rvert^n/\lVert r\rVert_n^n$ with $0<\lVert r\rVert_n$. Passing from probability volume to exterior volume of mass $V$ and changing capacity units gives parameters $VA/2^n$ and $h(2y)$. |
+| Claim 5.12 | [`truncation`](PowerCorollaries.lean) permits a new potential and residual at each scale. The constant is $\max(\Lambda,T,cT,c)$ with $c=\Lambda^{1/n}/n$. The limits $t A(t)\to0$ and $B(t)(1+\operatorname{osc}\psi_t)\to0$ yield a continuous representative. |
+| §5.3.5 | [`square_example`](MixedExample.lean) constructs a product of elliptic curves with periods $8,8i$ in every complex dimension $n\ge2$. The relative PSH potential is Lipschitz and the mixed density is $n+f$ with $f\in L^1\setminus L^n$. No finite measure dominates the $n$th power of the residual in an admissible decomposition. |
+| Proposition 5.24 | [`proposition_5_24`](LogTorus.lean) verifies centering, weak derivatives and the weak equation on a flat compact quotient of real dimension $2n$ with $n\ge2$. For $m=n-1$ the solution is essentially unbounded. For $m>n-1$ and every $\gamma>(m-n+1)/n$, the quantity $\log(e/d)^\gamma\Omega_u(d)$ tends to infinity as $d\downarrow0$. |
 
-### 不连续有界势的顶次幂
+### Top powers of bounded discontinuous potentials
 
-[递减正则化](BoundedRegularization.lean)使用正斜率 Monge–Ampère 方程。[唯一概率顶次幂](BoundedMeasure.lean)由所有光滑递减逼近的共同弱极限定义。给定下降到同一函数的两列势，固定两个高于这两列的端点，使其差为测试函数的一个正倍数。在同一起点比较两条线段的能量差商，未知的起点平均值消去。单条线段的误差上界为 $M(1-(1-t)^n)$，其中 $M$ 控制端点与起点之差。先在固定 $t$ 取能量极限，再令 $t$ 趋于零。高维的 Dinew 比较只用于从顶次幂支配推出混合支配。
+[Decreasing regularization](BoundedRegularization.lean) uses the positive-slope Monge–Ampère equation. The [probability top power](BoundedMeasure.lean) is the common weak limit of all smooth decreasing approximations. To prove uniqueness for two sequences decreasing to the same function, choose two endpoints above both sequences whose difference is a positive multiple of a test function. Compare energy difference quotients along two segments from the same starting point. The unknown starting average cancels. Each segment contributes error at most $M(1-(1-t)^n)$, where $M$ bounds the difference between the endpoint and the starting point. First pass to the energy limit at fixed $t$, then let $t$ tend to zero. Dinew's comparison enters only in higher dimensions when passing from top-power domination to mixed domination.
 
-## 线性化超势
+## Linearized super-potentials
 
-[光滑测试势](SuperTest.lean)满足背景均值为零及 $1+L_\omega v\ge0$。[光滑概率密度的对应](SuperTest.lean)与[预解式配对](SuperPair.lean)给出 [命题 5.27](SuperPotential.lean) 的两条恒等式和比较
+[Smooth test potentials](SuperTest.lean) have zero background mean and satisfy $1+L_\omega v\ge0$. The [correspondence with smooth probability densities](SuperTest.lean) and the [resolvent pairing](SuperPair.lean) give the two identities of [Proposition 5.27](SuperPotential.lean) and the comparison
 
 $$
 E_f(t)\le D_f(2t)\le4E_f(t)\qquad(t>0).
 $$
 
-上确界和误差取扩展非负实数值，因此结论也适用于无界解。对于 $L^1$ 距离，[推论 5.29](SuperCriterion.lean)区分有界性、一致连续性和某个正指数的 Hölder 连续性。正向指数为 $\beta\eta/2$，反向为 $\alpha\sigma$。
+The suprema and errors take values in the extended nonnegative reals, so the comparison also applies to unbounded solutions. For the $L^1$ distance, [Corollary 5.29](SuperCriterion.lean) distinguishes boundedness, uniform continuity and Hölder continuity of some positive exponent. The forward exponent is $\beta\eta/2$ and the reverse exponent is $\alpha\sigma$.
 
-若要指定 $0<\gamma\le1$，改用[式 (5.49) 的对偶距离](PrescribedExponent.lean)。每个 $K\ge0$ 对解的 Hölder 半范数和超势的 Lipschitz 常数同时有效或同时无效。取下确界给出最佳常数相等。反向证明用[概率平均值恢复代表](HolderRecovery.lean)，不要求事先知道 $u$ 连续。
+For a prescribed $0<\gamma\le1$, use the [dual distance in (5.49)](PrescribedExponent.lean). Each $K\ge0$ bounds the Hölder seminorm of the solution exactly when it bounds the Lipschitz constant of the super-potential. Taking infima gives equality of the best constants. The reverse implication [recovers the representative from probability averages](HolderRecovery.lean) without assuming continuity of $u$.
 
-[全族入口](SuperEstimates.lean)沿用原来的体积比范围和全部估计常数。光滑测试势的满射性需要单个椭圆方程的光滑内点正则性，[坐标化证明](SmoothElliptic.lean)将其归结为欧氏球定理。
+The [family estimates](SuperEstimates.lean) retain the same density range and all the original constants. Surjectivity onto smooth densities requires smooth interior regularity for a single elliptic equation. The [chart argument](SmoothElliptic.lean) reduces this to a theorem on Euclidean balls.
 
-在有限图册的求解器之上，[流形入口](../PCF/StaticEstimates/ManifoldSuperPotential.lean)只引入静态文献输入。可单独导入 `PCF.StaticEstimates`。
+The [manifold theorem](../PCF/StaticEstimates/ManifoldSuperPotential.lean) adds only static literature inputs to the solver on a finite atlas. It is available through `import PCF.StaticEstimates`.

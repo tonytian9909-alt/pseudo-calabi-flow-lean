@@ -87,19 +87,16 @@ In October, Junhao Tian and Kai Zheng \cite{toric} proved long-time
 existence for torus-invariant data on compact toric manifolds and
 exponential convergence under properness modulo automorphisms.
 
-In December 2026, two groups independently resolved the general problem
-within days of each other. Xiuxiong Chen, Jingrui Cheng and Yulun Xu
-\cite[Theorems 1.1 and 1.2]{CCX} estimated a modified pressure via
-a trace equation with a fixed closed form. Junhao Tian and Kai Zheng
-\cite[Theorems 6.5 and 6.6]{TZ} used plurisubharmonic envelopes for
-density moments and elliptic resolvents for the pressure itself.
+In December 2026, two groups independently proved long-time existence
+for smooth initial metrics and exponential convergence under properness
+modulo automorphisms. Xiuxiong Chen, Jingrui Cheng and Yulun Xu
+\cite[Theorems 1.1 and 1.2]{CCX} completed their proof about a week
+before Junhao Tian and Kai Zheng \cite[p.~7 and Theorems 6.5 and 6.6]{TZ}.
+Both proofs hinge on H\"older estimates for the linearized complex
+\MAname{} equation (LCMA). The two groups established these estimates
+by slightly different methods.
 
-We formalize the second argument. The main theorem fixes a single
-trajectory before imposing properness. Sections~\ref{sec:prelim}
-and~\ref{sec:pcf} explain this choice and the proof. The flow uses
-one trace estimate from the independent theory of the linearized
-complex \MAname{} equation (LCMA) in Section~\ref{sec:lcma}.
-Section~\ref{sec:boundary} lists the external inputs.
+We formalize the second proof, due to Tian and Zheng.
 
 \section{Geometric data and formal statements}\label{sec:prelim}
 
@@ -812,8 +809,8 @@ higher-dimensional $W^{3,q}$ input.
 \code{YauEquation} & Positive-slope equations of Section~\ref{sec:ma} \cite[\S6, Lemma 2]{Yau}.\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Complex dimension at least two}}\\
-\code{BallReference} & Volume and Poincar\'e comparisons on balls under
-a Ricci lower bound \cite{balls}.\\
+\code{BallReference} & Ball volumes and two-point oscillation
+\cite[(2.4) and proof of Prop.~2.2]{balls}.\\
 \code{LiYauReference} & Positive heat solutions at positive times,
 with Harnack parameter $2$ \cite{liyau}.\\
 \code{DemaillyC2} & Weighted $\bar\partial$ estimate with the inverse
@@ -821,8 +818,8 @@ matrix in the dual norm \cite{dem}.\\
 \code{LiSchoen} & Local mean bounds on cylinders \cite{lis}.\\
 \code{NashSobolevAt} & Unit-volume background, entropy order $2n$ and
 gain $1+1/(2n)$ \cite{GSS}.\\
-\code{ChenHeReference} & Uniform $W^{3,q}$ estimate for attained smooth
-densities at $q=4n$ \cite{CH}.\\
+\code{ChenHeReference} & For $q=4n$, a fixed $W^{1,q}$ bound on $F$ gives one
+$W^{3,q}$ bound for all normalized smooth solutions \cite[(4.2)]{CH}.\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Only for convergence, in addition to properness}}\\
 \code{DarvasPathBound} & A lower bound on path length after rescaling to
@@ -846,29 +843,31 @@ $1/2$, adding \eqref{eq:ma} and the first five higher-dimensional
 rows when $n\geq2$. The flow uses its own projected solver at $1/4$
 for the smooth trace estimate.
 
-Power domination uses the mixed inequality \cite{Dinew}. The
-auxiliary problems in Section~\ref{sec:sources} use Ko{\l}odziej's
-existence and oscillation bounds \cite{Kol}. The logarithmic estimates
-use Li--Yau on curves and local pluripotential theory in dimension
-$n-1$ for $n\geq2$, including comparison, relative extremal measures
-and weighted decreasing convergence \cite{BT,Blocki,Klimek}.
-Super-potentials use smooth interior regularity \cite[Theorem 6.17]{GT}.
+Power domination uses Dinew's mixed inequality \cite{Dinew}.
+Section~\ref{sec:sources} needs both
+existence and uniform oscillation bounds \cite[\S\S2.2--2.5]{Kol}.
+Logarithmic estimates use Li--Yau on curves. In dimension $n-1\geq1$
+we use comparison and weighted monotone convergence \cite{Blocki},
+support of the extremal measure on compact obstacles in hyperconvex
+domains \cite[p.~2496]{BN} and zero outer capacity of the exceptional
+set in a ball \cite[Theorems 6.9 and 7.1]{BT}. Super-potentials use
+interior regularity \cite[Theorem 6.17]{GT}.
 
 \subsection{Library dependencies and verification}
-The formalized Ohsawa--Takegoshi theorem \cite{OT} supplies point
-extension by iteration along a flag of hyperplanes. The positive-slope
-solver \cite{AH} uses a different version of TauCeti. We apply it
-in \code{scripts/solver} via Section~\ref{sec:ma} and retain
-\code{YauEquation} as a hypothesis of the default build.
+Iterating Ohsawa--Takegoshi \cite{OT} gives point extension.
+The default build assumes \code{YauEquation}. The separate build in
+\code{scripts/solver} proves it via Section~\ref{sec:ma} using
+\cite{AH} with its own version of TauCeti.
 
-Following \cite{AK}, we check the main statements independently.
 In the \href{https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean}{companion repository},
-\code{sh scripts/verify.sh} uses Lean 4.37.1 to check the equations,
-the quantifiers of \eqref{eq:rate} and the use of LCMA in the
-existence proof. The elliptic library \code{LCMA} imports no
-flow equations. The audits allow only \code{propext},
-\code{Classical.choice} and \code{Quot.sound} as axioms.
-Matching hypotheses to the literature requires mathematical review.
+\code{sh scripts/verify.sh} independently checks the flow equation and
+the order of quantifiers in \eqref{eq:rate} as in \cite{AK}.
+The proof audit checks that existence uses LCMA and that LCMA imports
+no flow equations. Only \code{propext},
+\code{Classical.choice} and \code{Quot.sound} are allowed as axioms.
+Adding \code{--fresh} replays the flow, projection and LCMA with all
+their imports in an empty Lean 4.37.1 kernel. The repository documents
+the mathematical comparison of each hypothesis with its source.
 AI assistance was used in the Lean development and this article.
 
 \clearpage
@@ -907,6 +906,10 @@ Formalization of De Giorgi--Nash--Moser theory in Lean.
 \href{https://github.com/callitanything/l2-extension-lean/tree/47deb42832d3d83cd31797814ad262438bfa878f}{Commit \texttt{47deb42832d3}},
 \code{KahlerExtension/OhsawaTakegoshi/Flag.lean}.
 
+\bibitem{BN} O. F. Bandtlow and S. Nivoche.
+\href{https://doi.org/10.4171/JEMS/1148}{New solution of a problem of Kolmogorov on width asymptotics in holomorphic function spaces}.
+\emph{J. Eur. Math. Soc.} 24 (2022), 2493--2532.
+
 \bibitem{BB} R. J. Berman and B. Berndtsson.
 Convexity of the K-energy on the space of K\"ahler metrics and
 uniqueness of extremal metrics. \arxiv{1405.0401v3}.
@@ -924,7 +927,7 @@ The space of K\"ahler metrics. \arxiv{math/0007057}.
 
 \bibitem{CH} X. Chen and W. He.
 The complex Monge--Amp\`ere equation on compact K\"ahler manifolds.
-\arxiv{1004.0543}.
+\arxiv{1004.0543v2}.
 
 \bibitem{darvas} T. Darvas.
 The Mabuchi geometry of finite energy classes. \arxiv{1409.2072v2}.
@@ -958,9 +961,6 @@ A short proof of the uniform Sobolev inequality on K\"ahler spaces.
 \bibitem{balls} A. Hassannezhad, G. Kokarev and I. Polterovich.
 \href{https://doi.org/10.4171/JST/143}{Eigenvalue inequalities on Riemannian manifolds with a lower Ricci curvature bound}.
 \emph{J. Spectr. Theory} 6 (2016), 807--835.
-
-\bibitem{Klimek} M. Klimek.
-\emph{Pluripotential Theory}. Oxford University Press, 1991, \S4.5.
 
 \bibitem{Kol} S. Ko{\l}odziej.
 \href{https://doi.org/10.1007/BF02392879}{The complex \MAname{} equation}.

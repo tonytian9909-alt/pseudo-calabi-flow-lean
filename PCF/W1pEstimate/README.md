@@ -1,20 +1,20 @@
-# 从压力或对数体积比得到梯度估计
+# Gradient estimates for the log volume ratio
 
-给定对数体积比 $F$ 的界，目标是在正等待时间后控制 $F$ 的 $W^{1,p}$ 范数。两种充分条件各有一条证明路径。全时存在使用第一条。
+Assume a uniform bound for the log volume ratio $F$. The goal is to bound its $W^{1,p}$ norm after a positive waiting time. The global existence proof uses pressure approximation. The estimate for small $F$ is available independently.
 
-| 假设 | 关键估计 | 结论 |
+| Sufficient condition | Main estimates | Conclusion |
 | --- | --- | --- |
-| 每个时刻的压力 $P$ 都接近具有共同空间连续模的函数 | [静态压力测试](Static/Pressure.lean) · [演化中的吸收](Evolution/PressureSlice.lean) · [时间权重](Evolution/PressureTime.lean) | [压力近似分支](Evolution/PressureSobolev.lean)及[与总时长无关的版本](Evolution/Uniform.lean) |
-| 在整个时空窗口上 $\lvert F\rvert$ 一致小 | [小量阈值和加权矩](Evolution/SmallF.lean) · [演化测试](Evolution/SmallTest.lean) | [小对数体积比分支](Evolution/SmallSobolev.lean) |
+| At every time, the pressure $P$ is uniformly close to a function from a family with a common spatial modulus of continuity. | [Static pressure test](Static/Pressure.lean) · [Absorption in the evolution inequality](Evolution/PressureSlice.lean) · [Time weights](Evolution/PressureTime.lean) | [Sobolev bound](Evolution/PressureSobolev.lean) and [a bound independent of total duration](Evolution/Uniform.lean) |
+| $\lvert F\rvert$ is uniformly small on the entire space-time window. | [Smallness threshold and weighted moments](Evolution/SmallF.lean) · [Evolution test](Evolution/SmallTest.lean) | [Sobolev bound for small log volume ratio](Evolution/SmallSobolev.lean) |
 
-## 静态计算与演化计算
+## Spatial and evolution estimates
 
-[Static](Static.lean)处理单个空间切片。可独立使用[压力光滑近似](Static/Approximation.lean)、[加权逆迹估计](Static/Trace.lean)和[不同度量下的梯度比较](Static/Comparison.lean)。这里没有时间导数。
+[Static](Static.lean) works on a single spatial slice. [Smooth approximation of the pressure](Static/Approximation.lean), the [weighted inverse trace estimate](Static/Trace.lean) and [comparison of gradients in two metrics](Static/Comparison.lean) require no time derivatives.
 
-[Evolution](Evolution.lean)处理移动体积、密度演化与带时间权重的积分。[局部坐标上的测试](GradientTestsOnCharts.lean)把几何量送入[加权梯度估计](WeightedGradient.lean)。[延拓模块](../Continuation/W1pToC2Alpha.lean)负责从梯度控制得到势的内点 $C^{2,\alpha}$ 界。
+[Evolution](Evolution.lean) treats the moving volume, the evolution of the density and time-weighted integrals. [Tests in local coordinates](GradientTestsOnCharts.lean) supply geometric quantities to the [weighted gradient bound](WeightedGradient.lean). The [continuation argument](../Continuation/W1pToC2Alpha.lean) converts gradient control into an interior $C^{2,\alpha}$ bound for the potential.
 
-## 常数的选择顺序
+## Order of the choices
 
-- 压力分支先按对数体积比的上界和目标阶数选择[参数与容许误差](Evolution/PressureData.lean)。给定连续模后再选光滑尺度。[窗口上的估计常数](Evolution/PressureConstants.lean)可以依赖这个尺度。窗口平移时复用同一组常数。
-- 小量分支的阈值在窗口长度和等待时间之前选取。求导时保留指数权重，先估计加权矩，再去掉权重。
-- [梯度量的换算](WeightedGradient.lean)区分 $|\nabla F|$ 与 $|\nabla F|^2$。若切片上的变量已经是梯度平方，求 $p$ 阶矩时须使用 $p/2$ 次幂。
+1. **Pressure approximation.** With the background fixed, use the bound on $|F|$ and the desired Sobolev exponent to choose the [parameters and approximation tolerance](Evolution/PressureData.lean). The coefficient of the density moment precedes the absorption parameter $K$. Once the common modulus is given, choose a smoothing radius. The trace coefficient and [constants for each window](Evolution/PressureConstants.lean) may depend on that radius. The same constants apply to all translates of the window.
+2. **Small log volume ratio.** Choose the smallness threshold before the length of the window or the waiting time. Keep the weight $\exp(KF^2)$ inside the moment when differentiating. Remove it only after bounding the weighted moment.
+3. **Gradient powers.** The [conversion to the Sobolev norm](WeightedGradient.lean) distinguishes $|\nabla F|$ from $|\nabla F|^2$. When the variable on a slice is the squared gradient, a moment of order $p$ for the gradient uses the power $p/2$ of that variable.
