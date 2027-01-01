@@ -2,7 +2,7 @@ module
 
 public import Kahler.TopWedgeScale
 public import Kahler.IntersectionVolume
-public import Kahler.MongeAmpereScale
+public import Kahler.MongeAmpere.MongeAmpereScale
 import Kahler.CoverShift
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 

@@ -1,8 +1,8 @@
 module
 
 public import Kahler.ChartWedgeUnits
-public import Kahler.ContactUnits
-public import Kahler.SobolevVolume
+public import Kahler.Pluripotential.ContactUnits
+public import Kahler.Sobolev.SobolevVolume
 
 /-! # One top-power normalization for an entire complex cover
 

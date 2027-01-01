@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MovingPoincare
+public import Kahler.Sobolev.MovingPoincare
 
 /-! # Removing additive constants in oscillation bounds -/
 @[expose] public section

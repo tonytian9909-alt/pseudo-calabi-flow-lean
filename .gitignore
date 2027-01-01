@@ -1,2 +1,10 @@
 /.lake/
 .DS_Store
+
+# Keep local papers and their sources outside the Lean release.
+*.pdf
+*.tex
+*.bib
+*.zip
+*.tar.gz
+*.synctex.gz

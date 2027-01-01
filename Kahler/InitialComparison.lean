@@ -1,7 +1,7 @@
 module
 
 public import Kahler.CoverResolvent
-import Kahler.SubheatEnergy
+import Kahler.Heat.SubheatEnergy
 import Kahler.InitialEnergy
 import Kahler.LevelPrimitive
 

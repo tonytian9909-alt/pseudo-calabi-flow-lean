@@ -1,7 +1,7 @@
 module
 
 public import Kahler.GradientKato
-public import Kahler.SurfaceW22
+public import Kahler.Sobolev.SurfaceW22
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Linarith

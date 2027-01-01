@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MovingPoincare
+public import Kahler.Sobolev.MovingPoincare
 
 /-! # Continuity of the functionals in the moving inequalities
 

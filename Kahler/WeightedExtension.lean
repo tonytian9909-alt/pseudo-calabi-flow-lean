@@ -1,8 +1,8 @@
 module
 
 public import Kahler.CoverApproximation
-public import Kahler.LittleRealization
-public import Kahler.LittleExtension
+public import Kahler.HolderSpaces.LittleRealization
+public import Kahler.HolderSpaces.LittleExtension
 import Kahler.SmoothJet
 
 /-! # Extending a little Hölder field with a partition weight

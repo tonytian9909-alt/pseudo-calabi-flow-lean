@@ -1,7 +1,7 @@
 module
 
-public import Kahler.LittleJet
-public import Kahler.LittleGap
+public import Kahler.HolderSpaces.LittleJet
+public import Kahler.HolderSpaces.LittleGap
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Tactic.NormNum
 

@@ -3,7 +3,7 @@ module
 public import Kahler.GradientDbar
 public import Kahler.MetricBallNorm
 import Kahler.ChartArea
-import Kahler.ContactMeasure
+import Kahler.Pluripotential.ContactMeasure
 import Kahler.VolumeUnits
 
 /-! # From geometric energies to coordinate integrals

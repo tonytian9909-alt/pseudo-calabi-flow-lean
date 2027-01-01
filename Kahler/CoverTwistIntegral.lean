@@ -1,7 +1,7 @@
 module
 
-public import Kahler.CoverAubinDensity
-public import Kahler.CoverAubinCocycle
+public import Kahler.Energy.CoverAubinDensity
+public import Kahler.Energy.CoverAubinCocycle
 
 /-! # Energy increments with a fixed reference volume
 

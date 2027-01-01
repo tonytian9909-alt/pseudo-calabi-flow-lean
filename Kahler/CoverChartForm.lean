@@ -1,7 +1,7 @@
 module
 
 public import Kahler.ChartForm
-public import Kahler.ProductPullback
+public import Kahler.ProductGeometry.ProductPullback
 
 /-! # Extended chart forms on the product of a complex cover with a line
 

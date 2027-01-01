@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ProductBall
+public import Kahler.ProductGeometry.ProductBall
 import Mathlib.Tactic.NormNum
 
 /-! # Positive volume and supremum bounds on product balls

@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleAlgebra
+public import Kahler.HolderSpaces.LittleAlgebra
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs

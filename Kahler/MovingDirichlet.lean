@@ -1,7 +1,7 @@
 module
 
 public import Kahler.MovingLaplacian
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

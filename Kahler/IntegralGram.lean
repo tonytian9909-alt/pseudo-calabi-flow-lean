@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Kahler.Young
+import Kahler.QuadraticAbsorption
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Tactic.Linarith
 

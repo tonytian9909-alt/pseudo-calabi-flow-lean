@@ -1,10 +1,10 @@
 module
 
-public import Kahler.CoverAubinDensity
+public import Kahler.Energy.CoverAubinDensity
 public import Kahler.ComplexHessianMap
 public import Kahler.BallFamily
 public import Kahler.MetricBallNorm
-import Kahler.JetFamilyComp
+import Kahler.HolderSpaces.JetFamilyComp
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.NormNum
 

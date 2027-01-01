@@ -1,7 +1,7 @@
 module
 
 public import Kahler.SmoothPotential
-public import Kahler.MorreyInterior
+public import Kahler.Sobolev.MorreyInterior
 public import Kahler.LocalOscillation
 public import Kahler.Centering
 import Mathlib.Analysis.Calculus.MeanValue

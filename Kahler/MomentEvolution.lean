@@ -2,7 +2,7 @@ module
 
 public import Kahler.Moment
 public import Kahler.TimeWeight
-public import Kahler.Young
+public import Kahler.QuadraticAbsorption
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

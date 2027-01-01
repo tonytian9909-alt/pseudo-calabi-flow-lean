@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleFamily
+public import Kahler.HolderSpaces.LittleFamily
 
 /-! # Local postcomposition of little Hölder families
 

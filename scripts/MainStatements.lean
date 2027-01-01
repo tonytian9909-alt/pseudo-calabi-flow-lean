@@ -10,8 +10,8 @@ set_option warningAsError true
 #check PCF.Flow.manifold_higher_global_and_limit
 #print PCF.Flow.GlobalReferences
 #print PCF.Flow.LimitReferences
-#print PCF.LCMA.SpatialInputs
-#print PCF.LCMA.HeatTheory
+#print LCMA.SpatialInputs
+#print LCMA.HeatTheory
 #print PCF.Flow.MetricPath
 #print PCF.Flow.MetricEquationAt
 #print PCF.Flow.TangentFlow

@@ -1,9 +1,9 @@
 module
 
-public import Kahler.DbarCorrection
+public import Kahler.Dbar.DbarCorrection
 public import Kahler.SlopeEnergy
 public import Kahler.SmoothPotential
-import Kahler.DbarProduct
+import Kahler.Dbar.DbarProduct
 import Kahler.HolomorphicNull
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity

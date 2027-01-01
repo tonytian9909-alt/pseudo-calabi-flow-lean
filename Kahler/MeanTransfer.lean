@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ContactMeasure
+public import Kahler.Pluripotential.ContactMeasure
 
 /-! # Transferring a local integral between comparable finite measures -/
 @[expose] public section

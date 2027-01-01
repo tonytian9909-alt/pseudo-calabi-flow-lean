@@ -2,7 +2,7 @@ module
 
 public import Kahler.CoverEnergy
 public import Kahler.CoordinateDensity
-public import Kahler.LittleLogDensity
+public import Kahler.HolderSpaces.LittleLogDensity
 public import Kahler.RechartDescent
 public import Kahler.SliceLength
 import Mathlib.Tactic.NormNum

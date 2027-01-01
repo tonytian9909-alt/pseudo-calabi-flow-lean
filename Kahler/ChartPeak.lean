@@ -3,7 +3,7 @@ module
 public import Kahler.BallPeak
 public import Kahler.ChartMass
 public import Kahler.MetricBallNorm
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 public import Kahler.CoverEnergy
 import Kahler.LocalDensity
 

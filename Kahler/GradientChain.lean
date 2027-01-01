@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MovingPoincare
+public import Kahler.Sobolev.MovingPoincare
 public import Kahler.ScalarHessian
 import Mathlib.Tactic.Ring
 

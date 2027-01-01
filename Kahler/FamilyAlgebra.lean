@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleFamily
+public import Kahler.HolderSpaces.LittleFamily
 
 /-! # Operations on local little Hölder families -/
 @[expose] public section

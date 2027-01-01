@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinDensity
+public import Kahler.Energy.CoverAubinDensity
 
 /-! # Transport along a segment of Kähler metrics
 

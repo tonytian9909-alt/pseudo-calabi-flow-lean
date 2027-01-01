@@ -2,7 +2,7 @@ module
 
 public import Kahler.UpperClassical
 public import Kahler.UpperComparison
-public import Kahler.CoverAubinCocycleSegment
+public import Kahler.Energy.CoverAubinCocycleSegment
 
 /-! # Restrict the background alpha invariant to classical potentials -/
 @[expose] public section

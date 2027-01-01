@@ -1,7 +1,7 @@
 module
 
 public import Kahler.UpperClassical
-public import Kahler.ContactVolume
+public import Kahler.Pluripotential.ContactVolume
 import Mathlib.Tactic.NormNum
 
 /-! # A maximum principle for the implicit Monge–Ampère equation

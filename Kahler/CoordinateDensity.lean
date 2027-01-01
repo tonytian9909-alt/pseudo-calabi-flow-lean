@@ -2,7 +2,7 @@ module
 
 public import Kahler.OrbitDensity
 public import Kahler.CoordinatePullback
-public import Kahler.JetCoverSmooth
+public import Kahler.HolderSpaces.JetCoverSmooth
 
 /-! # Smooth scalars in both little Hölder spaces -/
 @[expose] public section

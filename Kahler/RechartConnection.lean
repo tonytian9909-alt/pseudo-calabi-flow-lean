@@ -2,7 +2,7 @@ module
 
 public import Kahler.CoverTensor
 public import Kahler.Rechart
-import Kahler.DbarVectorChange
+import Kahler.Dbar.DbarVectorChange
 import Mathlib.Tactic.NormNum
 
 /-! # Transport of the real metric and connection under reparametrization

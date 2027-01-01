@@ -3,7 +3,7 @@ module
 public import Kahler.SmoothOrbit
 public import Kahler.SpatialLift
 import Kahler.DerivativeEval
-import Kahler.JetFamilyComp
+import Kahler.HolderSpaces.JetFamilyComp
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Tactic.Choose
 

@@ -1,9 +1,9 @@
 module
 
-public import Kahler.JetDirectional
-public import Kahler.JetRestart
+public import Kahler.HolderSpaces.JetDirectional
+public import Kahler.HolderSpaces.JetRestart
 public import Kahler.NormalCover
-import Kahler.JetEhrling
+import Kahler.HolderSpaces.JetAbsorption
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Tactic.NormNum
 

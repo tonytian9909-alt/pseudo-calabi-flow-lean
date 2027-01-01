@@ -1,10 +1,10 @@
 module
 
 public import PCF.Flow.Inputs
-public import PCF.Flow.Interior
-public import PCF.Flow.Regularity
-public import PCF.Flow.Volume
-public import PCF.LCMA.Testing
+public import PCF.CkAlphaEstimate.Interior
+public import PCF.CkAlphaEstimate.Regularity
+public import PCF.Equation.Volume
+public import LCMA.Testing
 
 /-! # Both theorems over one compact metric probability background
 
@@ -42,7 +42,7 @@ theorem shortTime : LocalInputs m := a.criterion.localInputs a.geometry.contF
 theorem continuation : Continuation m where
   initialBound φ T ht sol := Model.initial_bound
     (a.continuous φ _ sol 0 (T/2) (fun _ h => ⟨h.1, h.2.trans_lt (half_lt_self ht)⟩))
-  chengTian := a.criterion.extend
+  extensionCriterion := a.criterion.extend
 
 variable [Nonempty X] [BorelSpace X] [IsProbabilityMeasure μ]
 
@@ -57,7 +57,7 @@ theorem normalization {φ : ℝ → H} {s T B : ℝ} (sol : m.Solution φ (Ico s
         (m.F (φ t) x + m.P (φ t) x) (Ico s T) t := by
   let data := a.geometry.of_volume μ a.mean
   have one : m.mean (fun _ => 1) = 1 := by rw [a.mean]; simp
-  refine data.chengTian_window one sol ?_ hb hf
+  refine data.criterion_window one sol ?_ hb hf
   intro u hu
   exact data.entropy_continuousOn one (a.continuous φ _ sol s u
     (fun _ h => ⟨h.1, h.2.trans_lt hu.2⟩))
@@ -67,7 +67,7 @@ variable [Measure.IsOpenPosMeasure μ]
 /-- Starting with the initial compact window, obtain the finite-time
 estimates and an extension with the given solution as its restriction. -/
 theorem finite {q : Observables H X}
-    (higher : ChengTian.Higher m.ctEquation a.criterion.norms q.size q.ellipticity)
+    (higher : ContinuationEstimates.Higher m.criterionEquation a.criterion.norms q.size q.ellipticity)
     {φ : ℝ → H} {T : ℝ} (ht : 0 < T) (sol : m.Solution φ (Ico 0 T)) :
     a.criterion.FiniteBounds q φ T :=
   let data := a.envelopes.toMomentInputs (a.geometry.of_volume μ a.mean) a.energy
@@ -92,7 +92,7 @@ theorem global_and_convergence
     (test : ∀ h, q.calabi h ^ 2 ≤ q.gradR h * q.diss h)
     (cov : Covariant G m q)
     (grad : q.gradF = a.criterion.norms.grad a.criterion.norms.p)
-    (higher : ChengTian.Higher m.ctEquation a.criterion.norms q.size q.ellipticity)
+    (higher : ContinuationEstimates.Higher m.criterionEquation a.criterion.norms q.size q.ellipticity)
     (compact : Compactness m q)
     (stab : MetricStability m q err) (recover : PotentialRecovery err)
     (rates : ∀ ψ, m.Solution ψ (Ici 0) → RateInputs G err ψ) (initial : H) :

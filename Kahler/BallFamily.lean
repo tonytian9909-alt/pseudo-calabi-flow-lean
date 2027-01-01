@@ -1,6 +1,6 @@
 module
 
-public import Kahler.JetFamilyAt
+public import Kahler.HolderSpaces.JetFamilyAt
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.FiniteDimension

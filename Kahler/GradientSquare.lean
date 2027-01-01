@@ -1,7 +1,7 @@
 module
 
 public import Kahler.LinearizedTest
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 public import Kahler.CoverRicciShift
 public import Kahler.CoverRicciContinuity
 import Mathlib.Tactic.NormNum

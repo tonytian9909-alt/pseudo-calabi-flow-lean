@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinFirstVariation
+public import Kahler.Energy.CoverAubinFirstVariation
 public import Kahler.JointBoundary
 import Kahler.ConvexParameter
 import Kahler.CoverPartition

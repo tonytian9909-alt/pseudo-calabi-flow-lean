@@ -1,7 +1,7 @@
 module
 
 public import Kahler.SmoothJet
-public import Kahler.LittleAlgebra
+public import Kahler.HolderSpaces.LittleAlgebra
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic.NormNum
 

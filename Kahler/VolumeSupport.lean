@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ProductVolume
+public import Kahler.ProductGeometry.ProductVolume
 
 /-! # Full support of the volume given by the real Gram densities -/
 @[expose] public section

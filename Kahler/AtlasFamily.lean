@@ -1,7 +1,7 @@
 module
 
 public import Kahler.JointStrong
-public import Kahler.JetFamilyComp
+public import Kahler.HolderSpaces.JetFamilyComp
 public import Kahler.MetricBallNorm
 public import Kahler.BallFamily
 import Kahler.OrbitSmooth

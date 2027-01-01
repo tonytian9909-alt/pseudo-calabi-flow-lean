@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleHolderCompact
+public import Kahler.HolderSpaces.LittleHolderCompact
 
 /-! # Local Hölder quotients and the uniform remainder
 

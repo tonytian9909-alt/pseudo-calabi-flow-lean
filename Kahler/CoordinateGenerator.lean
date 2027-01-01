@@ -3,7 +3,7 @@ module
 public import Kahler.ChartGradient
 public import Kahler.TranslationVelocity
 public import Kahler.OperatorExtension
-public import Kahler.LittleSmooth
+public import Kahler.HolderSpaces.LittleSmooth
 
 /-! # Infinitesimal action in little Hölder coordinates
 

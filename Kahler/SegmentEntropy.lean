@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverMabuchi
+public import Kahler.Energy.CoverMabuchi
 public import Kahler.SegmentOperator
 import Kahler.CoverPartition
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog

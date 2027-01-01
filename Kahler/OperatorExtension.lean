@@ -1,7 +1,7 @@
 module
 
-public import Kahler.LittleExtension
-public import Kahler.LittleRealization
+public import Kahler.HolderSpaces.LittleExtension
+public import Kahler.HolderSpaces.LittleRealization
 
 /-! # Extension of operator fields tested on a fixed vector -/
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import Kahler.Polydisc
-public import Kahler.PlurisubharmonicMax
+public import Kahler.Pluripotential.PlurisubharmonicMax
 import Kahler.CoverSegment
 
 /-! # Plurisubharmonic exhaustions and weights

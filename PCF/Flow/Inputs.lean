@@ -1,14 +1,16 @@
 module
 
-public import PCF.Flow.Convergence
-public import PCF.Flow.Local
-public import PCF.Flow.Normalization
-public import PCF.Flow.Change
-public import PCF.Flow.Envelope
-public import PCF.LCMA.Smoothing
+public import PCF.Convergence.Convergence
+public import PCF.ShortTime.MaximalSolution
+public import PCF.Equation.Normalization
+public import PCF.Properness.Change
+public import PCF.C0Estimate.Envelope
+public import LCMA.Smoothing
 
 /-!
-# Tian–Zheng §6.3 from the individual analytic inputs
+# Assembly of the existence and convergence estimates
+
+Tian–Zheng §6.3 from the individual analytic inputs.
 
 We use the same energy variation for the finite-time estimate and for
 dissipation at infinity. The LCMA argument starts at the oscillation

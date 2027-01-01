@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinDensity
+public import Kahler.Energy.CoverAubinDensity
 
 /-! # Continuity of the Ricci density and its trace
 

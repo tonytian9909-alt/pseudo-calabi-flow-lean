@@ -2,7 +2,7 @@ module
 
 public import Kahler.PerturbedVolume
 public import Kahler.FormScalar
-public import Kahler.MabuchiSegment
+public import Kahler.Energy.MabuchiSegment
 
 /-! # The unnormalized K-energy in different potential units
 

@@ -1,7 +1,7 @@
 module
 
 public import Kahler.RiemannianAverage
-public import Kahler.ContactRebase
+public import Kahler.Pluripotential.ContactRebase
 public import Kahler.ExponentialIntegrability
 public import Kahler.DetPencil
 public import Kahler.TraceOrder

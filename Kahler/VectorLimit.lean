@@ -1,6 +1,6 @@
 module
 
-public import Kahler.DbarVector
+public import Kahler.Dbar.DbarVector
 public import Kahler.LocalBiholomorphism
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.Jacobian

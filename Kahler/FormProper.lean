@@ -2,7 +2,7 @@ module
 
 public import Kahler.FormSlice
 public import Kahler.HermitianPullEquiv
-public import Kahler.DarvasMetric
+public import Kahler.PathDistance.D1Metric
 
 /-! # Properness modulo automorphisms on smooth Kähler potentials
 

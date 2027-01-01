@@ -1,6 +1,6 @@
 module
 
-public import Kahler.FlatDbar
+public import Kahler.Dbar.FlatDbar
 
 /-! # Holomorphic approximation on coordinate balls
 

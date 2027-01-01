@@ -1,6 +1,6 @@
 module
 
-public import Kahler.WeakLeviParts
+public import Kahler.Pluripotential.WeakLeviParts
 public import Mathlib.Analysis.Distribution.TestFunction
 
 /-! # The distributional Levi form on test functions

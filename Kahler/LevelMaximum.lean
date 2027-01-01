@@ -1,10 +1,10 @@
 module
 
 public import Kahler.RelativeMaximum
-public import Kahler.FaberKrahn
+public import Kahler.Sobolev.RelativeSpectralBound
 public import Kahler.CoverLevel
 public import Kahler.LevelMass
-public import Kahler.Stampacchia
+public import Kahler.Sobolev.DistributionIteration
 import Mathlib.Tactic.Linarith
 
 /-! # Relative maximum from the Faber–Krahn inequality

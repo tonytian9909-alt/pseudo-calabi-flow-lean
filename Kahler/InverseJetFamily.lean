@@ -1,9 +1,9 @@
 module
 
 public import Kahler.InverseJet
-public import Kahler.LittleParametric
-public import Kahler.LittleSmoothFamily
-import Kahler.JetFamilyAt
+public import Kahler.HolderSpaces.LittleParametric
+public import Kahler.HolderSpaces.LittleSmoothFamily
+import Kahler.HolderSpaces.JetFamilyAt
 
 /-! # Inverse coordinate jets evaluated along a moving chart -/
 @[expose] public section

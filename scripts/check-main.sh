@@ -10,7 +10,8 @@ case "$#:${1:-}" in
   0:|1:--fresh) ;;
   *) echo "usage: sh scripts/check-main.sh [--fresh]" >&2; exit 2 ;;
 esac
-lake --wfail build PCF.Main
+lake --wfail build LCMA PCF
+lake env lean -DwarningAsError=true scripts/CheckLCMA.lean
 lake env lean -DwarningAsError=true scripts/MainAudit.lean
 if ! report=$(lake env lean -DwarningAsError=true scripts/MainStatements.lean); then
   printf '%s\n' "$report" >&2

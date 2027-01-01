@@ -1,8 +1,8 @@
 module
 
 public import Kahler.MetricBallReferences
-public import Kahler.HeatHarnack
-public import Kahler.RiemannianHeat
+public import Kahler.Heat.HeatHarnack
+public import Kahler.Heat.RiemannianHeat
 import Mathlib.Tactic.Ring
 
 /-! # Applying the closed-manifold Li–Yau inequality

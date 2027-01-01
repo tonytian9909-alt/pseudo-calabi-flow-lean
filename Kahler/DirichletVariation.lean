@@ -1,7 +1,7 @@
 module
 
 public import Kahler.LinearizedSymmetry
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Tactic.NormNum
 

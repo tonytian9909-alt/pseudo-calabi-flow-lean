@@ -1,7 +1,7 @@
 module
 
 public import Kahler.ComplexHessianMap
-import Kahler.JetFamilyComp
+import Kahler.HolderSpaces.JetFamilyComp
 
 /-! # The complex Hessian after a smooth real change of variables
 

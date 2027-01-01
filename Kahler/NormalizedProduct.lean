@@ -1,9 +1,9 @@
 module
 
-public import Kahler.NonPluripolar
+public import Kahler.Pluripotential.NonPluripolar
 public import Kahler.UnitTopPower
 public import Kahler.RescalePotential
-public import Kahler.AffineMAScale
+public import Kahler.MongeAmpere.AffineMAScale
 
 /-! # Normalizing the background and the potential together
 

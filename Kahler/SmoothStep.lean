@@ -1,6 +1,6 @@
 module
 
-public import Kahler.AffineMA
+public import Kahler.MongeAmpere.AffineMA
 public import Kahler.ImplicitDensity
 
 /-! # Spatial smoothness of an implicit metric and its affine segment

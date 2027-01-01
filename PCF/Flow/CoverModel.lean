@@ -1,14 +1,14 @@
 module
 
-public import PCF.Flow.CanonicalLog
-public import Kahler.ContactBackground
+public import PCF.Equation.Poisson.CanonicalLog
+public import Kahler.Pluripotential.ContactBackground
 public import Kahler.RegularPath
-public import PCF.Flow.CoverChenHe
-public import PCF.Flow.CoverPressure
-public import PCF.Flow.CoverMoment
-public import PCF.Flow.ChenZhengCover
-public import PCF.ChenZheng.Normalization
-public import PCF.LCMA.Cover
+public import PCF.Continuation.PotentialEstimate
+public import PCF.Equation.Poisson.CoverPressure
+public import PCF.C0Estimate.CoverMoment
+public import PCF.ShortTime.UniformLocalTheory
+public import PCF.ShortTime.Normalization
+public import LCMA.Cover
 import Mathlib.Tactic.Abel
 
 /-! # One geometric realization for all three analytic branches
@@ -27,10 +27,10 @@ variable {H X κ E F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [CompactSpace X] [Nonempty X] [Fintype κ]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ} {a : ComplexCover (Fin n) κ X} {ν : Measure (Fin n → ℂ)} [ν.IsAddHaarMeasure]
-  {G : PCF.ChenZheng.Operator E F}
+  {G : PCF.ParabolicTheory.Operator E F}
 
 structure CoverFields (H : Type*) (a : ComplexCover (Fin n) κ X)
-    (G : PCF.ChenZheng.Operator E F) extends CoverChart H a G.ι where
+    (G : PCF.ParabolicTheory.Operator E F) extends CoverChart H a G.ι where
   domain_eq : G.U = toCoverChart.domain
   log_eq : EqOn G.H toCoverChart.canonicalLog G.U
 
@@ -68,7 +68,7 @@ theorem CoverFields.regular (f : CoverFields H a G) (v : E) :
 /-- Add the pointwise Poisson equation after checking the projected
 source in the raw coordinate spaces. -/
 structure CoverModel (H : Type*) (a : ComplexCover (Fin n) κ X)
-    (ν : Measure (Fin n → ℂ)) [ν.IsAddHaarMeasure] (G : PCF.ChenZheng.Operator E F)
+    (ν : Measure (Fin n → ℂ)) [ν.IsAddHaarMeasure] (G : PCF.ParabolicTheory.Operator E F)
     extends CoverFields H a G where
   smoothGeometry : toCoverChart.SmoothGeometry
   poisson : ∀ h x, (family.u h).laplacian (fun y => lower.ev y (G.ι (G.P (toCoverChart.coord h)))) x =
@@ -124,7 +124,7 @@ omit [Nonempty X] in
 theorem twice (h : H) : a.Twice (c.Q h) := c.regular (G.P (c.coord h))
 
 def model : Model H X where
-  toPressure := c.family.pressureOfChenZheng ν c.dim c.Q (c.family.b.meanScalar ν) c.twice c.poisson
+  toPressure := c.family.pressureOfOppositeSign ν c.dim c.Q (c.family.b.meanScalar ν) c.twice c.poisson
   potential := c.family.φ
   smooth := c.smooth
   mabuchi h := c.family.b.mabuchi ν (c.family.u h) (c.family.φ h)
@@ -140,7 +140,7 @@ theorem centered (h : H) :
 
 theorem pressure_eq (h : H) (x : X) :
     c.model.P h x = (∫ y, c.Q h y ∂(c.family.u h).probability ν) - c.Q h x :=
-  c.family.pressureOfChenZheng_eq ν c.dim c.Q (c.family.b.meanScalar ν) c.twice c.poisson h x
+  c.family.pressureOfOppositeSign_eq ν c.dim c.Q (c.family.b.meanScalar ν) c.twice c.poisson h x
 
 def charts : c.model.InCharts a where
   b := c.family.b
@@ -168,7 +168,7 @@ theorem tested (hp : UniformMovingPoincare (c.family.b.energyFamily a.cutoffs ν
 
 /-- The first variation acts on the lower norm. Regularity and
 reconstruction are only needed for strong paths starting in the model. -/
-structure SliceData extends ChenZheng.EnergySlice G c.coord c.smooth where
+structure SliceData extends ParabolicTheory.EnergySlice G c.coord c.smooth where
   integral : ∀ h f, mean (c.coord h) f =
     ∫ x, c.ev x f ∂(c.family.u h).probability ν
 
@@ -182,7 +182,7 @@ theorem SliceData.pressure_mean (h : H) :
   simp_rw [c.density]
   exact c.family.movingIntegral ν h (c.family.F h)
 
-def SliceData.realization : ChenZheng.Realization c.model G where
+def SliceData.realization : ParabolicTheory.Realization c.model G where
   coord := c.coord
   adm := c.adm
   data := d.toEnergySlice

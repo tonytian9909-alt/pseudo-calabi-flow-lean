@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleHolder
+public import Kahler.HolderSpaces.LittleHolder
 public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Analysis.Normed.Group.Real
 

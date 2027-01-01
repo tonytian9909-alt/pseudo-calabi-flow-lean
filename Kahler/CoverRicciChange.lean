@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverMabuchi
+public import Kahler.Energy.CoverMabuchi
 import Mathlib.Tactic.Ring
 
 /-! # Change of reference metric

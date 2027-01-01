@@ -2,7 +2,7 @@ module
 
 public import Kahler.LichnerowiczScale
 public import Kahler.CauchyRiemann
-public import Kahler.DbarProduct
+public import Kahler.Dbar.DbarProduct
 
 /-! # The antiholomorphic derivative of a raised gradient
 

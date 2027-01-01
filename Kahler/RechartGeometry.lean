@@ -1,7 +1,7 @@
 module
 
 public import Kahler.BallRefinement
-public import Kahler.CoverAubinDensity
+public import Kahler.Energy.CoverAubinDensity
 public import Kahler.CoverResolvent
 
 /-! # Scalar operators under refinement of complex coordinates

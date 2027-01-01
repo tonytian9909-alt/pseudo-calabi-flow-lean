@@ -1,6 +1,6 @@
 module
 
-public import Kahler.FaberKrahn
+public import Kahler.Sobolev.RelativeSpectralBound
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

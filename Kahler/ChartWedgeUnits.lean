@@ -1,7 +1,7 @@
 module
 
 public import Kahler.ChartWedgeMeasure
-public import Kahler.ContactDensityUnits
+public import Kahler.Pluripotential.ContactDensityUnits
 import Kahler.ChartMeasureDensity
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

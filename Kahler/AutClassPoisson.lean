@@ -3,7 +3,7 @@ module
 public import Kahler.GlobalPrimitive
 public import Kahler.AutDifferenceShrink
 public import Kahler.IncrementCocycle
-public import Kahler.DolbeaultCocycle
+public import Kahler.Dbar.DolbeaultCocycle
 
 /-! # The identity component preserves a Kähler class
 

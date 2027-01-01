@@ -14,4 +14,7 @@ rev = "v4.37.1"
 name = "Kahler"
 
 [[lean_lib]]
+name = "LCMA"
+
+[[lean_lib]]
 name = "PCF"

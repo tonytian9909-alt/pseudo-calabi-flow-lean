@@ -1,7 +1,7 @@
 module
 
 public import Kahler.LeviMeasure
-public import Kahler.WeakLeviMollify
+public import Kahler.Pluripotential.WeakLeviMollify
 public import Kahler.LeviTrace
 import Kahler.CircleBall
 import Kahler.HolomorphicMollify

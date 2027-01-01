@@ -1,7 +1,7 @@
 module
 
 public import Kahler.MetricGradient
-public import Kahler.ProductMetricForm
+public import Kahler.ProductGeometry.ProductMetricForm
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! # Differentiability of metric gradients and product metrics -/

@@ -4,7 +4,7 @@ public import Kahler.BallRefinement
 public import Kahler.ChartLinked
 import Kahler.BackgroundConnected
 import Kahler.CurveStep
-import Kahler.DbarVectorChange
+import Kahler.Dbar.DbarVectorChange
 import Kahler.UpperSpeed
 
 /-! # Chart distance under a change of complex coordinates

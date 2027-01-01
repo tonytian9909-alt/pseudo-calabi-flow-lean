@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Tactic.Linarith
 

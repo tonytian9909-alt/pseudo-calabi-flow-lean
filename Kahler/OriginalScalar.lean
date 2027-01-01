@@ -2,7 +2,7 @@ module
 
 public import Kahler.LocalKahler
 public import Kahler.ScalarSymmetry
-import Kahler.CoverAubinDensity
+import Kahler.Energy.CoverAubinDensity
 import Mathlib.Tactic.NormNum
 
 /-! # Scalar curvature and the complex Laplacian in the original atlas

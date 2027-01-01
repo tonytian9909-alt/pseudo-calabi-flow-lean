@@ -1,7 +1,7 @@
 module
 
 public import Kahler.RicciWedge
-public import Kahler.CoverMabuchiCocycle
+public import Kahler.Energy.CoverMabuchiCocycle
 import Kahler.CoverPartition
 
 /-! # K-energy based at a fixed Kähler form

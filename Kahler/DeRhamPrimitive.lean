@@ -1,7 +1,7 @@
 module
 
 public import Kahler.DDbarFundamental
-public import Kahler.DolbeaultPrimitive
+public import Kahler.Dbar.DolbeaultPrimitive
 public import Kahler.FormPotential
 import Kahler.RealOneFormPrimitive
 import Kahler.PrimitiveJump

@@ -1,7 +1,7 @@
 module
 
 public import Kahler.BackgroundPoisson
-public import Kahler.DolbeaultStokes
+public import Kahler.Dbar.DolbeaultStokes
 public import Kahler.CoverShrink
 public import Kahler.CoverPartition
 public import Kahler.PluriharmonicSmooth

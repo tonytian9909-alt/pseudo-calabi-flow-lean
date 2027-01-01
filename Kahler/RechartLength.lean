@@ -2,7 +2,7 @@ module
 
 public import Kahler.RechartNormalization
 public import Kahler.CoverEnergy
-public import Kahler.CscK
+public import Kahler.Energy.CscK
 
 /-! # Intrinsic length and scalar curvature on a refined cover
 

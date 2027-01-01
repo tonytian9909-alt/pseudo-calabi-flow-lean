@@ -1,6 +1,6 @@
 module
 
-public import Kahler.WeakLeviParts
+public import Kahler.Pluripotential.WeakLeviParts
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Tactic.NormNum

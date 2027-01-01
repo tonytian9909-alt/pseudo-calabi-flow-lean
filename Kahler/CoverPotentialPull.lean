@@ -1,7 +1,7 @@
 module
 
 public import Kahler.CoverBiholomorph
-public import Kahler.CoverAubinCocycleSegment
+public import Kahler.Energy.CoverAubinCocycleSegment
 public import Kahler.CoverShift
 import Mathlib.Tactic.NormNum
 

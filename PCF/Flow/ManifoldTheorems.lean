@@ -1,10 +1,10 @@
 module
 
-public import Kahler.CovariantGerm
+public import Kahler.Covariant.CovariantGerm
 public import Kahler.FullScalar
 public import PCF.Flow.ManifoldProblem
 public import PCF.Flow.MetricProblem
-public import PCF.Flow.FormProperness
+public import PCF.Properness.FormProperness
 
 /-! # The pseudo-Calabi flow and its limit on the original tangent bundle
 

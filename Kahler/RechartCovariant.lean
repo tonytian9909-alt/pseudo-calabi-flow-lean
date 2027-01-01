@@ -1,7 +1,7 @@
 module
 
 public import Kahler.RechartConnection
-public import Kahler.CovariantSobolev
+public import Kahler.Covariant.CovariantSobolev
 import Kahler.RechartHeat
 import Kahler.TensorPullback
 

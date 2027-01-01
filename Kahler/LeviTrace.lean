@@ -1,7 +1,7 @@
 module
 
-public import Kahler.WeakLevi
-public import Kahler.PlurisubharmonicMax
+public import Kahler.Pluripotential.WeakLevi
+public import Kahler.Pluripotential.PlurisubharmonicMax
 import Mathlib.Tactic.Linarith
 
 /-! # The complex line test in real coordinates -/

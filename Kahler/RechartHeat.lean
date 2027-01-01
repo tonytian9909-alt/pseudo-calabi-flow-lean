@@ -2,7 +2,7 @@ module
 
 public import Kahler.RechartJoint
 public import Kahler.RechartNormalization
-public import Kahler.HeatTrace
+public import Kahler.Heat.HeatTrace
 
 /-! # Classical heat solutions and initial traces under a change of charts
 

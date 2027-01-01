@@ -1,7 +1,7 @@
 module
 
 public import Kahler.CoverResolvent
-import Kahler.Young
+import Kahler.QuadraticAbsorption
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

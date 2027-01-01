@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinComparison
+public import Kahler.Energy.CoverAubinComparison
 import Kahler.CoverComparison
 
 /-! # A metric upper bound from a lower bound and a volume ratio

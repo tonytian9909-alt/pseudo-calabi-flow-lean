@@ -3,7 +3,7 @@ module
 public import Kahler.InteriorSchauder
 public import Kahler.HessianAbsorption
 public import Kahler.ChartHessianField
-import Kahler.JetEhrling
+import Kahler.HolderSpaces.JetAbsorption
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

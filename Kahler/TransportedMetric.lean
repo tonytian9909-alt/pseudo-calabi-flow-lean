@@ -1,9 +1,9 @@
 module
 
 public import Kahler.ActionFields
-public import Kahler.LittleMatrixFamily
+public import Kahler.HolderSpaces.LittleMatrixFamily
 public import Kahler.GluingCharts
-public import Kahler.LittleLogDensity
+public import Kahler.HolderSpaces.LittleLogDensity
 
 /-! # Two smooth moving fields for a real action on a complex atlas
 

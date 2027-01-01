@@ -1,8 +1,8 @@
 module
 
-public import Kahler.WeakLeviLimit
-public import Kahler.WeakLeviPSH
-public import Kahler.MongeAmpereEnvelope
+public import Kahler.Pluripotential.WeakLeviLimit
+public import Kahler.Pluripotential.WeakLeviPSH
+public import Kahler.MongeAmpere.MongeAmpereEnvelope
 
 /-! # Continuous Kähler potentials and distributional positivity
 

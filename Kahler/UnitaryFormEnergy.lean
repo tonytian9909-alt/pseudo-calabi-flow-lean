@@ -1,7 +1,7 @@
 module
 
-public import Kahler.DbarFrame
-public import Kahler.DbarEnergy
+public import Kahler.Dbar.DbarFrame
+public import Kahler.Dbar.DbarEnergy
 public import Kahler.FundamentalVolume
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Ring

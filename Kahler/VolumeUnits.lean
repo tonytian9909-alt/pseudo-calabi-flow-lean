@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ContactRebase
+public import Kahler.Pluripotential.ContactRebase
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! # Geometric mass and probability normalization

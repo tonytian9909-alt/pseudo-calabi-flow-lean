@@ -1,7 +1,7 @@
 module
 
 public import Kahler.RelativeDensity
-public import Kahler.CZLogSecant
+public import Kahler.Parabolic.LogDetSecant
 
 /-! # A positive Monge–Ampère equation in logarithmic coordinates
 

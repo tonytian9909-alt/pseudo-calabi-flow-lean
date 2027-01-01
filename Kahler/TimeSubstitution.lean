@@ -1,6 +1,6 @@
 module
 
-public import Kahler.HeatCoordinates
+public import Kahler.Heat.HeatCoordinates
 public import Kahler.Superposition
 
 /-! # Smooth substitution with parameters and explicit time dependence

@@ -1,8 +1,8 @@
 module
 
 public import Kahler.OriginalScalar
-public import Kahler.CscK
-import Kahler.CoverAubinDensity
+public import Kahler.Energy.CscK
+import Kahler.Energy.CoverAubinDensity
 
 /-! # Constant scalar curvature on the original charts
 

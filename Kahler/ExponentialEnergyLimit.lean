@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MongeAmpereEnvelope
+public import Kahler.MongeAmpere.MongeAmpereEnvelope
 import Kahler.WeakIntegralCLM
 
 /-! # Exponential energy inequalities for continuous potentials

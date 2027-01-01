@@ -1,7 +1,7 @@
 module
 
-public import Kahler.JetCoordinates
-public import Kahler.JetFamilyAt
+public import Kahler.HolderSpaces.JetCoordinates
+public import Kahler.HolderSpaces.JetFamilyAt
 public import Kahler.ChartTranslationLip
 import Mathlib.Tactic.Choose
 

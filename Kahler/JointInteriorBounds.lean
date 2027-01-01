@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-import Kahler.JetFamilyAt
+import Kahler.HolderSpaces.JetFamilyAt
 
 /-! # Uniform spatial derivative bounds near a parameter
 

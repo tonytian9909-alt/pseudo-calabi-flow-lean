@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ParabolicExtrema
+public import Kahler.Parabolic.ParabolicExtrema
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

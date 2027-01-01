@@ -1,11 +1,11 @@
 module
 
-public import PCF.Flow.ScalarGlobal
-public import PCF.Flow.ChartClass
-public import PCF.Flow.NormalizedSymmetry
-public import PCF.Flow.CoverRigidity
-public import PCF.Flow.CoverSpectrum
-public import PCF.Flow.AtlasGeometry
+public import PCF.Continuation.ScalarGlobal
+public import PCF.Equation.Charts.ChartClass
+public import PCF.Properness.NormalizedSymmetry
+public import PCF.Properness.CoverRigidity
+public import PCF.Dissipation.CoverSpectrum
+public import PCF.CkAlphaEstimate.AtlasGeometry
 
 /-! # Specialization to the normalized smooth slice of a given atlas
 
@@ -70,7 +70,7 @@ theorem global :
   intro d
   exact fun e => d.global ⟨e,spatial⟩
 
-open PCF.Flow.ChenZheng
+open PCF.Flow.ParabolicTheory
 
 /-- Properness uses the ambient Darvas distance and the identity
 component of the biholomorphisms. The test functions and the

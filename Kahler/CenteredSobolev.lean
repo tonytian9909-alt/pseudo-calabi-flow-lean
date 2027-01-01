@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MovingPoincare
+public import Kahler.Sobolev.MovingPoincare
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Tactic.Linarith

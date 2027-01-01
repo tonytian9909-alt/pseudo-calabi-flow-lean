@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CovariantDivergence
+public import Kahler.Covariant.CovariantDivergence
 public import Kahler.IntrinsicGradient
 public import Kahler.CoordinateLaplacian
 import Kahler.MetricGradientRegular

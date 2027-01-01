@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ParabolicExtrema
+public import Kahler.Parabolic.ParabolicExtrema
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 

@@ -1,7 +1,7 @@
 module
 
-public import Kahler.SurfaceCentered
-public import Kahler.NashSobolev
+public import Kahler.Sobolev.SurfaceCentered
+public import Kahler.Sobolev.EntropySobolev
 public import Kahler.SmoothMovingEstimates
 
 /-! # Moving inequalities from dimension-specific centered estimates

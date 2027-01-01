@@ -2,7 +2,7 @@ module
 
 public import Kahler.FormPotentials
 public import Kahler.FormEnergy
-public import Kahler.AubinMixed
+public import Kahler.Energy.AubinMixed
 import Kahler.CoverPartition
 
 /-! # The zero-energy slice of a Kähler form

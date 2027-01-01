@@ -1,10 +1,10 @@
 module
 
 public import PCF.Flow.FormProblem
-public import PCF.Flow.ManifoldMetric
+public import PCF.Equation.ManifoldMetric
 public import Kahler.ManifoldJoint
 public import Kahler.ClosedManifold
-public import PCF.Flow.CovariantLimit
+public import PCF.Convergence.CovariantLimit
 
 /-! # The given manifold and its real differentiable structure
 

@@ -1,8 +1,8 @@
 module
 
 public import PCF.Flow.RefinedProblem
-public import PCF.Flow.InitialLimit
-public import PCF.Flow.ClassicalSolution
+public import PCF.Convergence.InitialLimit
+public import PCF.ShortTime.ClassicalSolution
 public import Kahler.RechartHeat
 public import Kahler.RechartInequalities
 public import Kahler.SmoothMovingEstimates

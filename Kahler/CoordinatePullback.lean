@@ -1,7 +1,7 @@
 module
 
-public import Kahler.JetPullback
-public import Kahler.JetCoordinates
+public import Kahler.HolderSpaces.JetPullback
+public import Kahler.HolderSpaces.JetCoordinates
 public import Kahler.ScalarPullback
 
 /-! # Pullbacks in equivalent coordinates

@@ -1,7 +1,7 @@
 module
 
-public import Kahler.LittleFamily
-public import Kahler.JetNorm
+public import Kahler.HolderSpaces.LittleFamily
+public import Kahler.HolderSpaces.JetNorm
 import Mathlib.Tactic.NormNum
 
 /-! # Continuous families of little Hölder jets

@@ -1,6 +1,6 @@
 module
 
-public import Kahler.FrozenCover
+public import Kahler.Parabolic.FrozenCover
 public import Kahler.TimeLift
 
 /-! # A normalized time lift in one fixed point chart

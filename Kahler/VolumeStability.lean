@@ -1,7 +1,7 @@
 module
 
 public import Kahler.LinearizedTest
-public import Kahler.CoverAubinCocycleSegment
+public import Kahler.Energy.CoverAubinCocycleSegment
 import Kahler.TraceKernel
 import Kahler.TraceOrder
 import Kahler.CoverLengthTrace

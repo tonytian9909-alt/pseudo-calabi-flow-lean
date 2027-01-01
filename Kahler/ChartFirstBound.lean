@@ -1,7 +1,7 @@
 module
 
 public import Kahler.GradientChartIntegral
-public import Kahler.MorreyInterior
+public import Kahler.Sobolev.MorreyInterior
 import Kahler.SpeedDual
 import Mathlib.Tactic.NormNum
 

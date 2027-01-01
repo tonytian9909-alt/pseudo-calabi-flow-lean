@@ -1,7 +1,7 @@
 module
 
-public import Kahler.CZSpatial
-public import Kahler.UnitBallNorm
+public import Kahler.Parabolic.SpatialDifferenceQuotient
+public import Kahler.HolderSpaces.UnitBallNorm
 import Mathlib.Tactic.Positivity
 
 /-! # Reading ordinary operator norms from directional Schauder bounds -/

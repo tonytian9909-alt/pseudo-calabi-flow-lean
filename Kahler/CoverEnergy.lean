@@ -2,7 +2,7 @@ module
 
 public import Kahler.CoverProbability
 public import Kahler.CoverLength
-public import Kahler.UniformSobolev
+public import Kahler.Sobolev.UniformSobolev
 
 /-! # Energy tests on positive potentials of a compact complex cover
 

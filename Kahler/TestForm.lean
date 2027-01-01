@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ContactObstacle
+public import Kahler.Pluripotential.ContactObstacle
 public import Kahler.UpperTest
 
 /-! # Affine changes of the potential in a chart test -/

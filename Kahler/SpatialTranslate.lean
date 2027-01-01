@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CZSpatial
+public import Kahler.Parabolic.SpatialDifferenceQuotient
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.NormNum
 

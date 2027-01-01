@@ -1,7 +1,7 @@
 module
 
 public import Kahler.LinearizedTest
-public import Kahler.CoverAubinDensity
+public import Kahler.Energy.CoverAubinDensity
 public import Kahler.JointBoundary
 import Mathlib.Tactic.NormNum
 

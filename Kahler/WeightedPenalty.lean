@@ -1,6 +1,6 @@
 module
 
-public import Kahler.EnvelopePenalty
+public import Kahler.Pluripotential.EnvelopePenalty
 public import Kahler.AffineComparison
 import Kahler.CoverRicciChange
 import Mathlib.Tactic.Linarith

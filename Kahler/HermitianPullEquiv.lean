@@ -1,7 +1,7 @@
 module
 
 public import Kahler.HermitianPull
-import Kahler.DbarVectorChange
+import Kahler.Dbar.DbarVectorChange
 
 /-! # Hermitian pullbacks in coordinates and on vectors
 

@@ -1,8 +1,8 @@
 module
 
 public import Kahler.CoverJacobianBound
-public import Kahler.CoverAubinDensity
-public import Kahler.CoverMabuchi
+public import Kahler.Energy.CoverAubinDensity
+public import Kahler.Energy.CoverMabuchi
 
 /-! # Independence of extensions outside chart domains
 

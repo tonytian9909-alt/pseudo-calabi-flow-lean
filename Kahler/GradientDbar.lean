@@ -1,9 +1,9 @@
 module
 
-public import Kahler.DbarVectorChange
-public import Kahler.DbarFrameBound
+public import Kahler.Dbar.DbarVectorChange
+public import Kahler.Dbar.DbarFrameBound
 public import Kahler.GradientHolomorphic
-public import Kahler.FlatDbar
+public import Kahler.Dbar.FlatDbar
 public import Kahler.FrameInChart
 import Mathlib.Tactic.NormNum
 

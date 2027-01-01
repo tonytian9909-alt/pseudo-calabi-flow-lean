@@ -1,6 +1,6 @@
 module
 
-public import Kahler.UnitBallInterpolation
+public import Kahler.HolderSpaces.UnitBallInterpolation
 public import Kahler.DiscreteInterpolation
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Linarith

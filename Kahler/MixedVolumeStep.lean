@@ -1,7 +1,7 @@
 module
 
 public import Kahler.TraceOrder
-import Kahler.ContactVolume
+import Kahler.Pluripotential.ContactVolume
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

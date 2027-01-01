@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CovariantBounds
+public import Kahler.Covariant.CovariantBounds
 public import Kahler.RealMetricFrame
 public import Kahler.FrameTensorNorm
 public import Kahler.Christoffel

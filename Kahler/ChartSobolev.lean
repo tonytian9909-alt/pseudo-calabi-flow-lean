@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CovariantSobolev
+public import Kahler.Covariant.CovariantSobolev
 public import Kahler.AtlasSobolev
 import Kahler.ReverseFrame
 import Kahler.GradientChartIntegral

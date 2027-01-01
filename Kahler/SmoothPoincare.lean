@@ -6,7 +6,7 @@ public import Kahler.RiemannianVolume
 public import Mathlib.MeasureTheory.Integral.Average
 import Kahler.CoverPartition
 import Kahler.ChartMollify
-import Kahler.ProductVolume
+import Kahler.ProductGeometry.ProductVolume
 import Kahler.RealEnergy
 import Kahler.CoverResolvent
 import Mathlib.MeasureTheory.Integral.Prod

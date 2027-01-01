@@ -2,9 +2,9 @@ module
 
 public import Kahler.ComplexCover
 public import Kahler.ChartTranslationLip
-public import Kahler.LittleRealization
-public import Kahler.LittleSmoothFamily
-import Kahler.LittleGluing
+public import Kahler.HolderSpaces.LittleRealization
+public import Kahler.HolderSpaces.LittleSmoothFamily
+import Kahler.HolderSpaces.LittleGluing
 
 /-! # Smoothness of little Hölder families in local charts
 

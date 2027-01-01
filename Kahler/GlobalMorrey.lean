@@ -1,6 +1,6 @@
 module
 
-public import Kahler.MorreyInterior
+public import Kahler.Sobolev.MorreyInterior
 public import Kahler.ChartTranslationLip
 public import Kahler.CompactCover
 

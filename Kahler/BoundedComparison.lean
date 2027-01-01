@@ -3,7 +3,7 @@ module
 public import Kahler.BoundedClassical
 public import Kahler.EuclideanSymbol
 import Kahler.EuclideanMaximum
-import Kahler.ParabolicBarrier
+import Kahler.Parabolic.ParabolicBarrier
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

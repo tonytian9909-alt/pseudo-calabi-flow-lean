@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinCocycle
+public import Kahler.Energy.CoverAubinCocycle
 public import Kahler.CoverKernel
 
 /-! # Uniqueness on an Aubin–Mabuchi energy slice

@@ -1,7 +1,7 @@
 module
 
-public import Kahler.JetCoercivity
-public import Kahler.ParabolicData
+public import Kahler.HolderSpaces.JetCoercivity
+public import Kahler.Parabolic.ParabolicData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 

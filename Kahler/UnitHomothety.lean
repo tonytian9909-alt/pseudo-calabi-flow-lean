@@ -1,7 +1,7 @@
 module
 
 public import Kahler.UnitIntersection
-public import Kahler.ContactUnits
+public import Kahler.Pluripotential.ContactUnits
 
 /-! # Unit top power is independent of preliminary positive rescaling
 

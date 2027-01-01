@@ -69,7 +69,7 @@ private def proofs (env : Environment) (root : Name) : NameSet := Id.run do
     let some v := info.value? (allowOpaque := true) | continue
     for d in v.getUsedConstants do
       let owner := privateToUserName d
-      if (`PCF).isPrefixOf owner || (`Kahler).isPrefixOf owner then
+      if (`PCF).isPrefixOf owner || (`LCMA).isPrefixOf owner || (`Kahler).isPrefixOf owner then
         unless seen.contains d do todo := todo.push d
   return seen
 
@@ -91,6 +91,14 @@ run_cmd do
       `Kahler.ComplexCover.Form.ProperModulo, `Kahler.ComplexCover.Form.BermanMinimum.inClass,
       `Kahler.ComplexCover.Form.BermanUniqueness.inClass] do
     if existence.contains n then throwError "Existence now uses {n}"
+  -- Check the analytic interfaces actually used by the existence proof.
+  for n in #[`PCF.Flow.Estimates.finite_density, `PCF.Flow.Pressure.modulus,
+      `LCMA.UniformResolvent.traceEstimate, `LCMA.CoverEstimates.of_smooth,
+      `PCF.ContinuationEstimates.GradientEstimates.gradient,
+      `PCF.ContinuationEstimates.Analysis.c2_of_gradient,
+      `PCF.ContinuationEstimates.criterion, `PCF.Flow.CriterionInputs.extend,
+      `PCF.Flow.long_time_of_density] do
+    unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
   let equation := proofs env `PCF.Flow.TangentFlow.curvatureAt
   for n in #[`PCF.Flow.ScalarFlowAt.iff_pressure, `PCF.Flow.ScalarFlowAt.iff_curvature] do
     unless equation.contains n do throwError "Missing velocity identity {n}"
@@ -111,9 +119,17 @@ run_cmd do
     if (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n ||
         #[`PCF, `PCF.ToricFlow, `PCF.Regularity, `Kahler.Lieberman].contains n then
       throwError "Unexpected main-line import {n}"
-    unless (`Kahler).isPrefixOf n || (`PCF).isPrefixOf n do continue
-    if (`Kahler).isPrefixOf n && data.imports.any (fun i => (`PCF).isPrefixOf i.module) then
-      throwError "Shared module {n} imports PCF"
+    unless (`Kahler).isPrefixOf n || (`LCMA).isPrefixOf n || (`PCF).isPrefixOf n do continue
+    for i in data.imports do
+      if (`Kahler).isPrefixOf n &&
+          ((`LCMA).isPrefixOf i.module || (`PCF).isPrefixOf i.module) then
+        throwError "Shared geometry {n} imports {i.module}"
+      if (`LCMA).isPrefixOf n && (`PCF).isPrefixOf i.module then
+        throwError "Elliptic theory {n} imports {i.module}"
+      if ((`PCF.W1pEstimate.Static).isPrefixOf n || n == `PCF.W1pEstimate.Modulus) &&
+          (`PCF).isPrefixOf i.module && !(`PCF.W1pEstimate.Static).isPrefixOf i.module &&
+          i.module != `PCF.W1pEstimate.Modulus then
+        throwError "Static calculation {n} imports {i.module}"
     if listing then IO.println s!"SOURCE {n}"
     files := files + 1
     for decl in data.constants do

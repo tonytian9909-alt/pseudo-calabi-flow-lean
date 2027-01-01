@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 public import Kahler.CoverPartition
 
 /-! # Normalizing the kernel of the scalar Laplacian

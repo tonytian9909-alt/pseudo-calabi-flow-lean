@@ -2,7 +2,7 @@ module
 
 public import Kahler.MetricBallNorm
 public import Kahler.CoverTrace
-public import Kahler.CZSpatial
+public import Kahler.Parabolic.SpatialDifferenceQuotient
 public import Kahler.RealPrincipal
 
 /-! # The forward trace from a local second derivative bound

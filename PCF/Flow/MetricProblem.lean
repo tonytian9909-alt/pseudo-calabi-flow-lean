@@ -1,7 +1,7 @@
 module
 
 public import PCF.Flow.BackgroundProblem
-public import PCF.Flow.IntrinsicProper
+public import PCF.Properness.IntrinsicProper
 public import Kahler.RateCongruence
 import Mathlib.Tactic.NormNum
 

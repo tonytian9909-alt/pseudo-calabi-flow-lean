@@ -3,7 +3,7 @@ module
 public import Kahler.EuclideanSchauder
 public import Kahler.ComplexHessianMap
 public import Kahler.LinearizedTrace
-import Kahler.LittleSuperposition
+import Kahler.HolderSpaces.LittleSuperposition
 import Kahler.MatrixInverse
 
 /-! # Relative trace on little Hölder fields

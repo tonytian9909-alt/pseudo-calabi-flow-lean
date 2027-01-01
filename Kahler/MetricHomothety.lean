@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ContactUnits
+public import Kahler.Pluripotential.ContactUnits
 public import Kahler.VolumeScale
 
 /-! # Volume and probability under a positive homothety

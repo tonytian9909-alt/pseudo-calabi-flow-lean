@@ -1,6 +1,6 @@
 module
 
-public import Kahler.ProductSlab
+public import Kahler.ProductGeometry.ProductSlab
 
 /-! # Sharp radius for avoiding the boundary of a product slab
 

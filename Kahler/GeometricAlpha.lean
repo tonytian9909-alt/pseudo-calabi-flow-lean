@@ -3,7 +3,7 @@ module
 public import Kahler.AtlasAlpha
 public import Kahler.DiscIntegrability
 public import Kahler.UnitAlpha
-public import Kahler.PSHCover
+public import Kahler.Pluripotential.PSHCover
 import Kahler.WedgeProbability
 import Mathlib.Tactic.Ring
 

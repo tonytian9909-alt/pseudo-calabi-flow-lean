@@ -1,7 +1,7 @@
 module
 
 public import Kahler.FixedMetricBounds
-public import Kahler.ReverseCovariant
+public import Kahler.Covariant.ReverseCovariant
 public import Kahler.FrameOperatorBound
 public import Kahler.MetricTensor
 import Mathlib.Tactic.Choose

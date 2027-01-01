@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LiSchoen
+public import Kahler.Heat.SubharmonicMeanBound
 public import Kahler.MeanScale
 import Kahler.ExponentialLaplacian
 import Mathlib.Tactic.Linarith

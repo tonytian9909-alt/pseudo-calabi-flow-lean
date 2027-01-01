@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinGreen
+public import Kahler.Energy.CoverAubinGreen
 import Kahler.DetPencil
 import Kahler.CompactParameter
 import Mathlib.Analysis.Calculus.Deriv.Add

@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinCocycle
+public import Kahler.Energy.CoverAubinCocycle
 import Kahler.CoverKernel
 import Kahler.ChartMetric
 import Mathlib.Tactic.NormNum

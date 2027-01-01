@@ -1,10 +1,10 @@
 module
 
-public import PCF.Flow.CoverHigher
-public import PCF.Flow.CoverEstimates
-public import PCF.Flow.CoverAction
-public import PCF.Flow.SpeedTransport
-public import PCF.Flow.DissNatural
+public import PCF.Flow.ConvergenceObservables
+public import PCF.Flow.FiniteTimeEstimates
+public import PCF.Properness.CoverAction
+public import PCF.Dissipation.SpeedTransport
+public import PCF.Dissipation.DissNatural
 
 /-! # One geometric route to both normalized pseudo-Calabi flow theorems
 
@@ -16,7 +16,7 @@ continuation criterion among the arguments of these results.
 @[expose] public section
 noncomputable section
 namespace PCF.Flow.CoverModel
-open Kahler MeasureTheory Set PCF.Flow.ChenZheng
+open Kahler MeasureTheory Set PCF.Flow.ParabolicTheory
 open scoped ContDiff
 
 variable {H X κ E F Y : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -24,7 +24,7 @@ variable {H X κ E F Y : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace 
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {n : ℕ} {a : ComplexCover (Fin n) κ X} {ν : Measure (Fin n → ℂ)} [haar : ν.IsAddHaarMeasure]
-  {P : PCF.ChenZheng.Poisson E Y} {ι : E →L[ℝ] F} {log : E → F}
+  {P : PCF.ParabolicTheory.Poisson E Y} {ι : E →L[ℝ] F} {log : E → F}
   {c : CoverModel H a ν (P.evolution ι log)}
 variable [CompleteSpace E] [CompleteSpace F] [CompleteSpace Y]
 
@@ -86,7 +86,7 @@ theorem convergence (initial : H) :
         rw [act.toPullback.velocity, Function.comp_apply, hy]⟩
   let inputs := r.assembled e
   let fixed := change.orbitDensity (inputs.geometry.of_volume _ inputs.mean)
-  inputs.global_and_convergence_chenZheng laws change
+  inputs.global_and_convergence_of_stability laws change
     (fun _ => rfl) rfl d.higher (d.strong (e.resolventEstimates r) fixed
       (act.toPullback.continuous_action r.normalized)
       ⟨laws.pull,act.toPullback.diss_eq,transport⟩ geo) initial

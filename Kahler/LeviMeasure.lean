@@ -1,6 +1,6 @@
 module
 
-public import Kahler.WeakLevi
+public import Kahler.Pluripotential.WeakLevi
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Kahler.TestRestriction
 import Kahler.LeviFunctional

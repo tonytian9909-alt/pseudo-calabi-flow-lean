@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleHolder
+public import Kahler.HolderSpaces.LittleHolder
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Complex.Order

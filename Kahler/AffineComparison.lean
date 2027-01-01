@@ -1,6 +1,6 @@
 module
 
-public import Kahler.CoverAubinCocycleSegment
+public import Kahler.Energy.CoverAubinCocycleSegment
 public import Kahler.ImplicitDensity
 import Mathlib.Tactic.Linarith
 

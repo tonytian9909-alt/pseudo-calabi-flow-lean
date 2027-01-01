@@ -2,7 +2,7 @@ module
 
 public import PCF.Flow.NormalizedProblem
 public import Kahler.RechartDistance
-public import PCF.Flow.RechartState
+public import PCF.Properness.RechartState
 
 /-! # Initial potentials in arbitrary charts
 
@@ -13,7 +13,7 @@ and outer balls before specifying the analytic estimates on that cover.
 @[expose] public section
 noncomputable section
 namespace PCF.Flow.NormalizedChart
-open Kahler MeasureTheory PCF.Flow.ChenZheng
+open Kahler MeasureTheory PCF.Flow.ParabolicTheory
 open scoped ComplexOrder
 
 variable {X κ : Type*} [MetricSpace X] [CompactSpace X] [Nonempty X]

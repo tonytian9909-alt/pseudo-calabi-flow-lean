@@ -1,8 +1,8 @@
 module
 
-public import Kahler.Sobolev
-public import Kahler.JetShift
-public import Kahler.AubinShiftBound
+public import Kahler.Sobolev.Sobolev
+public import Kahler.HolderSpaces.JetShift
+public import Kahler.Energy.AubinShiftBound
 public import Kahler.CoverShift
 public import Kahler.SmoothPotential
 

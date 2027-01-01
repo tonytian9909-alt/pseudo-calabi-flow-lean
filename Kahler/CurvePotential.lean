@@ -3,7 +3,7 @@ module
 public import Kahler.CurveDensity
 public import Kahler.PoissonSchauder
 public import Kahler.PotentialEstimate
-public import Kahler.SobolevExponential
+public import Kahler.Sobolev.SobolevExponential
 
 /-! # Control of potentials by the log density on a compact Kähler curve
 

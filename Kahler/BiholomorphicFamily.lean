@@ -1,6 +1,6 @@
 module
 
-public import Kahler.BermanUniqueness
+public import Kahler.Energy.CscKUniqueness
 import Mathlib.Tactic.Abel
 
 /-! # From families of biholomorphisms to cscK uniqueness

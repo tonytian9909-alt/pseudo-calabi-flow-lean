@@ -1,7 +1,7 @@
 module
 
 public import Kahler.CoverShrink
-public import Kahler.MorreyVolume
+public import Kahler.Sobolev.MorreyVolume
 
 /-! # Finite-atlas Sobolev norms of classical functions
 

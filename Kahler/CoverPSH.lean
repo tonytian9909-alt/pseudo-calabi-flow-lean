@@ -1,6 +1,6 @@
 module
 
-public import Kahler.Plurisubharmonic
+public import Kahler.Pluripotential.Plurisubharmonic
 public import Kahler.UpperEnvelope
 public import Kahler.CoverAlpha
 import Kahler.GramLinear

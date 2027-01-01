@@ -1,6 +1,6 @@
 module
 
-public import Kahler.Moser
+public import Kahler.Sobolev.MomentIteration
 public import Kahler.Sublevel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

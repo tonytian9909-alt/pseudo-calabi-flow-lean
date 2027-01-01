@@ -1,7 +1,7 @@
 module
 
 public import Kahler.ComplexHessianMap
-public import Kahler.UnitBallNorm
+public import Kahler.HolderSpaces.UnitBallNorm
 public import Kahler.SmoothPotential
 public import Kahler.CoverSegment
 

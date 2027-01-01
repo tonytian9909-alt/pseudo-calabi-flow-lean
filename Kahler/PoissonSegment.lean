@@ -3,7 +3,7 @@ module
 public import Kahler.DualEnergy
 public import Kahler.LinearizedTest
 public import Kahler.CoverApproximation
-import Kahler.CoverAubinCocycleSegment
+import Kahler.Energy.CoverAubinCocycleSegment
 import Kahler.DirichletApproximation
 import Kahler.ChartMollify
 import Kahler.SegmentDensity

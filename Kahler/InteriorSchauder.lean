@@ -1,7 +1,7 @@
 module
 
 public import Kahler.CompactSchauder
-public import Kahler.SchauderPatch
+public import Kahler.Parabolic.SchauderPatch
 public import Kahler.RealPrincipal
 import Kahler.MetricExtension
 import Kahler.TraceHessianField

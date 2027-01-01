@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.OpenPos
-import Kahler.MovingPoincare
+import Kahler.Sobolev.MovingPoincare
 import Kahler.ShrinkIntegral
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Tactic.Choose

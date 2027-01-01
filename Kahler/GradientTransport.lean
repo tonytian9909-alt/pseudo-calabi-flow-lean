@@ -2,7 +2,7 @@ module
 
 public import Kahler.GradientVelocity
 public import Kahler.GradientDivergence
-public import Kahler.FutakiOrthogonal
+public import Kahler.Energy.FutakiOrthogonal
 public import Kahler.PoissonGauge
 
 /-! # Futaki transport for a fixed holomorphic gradient

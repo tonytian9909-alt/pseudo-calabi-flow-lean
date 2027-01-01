@@ -2,7 +2,7 @@ module
 
 public import Kahler.RechartGeometry
 public import Kahler.RechartVolume
-public import Kahler.CoverMabuchi
+public import Kahler.Energy.CoverMabuchi
 
 /-! # Intrinsic normalizations and energies on a refined cover
 

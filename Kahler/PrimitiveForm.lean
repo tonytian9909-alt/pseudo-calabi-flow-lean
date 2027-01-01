@@ -1,6 +1,6 @@
 module
 
-public import Kahler.SurfaceApproximation
+public import Kahler.Sobolev.SurfaceApproximation
 public import Kahler.ComplexHessianMap
 public import Kahler.LinearizedForm
 import Mathlib.Tactic.NormNum

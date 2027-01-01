@@ -1,6 +1,6 @@
 module
 
-public import Kahler.LittleFamily
+public import Kahler.HolderSpaces.LittleFamily
 
 /-! # Reading a continuous family of fields on the interior of a compact piece -/
 @[expose] public section

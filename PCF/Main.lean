@@ -1,7 +1,7 @@
 module
 
 public import PCF.Flow.CurveTheorems
-public import PCF.Flow.MixedEnergy
+public import PCF.Equation.MixedEnergy
 
 /-! # Long-time existence and convergence of the pseudo-Calabi flow
 

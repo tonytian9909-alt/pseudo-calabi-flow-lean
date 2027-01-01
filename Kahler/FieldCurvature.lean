@@ -1,7 +1,7 @@
 module
 
 public import Kahler.FieldPullback
-public import Kahler.FutakiVariation
+public import Kahler.Energy.FutakiVariation
 import Mathlib.Tactic.NormNum
 
 /-! # Differentiating scalar curvature and the volume ratio in a holomorphic direction

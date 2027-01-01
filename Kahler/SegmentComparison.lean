@@ -4,7 +4,7 @@ public import Kahler.PoissonTest
 public import Kahler.GreenComparison
 import Kahler.ContinuousPairing
 import Kahler.SegmentOperator
-import Kahler.CoverAubinCocycleSegment
+import Kahler.Energy.CoverAubinCocycleSegment
 import Kahler.TestDensity
 import Mathlib.Tactic.Choose
 

@@ -1,7 +1,7 @@
 module
 
 public import Kahler.GradientActionChart
-public import Kahler.Futaki
+public import Kahler.Energy.Futaki
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

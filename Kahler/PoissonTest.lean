@@ -2,7 +2,7 @@ module
 
 public import Kahler.PoissonSegment
 import Kahler.CoverShift
-import Kahler.CoverAubinCocycleSegment
+import Kahler.Energy.CoverAubinCocycleSegment
 
 /-! # Fixed-metric Poisson tests in a common reference volume
 

@@ -2,7 +2,7 @@ module
 
 public import Kahler.CoverLaplacian
 public import Kahler.CoverProbability
-public import Kahler.JetRestart
+public import Kahler.HolderSpaces.JetRestart
 
 /-! # A fixed-background estimate in the mean-zero gauge
 
