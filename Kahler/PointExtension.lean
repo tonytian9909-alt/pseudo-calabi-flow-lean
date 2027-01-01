@@ -9,9 +9,10 @@ import Mathlib.Tactic.Positivity
 
 /-! # A local L² extension at the pole of a dyadic weight
 
-The external point extension estimate is stated for plurisubharmonic
-weights on domains of bounded Euclidean diameter. The chart lifts, their fourth powers,
-and the choice of a single cost for every dyadic scale are proved here.
+PointL2 isolates the bound used for plurisubharmonic weights on domains
+of bounded Euclidean diameter. ChartPointExtension supplies it from
+hyperplane extension. The chart lifts, their fourth powers and the choice
+of a single cost for every dyadic scale are proved here.
 -/
 @[expose] public section
 namespace Kahler.ComplexCover

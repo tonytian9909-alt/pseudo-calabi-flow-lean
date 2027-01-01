@@ -30,6 +30,8 @@ $$
 
 ## 外引边界
 
+[点延拓](../Kahler/Dbar/ChartPointExtension.lean)由上游超平面延拓定理推出，已从高维入口和空间估计的输入中删除。下表保留独立的带权 $\bar\partial$ 估计。
+
 [复维一入口](Flow/CurveTheorems.lean) 与 [高维入口](Main.lean) 将每项前提展开。[按维数拆分](Flow/ReferencesByDimension.lean) 说明它们如何给出公共输入。对应的 Lean 类型可以通过 [MainStatements](../scripts/MainStatements.lean) 逐条打印。
 
 | 使用范围 | Lean 前提和文献位置 | 具体用法 |
@@ -39,7 +41,7 @@ $$
 | 两种维数 | [YauEquation](../Kahler/MongeAmpere/PositiveSlopeEquation.lean) · [Yau §6 引理 2](https://doi.org/10.1002/cpa.3160310304) | 两个带符号背景上的罚方程，高维还使用辅助方程 |
 | $n\ge2$ | [BallReference](../Kahler/RiemannianBalls.lean) · [HKP 命题 2.2 的证明与 (2.4)](https://ems.press/content/serial-article-files/33588#page=15) | Ricci 下界下的两条球估计 |
 | $n\ge2$ | [LiYauReference](../Kahler/Heat/RiemannianHarnack.lean) · [Li–Yau 2.3](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6384-11511_2006_Article_BF02399203.pdf#page=17) | 无边界情形，对正时间的正热解取 $\alpha=2$ |
-| $n\ge2$ | [DemaillyPoint](../Kahler/Dbar/WeightedPointExtension.lean) 与 [DemaillyC2](../Kahler/Dbar/WeightedDbarVolume.lean) · [Demailly 5.3、12.6、12.9](https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/pdf/trieste.pdf) | 点延拓及带权 $\bar\partial$，分别用 Lebesgue 体积和 $\omega^n/n!$ |
+| $n\ge2$ | [DemaillyC2](../Kahler/Dbar/WeightedDbarVolume.lean) · [Demailly 5.3](https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/pdf/trieste.pdf) | 带矩阵权的 $\bar\partial$，体积取 $\omega^n/n!$ |
 | $n\ge2$ | [LiSchoen](../Kahler/Heat/CylinderMean.lean) · [Li–Schoen 1.1、2.1](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6362-11511_2006_Article_BF02392380.pdf#page=4) | 闭柱上的局部均值估计 |
 | $n\ge2$ | [NashSobolevAt](../Kahler/Sobolev/EntropySobolevReference.lean) · [Guo–Song–Sturm 1.1](https://arxiv.org/pdf/2612.34995v1#page=2) | 单位背景，熵阶数 $2n$，增益 $1+1/(2n)$。阈值先于常数 |
 | $n\ge2$ | [ChenHeReference](../Kahler/MongeAmpere/W3Reference.lean) · [陈–何 (4.2) 及上一行](https://arxiv.org/pdf/1004.0543#page=14) | 可解光滑密度，$q=4n$。固定背景和上界后先取常数，再取时间切片 |

@@ -28,7 +28,10 @@ set_option warningAsError true
 #print Kahler.ComplexCover.BallReference
 #print Kahler.ComplexCover.Potential.RiemannianHeat
 #print Kahler.ComplexCover.LiYauReference
-#print Kahler.DemaillyPoint
+#check Kahler.pointExtension_chart
+#check Kahler.pointExtension_scaled
+#check Kahler.ComplexCover.pointL2
+#check Kahler.ComplexCoordinates.gram_pairing_eq_leviForm
 #print Kahler.DemaillyC2
 #print Kahler.ComplexCover.LiSchoen
 #print Kahler.Schauder.Lunardi

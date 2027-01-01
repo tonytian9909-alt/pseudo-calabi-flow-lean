@@ -34,7 +34,7 @@ theorem manifold_higher_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
     A.BallReference →
     (∀ k : A.Potential, k.RiemannianHeat) →
     A.LiYauReference →
-    DemaillyPoint (Fin n) → DemaillyC2 (Fin n) → A.LiSchoen →
+    DemaillyC2 (Fin n) → A.LiSchoen →
     Schauder.Lunardi (2*n) (1/4) →
     b.unitWedge.NashSobolevAt (2*n) (nashGain n) →
     b.ChenHeReference (4*n) →
@@ -48,10 +48,10 @@ theorem manifold_higher_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
           ∃ gLim ψ, TangentLimit K volume m U gLim ψ) := by
   intro h b
   let := b.chartMetric
-  intro A balls heat harnack point dbar mean schauder sobolev chenHe aux penalty
+  intro A balls heat harnack dbar mean schauder sobolev chenHe aux penalty
   have ref : GlobalReferences b h.smooth :=
     (GlobalReferences.higher_iff hn).mpr
-      ⟨⟨balls,⟨heat,harnack⟩,point,dbar,mean⟩,schauder,sobolev,chenHe,aux,penalty⟩
+      ⟨⟨balls,⟨heat,harnack⟩,dbar,mean⟩,schauder,sobolev,chenHe,aux,penalty⟩
   obtain ⟨m,U,flow,lim⟩ := manifold_global_and_limit K L same (by omega) ref
   exact ⟨m,U,flow,fun dist minimum rigid => lim ⟨dist,minimum,rigid⟩⟩
 

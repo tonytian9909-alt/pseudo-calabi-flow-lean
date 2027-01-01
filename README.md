@@ -4,6 +4,8 @@
 
 [主定理](PCF/Flow/ManifoldTheorems.lean)把两个结论写在同一个 Lean 命题里。先构造唯一的全时光滑度量流，再对**同一条流**加入收敛条件。两部分都使用[显式列出的外部定理](PCF/Release.md)，其中 properness 只用于收敛。
 
+[基础库和接口](PCF/Dependencies.md)列出直接复用的 Lean 结果及仍需外引的定理。LCMA 的带权 $L^2$ 点延拓已由 [Ohsawa–Takegoshi 延拓库](https://github.com/callitanything/l2-extension-lean/tree/47deb42832d3d83cd31797814ad262438bfa878f)推出。高维入口无需再传入点延拓假设。
+
 ## 证明路线
 
 令 $F=\log(\omega_\varphi^n/\omega_0^n)$，$P$ 为移动体积下均值为零的压力。延拓的关键是从 $F$ 的界得到 $P$ 的共同空间连续模，再把它转化为势的正则性。
@@ -47,7 +49,7 @@ import PCF.Main
 #print axioms PCF.Flow.manifold_global_and_limit
 ```
 
-在仓库根目录运行以下命令。首次使用需要安装 [Lean 工具链管理器 elan](https://github.com/leanprover/elan)。
+在仓库根目录运行以下命令。首次使用需要安装 [Lean 工具链管理器 elan](https://github.com/leanprover/elan)。Lake 会根据锁文件下载依赖。
 
 ```sh
 lake exe cache get

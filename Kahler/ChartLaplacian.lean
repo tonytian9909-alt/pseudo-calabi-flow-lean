@@ -2,8 +2,7 @@ module
 
 public import Kahler.CoverResolvent
 import Kahler.Mollify
-import Kahler.UpperClassical
-import Mathlib.Tactic.FunProp
+import Kahler.ComplexHessianMap
 
 /-! # Simultaneous approximation of chart Laplacians
 
@@ -28,22 +27,6 @@ local notation "Hess" => (ι → ℂ) →L[ℝ] (ι → ℂ) →L[ℝ] ℝ
 /-- Trace a scalar function given in the coordinates themselves. -/
 def Potential.localLap (g : a.Potential) (i : κ) (f : E → ℝ) (y : E) : ℝ :=
   ((g.metric i y)⁻¹ * gram X Y (complexify f) y).trace.re
-
-private def fromSecond (D : Hess) : Matrix ι ι ℂ :=
-  Matrix.of fun i j =>
-    (((D (X i) (X j) : ℂ) + Complex.I * D (X i) (Y j)) / 2 -
-      Complex.I * (((D (Y i) (X j) : ℂ) + Complex.I * D (Y i) (Y j)) / 2)) / 2
-
-private theorem fromSecond_cont : Continuous (fromSecond (ι := ι)) := by
-  refine continuous_matrix fun i j => ?_
-  simp only [fromSecond, Matrix.of_apply]
-  fun_prop
-
-private theorem gram_eq_fromSecond {f : E → ℝ} (hf : ContDiff ℝ 2 f) (y : E) :
-    gram X Y (complexify f) y = fromSecond (fderiv ℝ (fderiv ℝ f) y) := by
-  ext i j : 1
-  simp only [gram, Matrix.of_apply, ComplexHessian.metric, dz, fromSecond,
-    fderiv_dbar_real hf.contDiffAt]
 
 private theorem compact_control {A F : Type*} [TopologicalSpace A] [TopologicalSpace F]
     [AddCommGroup F] [IsTopologicalAddGroup F]
@@ -73,7 +56,7 @@ private theorem compact_control {A F : Type*} [TopologicalSpace A] [TopologicalS
   simpa only [error, add_sub_cancel] using cmp.le
 
 private def traceSecond (g : a.Potential) (i : κ) (p : E × Hess) :=
-  ((g.metric i p.1)⁻¹ * fromSecond p.2).trace.re
+  ((g.metric i p.1)⁻¹ * fromRealSecond p.2).trace.re
 
 private theorem traceSecond_cont (g : a.Potential) (i : κ) {y : E}
     (hy : y ∈ (a.e i).source) (D : Hess) : ContinuousAt (traceSecond g i) (y,D) := by
@@ -81,8 +64,9 @@ private theorem traceSecond_cont (g : a.Potential) (i : κ) {y : E}
     (contDiff_inv (contDiff_gram X Y (g.smooth_at hy) (m := 1) (by norm_num))
       (isUnit_iff_ne_zero.mpr (g.metric_det_pos hy).ne')).continuousAt
   have ci := inv.comp_of_eq (continuousAt_fst (p := (y,D))) rfl
-  have tr := continuousAt_trace_re (ci.mul (fromSecond_cont.comp continuous_snd).continuousAt)
-  exact tr
+  have hess := (fromRealSecond (ι := ι)).continuous.comp
+    (continuous_snd : Continuous (Prod.snd : (ι → ℂ) × Hess → Hess))
+  exact continuousAt_trace_re (ci.mul hess.continuousAt)
 
 private theorem localLap_control (gs : J → a.Potential) (i : κ)
     {f : E → ℝ} (hf : ContDiff ℝ 2 f) {K : Set E} (hk : IsCompact K)
@@ -100,7 +84,8 @@ private theorem localLap_control (gs : J → a.Potential) (i : κ)
   obtain ⟨r,hr,hrw⟩ := (nhds_basis_closedBall (x := (0 : Hess))).mem_iff.mp hw
   refine ⟨r,hr,?_⟩
   intro g hg y hy near j
-  rw [Potential.localLap, Potential.localLap, gram_eq_fromSecond hg, gram_eq_fromSecond hf]
+  rw [Potential.localLap, Potential.localLap, gram_eq_fromRealSecond hg.contDiffAt,
+    gram_eq_fromRealSecond hf.contDiffAt]
   refine bound y hy _ (hrw (mem_closedBall.mpr ?_)) j
   exact (dist_zero_right (fderiv ℝ (fderiv ℝ g) y - D y)).trans_le
     ((dist_eq_norm (fderiv ℝ (fderiv ℝ g) y) (D y)).symm.trans_le near)

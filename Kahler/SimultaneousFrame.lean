@@ -2,19 +2,20 @@ module
 
 public import Kahler.DiagonalVariation
 public import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Order
 
 /-! # Simultaneous normal frame at one point
 
-Normalize the reference form by taking inverse square roots of its
-positive eigenvalues. Diagonalize the transformed second form by a
-unitary change. All matrices act on holomorphic covectors on the left.
+Normalize the reference form using its invertible Gram factor.
+Diagonalize the transformed second form by a unitary change.
+All matrices act on holomorphic covectors on the left.
 -/
 
 @[expose] public section
 noncomputable section
 namespace Kahler.MatrixCalculus
 open Matrix
-open scoped ComplexOrder
+open scoped ComplexOrder MatrixOrder
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {G H : Matrix ι ι ℂ}
 
@@ -36,28 +37,18 @@ private theorem congr_comp (A B G : Matrix ι ι ℂ) :
 
 /-- Normalization of one form already implies invertibility of the frame. -/
 theorem unit_of_normalized {A : Matrix ι ι ℂ} (h : A * G * Aᴴ = 1) :
-    IsUnit A.det := by
-  have e := congrArg Matrix.det h
-  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_one] at e
-  have hh : IsUnit (A.det * G.det * Aᴴ.det) := by rw [e]; exact isUnit_one
-  exact isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left hh)
+    IsUnit A.det :=
+  Matrix.isUnit_det_of_right_inverse ((Matrix.mul_assoc A G Aᴴ).symm.trans h)
 
 /-- Reduction of a positive reference form to the identity. -/
 theorem normalizing_frame (hg : G.PosDef) :
     ∃ B : Matrix ι ι ℂ, IsUnit B.det ∧ B * G * Bᴴ = 1 := by
-  obtain ⟨U, b, hb, _, hu⟩ := positive_diagonal hg
-  let D := weights (fun i => (Real.sqrt (b i))⁻¹)
-  have hn : D * U * G * (D * U)ᴴ = 1 := by
-    rw [congr_comp, hu]
-    simp only [D, weights, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal,
-      Pi.star_apply, Complex.star_def, Complex.conj_ofReal]
-    refine (Matrix.diagonal_eq_diagonal_iff.mpr ?_).trans Matrix.diagonal_one
-    intro i
-    have e : (Real.sqrt (b i))⁻¹ * b i * (Real.sqrt (b i))⁻¹ = 1 := by
-      rw [mul_comm _ (b i), mul_assoc, ← sq, inv_pow, Real.sq_sqrt (hb i).le,
-        mul_inv_cancel₀ (hb i).ne']
-    simpa only [Complex.ofReal_mul, Complex.ofReal_one] using congrArg Complex.ofReal e
-  exact ⟨D * U, unit_of_normalized hn, hn⟩
+  obtain ⟨B, hu, hG⟩ := CStarAlgebra.isStrictlyPositive_iff_eq_mul_star_self.mp
+    hg.isStrictlyPositive
+  lift B to (Matrix ι ι ℂ)ˣ using hu
+  refine ⟨↑B⁻¹, (Matrix.isUnit_iff_isUnit_det _).mp (B⁻¹).isUnit, ?_⟩
+  rw [hG, star_eq_conjTranspose, ← Matrix.mul_assoc, Units.inv_mul, one_mul,
+    ← conjTranspose_mul, Units.inv_mul, conjTranspose_one]
 
 /-- Simultaneous normalization of a reference metric and diagonalization of a
 second positive Hermitian metric. The change of frame is pointwise. -/

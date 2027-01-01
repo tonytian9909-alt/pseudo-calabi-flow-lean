@@ -5,6 +5,8 @@
 ```lean
 import LCMA
 
+#check Kahler.pointExtension_scaled
+#check Kahler.ComplexCover.pointL2
 #check LCMA.SmoothClass.estimates
 #check LCMA.CoverEstimates.of_smooth
 #check LCMA.UniformResolvent.traceEstimate
@@ -20,6 +22,10 @@ $$
 $$
 
 先固定 $B$，再选 $0<\beta<1$ 和 $C\ge0$，最后才指定 $h,u,f,K$。[从预解式得到 Hölder 界](Holder.lean)的关键是同时控制近似误差和近似函数的振荡。`UniformResolvent.traceEstimate` 取 $\beta=\alpha\eta$。
+
+## 高维局部估计
+
+[局部屏障](Spatial.lean)直接使用[已证的点延拓估计](../Kahler/Dbar/ChartPointExtension.lean)。在欧氏体积的 $a$ 倍下，直径上界 $D>0$ 给出的常数为 $aD^{2n}(16\pi)^n$。选择域、权和延拓点之前就能固定这个常数。带矩阵权的 $\bar\partial$ 估计仍是独立前提，见[基础库对照](../PCF/Dependencies.md)。
 
 ## 选择入口
 

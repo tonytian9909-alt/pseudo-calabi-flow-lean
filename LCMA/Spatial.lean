@@ -5,7 +5,7 @@ public import LCMA.Extremals
 public import Kahler.ChartRiemannian
 public import Kahler.ChartVariation
 public import Kahler.Dbar.WeightedDbarVolume
-public import Kahler.Dbar.WeightedPointExtension
+public import Kahler.Dbar.ChartPointExtension
 public import Kahler.MeanValue
 public import LCMA.Inverse
 public import LCMA.RicciGeometry
@@ -27,14 +27,13 @@ variable {ι κ X H : Type*} [Fintype ι] [DecidableEq ι] [MetricSpace X]
   [MeasurableSpace X] {a : ComplexCover ι κ X} {b : a.Potential}
 
 /-- Static analytic inputs, independent of the background potential,
-the family of slices and the coordinate Haar unit. The point estimate uses Lebesgue
-measure and the ∂̄ estimate is needed only for C² weights, with volume ωⁿ/n!. The heat and ball inputs use the original real volume.
-The product mean value estimate has its own volume convention. -/
+the family of slices and the coordinate Haar unit. The ∂̄ estimate
+uses volume ωⁿ/n! and the heat and ball inputs use the original real
+volume. Point extension is proved separately for each Haar unit. -/
 structure SpatialInputs [CompactSpace X] [Fintype κ] [BorelSpace X]
     (a : ComplexCover ι κ X) : Prop where
   comparison : a.BallReference
   heat : HeatTheory a
-  extension : DemaillyPoint ι
   dbar : DemaillyC2 ι
   liSchoen : a.LiSchoen
 
@@ -92,7 +91,7 @@ theorem SpatialGeometry.control_with_barriers [Nonempty X] [BorelSpace X] [Compa
   have minima := minimum_poincare (a := a) (geo.dbar.dbarL2.changeHaar ν)
   have mean := local_log_mean (ν := ν) geo.liSchoen ricciBalls
   have tests := extremal_of_tests (b := b) w minima mean
-  have peaks := tests.peaks (geo.extension.pointL2.changeHaar ν) w conn hn smooth hB hC lower ricciBalls cmp density
+  have peaks := tests.peaks (ComplexCover.pointL2 ν) w conn hn smooth hB hC lower ricciBalls cmp density
   have fixed := peaks.barriers cmp solve density
   have bounds := fixed.bounds cmp
   have green := poisson.green w pi density hB

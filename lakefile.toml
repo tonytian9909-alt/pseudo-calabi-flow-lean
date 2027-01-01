@@ -6,6 +6,11 @@ defaultTargets = ["PCF"]
 autoImplicit = false
 
 [[require]]
+name = "l2_extension"
+git = "https://github.com/callitanything/l2-extension-lean.git"
+rev = "47deb42832d3d83cd31797814ad262438bfa878f"
+
+[[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.37.1"

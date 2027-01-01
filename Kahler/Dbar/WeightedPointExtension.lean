@@ -151,12 +151,22 @@ theorem DemaillyPoint.scaled (ref : DemaillyPoint ι) (hn : 0 < Fintype.card ι)
   obtain ⟨g,hol,val,est⟩ := ext.scaled hn hd U dom diam Φ psh q hq
   exact ⟨g,fun z hz => (hol z hz).contDiffAt,val,est⟩
 
+/-- Converting the scale-one estimate to a family keeps the factor
+`D^(2n)` outside the quantifiers over domains, weights and poles. -/
+theorem PointExtensionBound.pointL2 [DecidableEq ι] {ν : Measure W} {C : ℝ}
+    (ext : PointExtensionBound ν 1 C) (pos : 0 < C) : ComplexCover.PointL2 ν := by
+  intro _ _ D hd
+  refine ⟨_, mul_pos (pow_pos hd (2 * Fintype.card ι)) pos, ?_⟩
+  intro U dom diam Φ reg levi q hq
+  obtain ⟨g, hol, val, est⟩ := ext.dilate hd U dom.pshDomain diam Φ
+    ((continuousPSHOn_iff_gram dom.isOpen reg).mpr levi) q hq
+  exact ⟨g, fun z hz => (hol z hz).contDiffAt, val, est⟩
+
+/-- Alternative sufficient hypothesis for users of logarithmic weights. -/
 theorem DemaillyPoint.pointL2 [DecidableEq ι] (ref : DemaillyPoint ι) :
     ComplexCover.PointL2 (volume : Measure W) := by
-  intro _ hn D hd
-  obtain ⟨C,hC,ext⟩ := ref.scaled hn
-  refine ⟨_,mul_pos (pow_pos hd (2 * Fintype.card ι)) hC,?_⟩
-  intro U dom diam Φ reg pos
-  exact ext D hd U dom.pshDomain diam Φ ((continuousPSHOn_iff_gram dom.isOpen reg).mpr pos)
+  intro haar hn
+  obtain ⟨C, pos, ext⟩ := ref.unit hn
+  exact ext.pointL2 pos haar hn
 
 end Kahler

@@ -50,7 +50,7 @@ run_cmd do
   verifyType env `PCF.Flow.manifold_higher_global_and_limit
     (space ++ [`Nat] ++ metrics ++ [`LE.le, `Kahler.ComplexCover.BallReference,
       `Kahler.ComplexCover.Potential.RiemannianHeat, `Kahler.ComplexCover.LiYauReference,
-      `Kahler.DemaillyPoint, `Kahler.DemaillyC2, `Kahler.ComplexCover.LiSchoen,
+      `Kahler.DemaillyC2, `Kahler.ComplexCover.LiSchoen,
       `Kahler.Schauder.Lunardi, `Kahler.ComplexCover.Potential.NashSobolevAt,
       `Kahler.ComplexCover.Potential.ChenHeReference, `Kahler.ComplexCover.Form.YauEquation,
       `Kahler.ComplexCover.Form.YauEquation] ++ flow ++ staticRefs ++ limit)
@@ -71,6 +71,8 @@ private def proofs (env : Environment) (root : Name) : NameSet := Id.run do
       let owner := privateToUserName d
       if (`PCF).isPrefixOf owner || (`LCMA).isPrefixOf owner || (`Kahler).isPrefixOf owner then
         unless seen.contains d do todo := todo.push d
+      else
+        seen := seen.insert d
   return seen
 
 run_cmd do
@@ -99,6 +101,25 @@ run_cmd do
       `PCF.ContinuationEstimates.criterion, `PCF.Flow.CriterionInputs.extend,
       `PCF.Flow.long_time_of_density] do
     unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
+  -- Track external theorem *uses* at the boundary of the local proof graph.
+  -- A bare import, or going back to an assumed point extension, fails this check.
+  for n in #[`Kahler.ComplexCover.pointL2, `Kahler.pointExtension_chart,
+      `Kahler.ContinuousPSHOn.toExtension, `Kahler.pointExtension_unit,
+      `KahlerExtension.hasRegularHyperplaneExtension_one,
+      `KahlerExtension.HasRegularHyperplaneExtension.all_open,
+      `KahlerExtension.HasHyperplaneExtension.flag] do
+    unless existence.contains n do throwError "Missing point extension step {n}"
+  for n in #[`Kahler.DemaillyPoint, `Kahler.DemaillyPointAt, `Kahler.DemaillyPoint.pointL2] do
+    if existence.contains n then throwError "Unexpected logarithmic extension input {n}"
+  for (adapter, result) in #[
+      (`Kahler.d2_nonneg, `TauCeti.fderiv_fderiv_self_nonneg_of_isLocalMin),
+      (`Kahler.MatrixCalculus.realMetricForm_gram, `TauCeti.re_leviForm_apply),
+      (`Kahler.MatrixCalculus.realMetricForm_gram, `TauCeti.im_leviForm_apply),
+      (`Kahler.MatrixCalculus.normalizing_frame,
+        `CStarAlgebra.isStrictlyPositive_iff_eq_mul_star_self),
+      (`Kahler.choose_mul_integral_bernsteinFactor, `Complex.betaIntegral_eq_Gamma_mul_div)] do
+    unless (proofs env adapter).contains result do
+      throwError "{adapter} no longer uses {result}"
   let equation := proofs env `PCF.Flow.TangentFlow.curvatureAt
   for n in #[`PCF.Flow.ScalarFlowAt.iff_pressure, `PCF.Flow.ScalarFlowAt.iff_curvature] do
     unless equation.contains n do throwError "Missing velocity identity {n}"
@@ -140,6 +161,7 @@ run_cmd do
   if count == 0 then throwError "Empty project audit"
   logInfo m!"PCF.Main audit passed ({files} project modules, {count} theorem declarations including generated lemmas)."
 
+#print axioms Kahler.ComplexCover.pointL2
 #print axioms PCF.Flow.TangentFlow.curvatureAt
 #print axioms PCF.Flow.manifold_global_and_limit
 #print axioms PCF.Flow.manifold_curve_global_and_limit
