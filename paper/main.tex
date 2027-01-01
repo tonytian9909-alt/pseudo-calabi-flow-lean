@@ -49,6 +49,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\code}[1]{{\small\nolinkurl{#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\definecolor{codeink}{HTML}{205778}
+\newcommand{\leanfile}[2]{\href{https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean/blob/c5073090f947d33277690cf8d15bed406c8e41a3/#1}{\textcolor{codeink}{#2}}}
 \title[Formalization of pseudo-Calabi flow in Lean]{Formalization of Pseudo-Calabi Flow in Lean}
 \author{Junhao Tian}
 \begin{document}
@@ -60,6 +62,11 @@ properness of the Mabuchi energy modulo automorphisms, with the
 analytic inputs stated as explicit hypotheses.
 \end{abstract}
 \maketitle
+\vspace{-.45\baselineskip}
+\begingroup\centering\small
+\textsc{Lean code} (\S\ref{sec:verify})\quad
+\textcolor{codeink}{\url{https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean}}\par
+\endgroup
 
 \section{Introduction}\label{sec:intro}
 
@@ -157,7 +164,7 @@ and if every sequence $u_j\in\HH_0$ satisfies
  d_{1,G}(0,u_j)\longrightarrow\infty
  \quad\Longrightarrow\quad \K(u_j)\longrightarrow\infty .
 \end{equation}
-No rate of growth is prescribed. In \code{scripts/CheckPaper.lean}
+No rate of growth is prescribed. In \leanfile{scripts/CheckPaper.lean}{\code{scripts/CheckPaper.lean}}
 the conclusion of \code{Survey.global_and_limit} reads as follows,
 where $K$ witnesses that $g$ is K\"ahler and $h$ gives its local data.
 
@@ -790,14 +797,13 @@ when finite by the unique continuous representative.
 \section{External theorems and verification}\label{sec:boundary}
 
 \subsection{Inputs to the smooth flow}
-The predicates in Table~\ref{tab:inputs} are explicit
-hypotheses. On curves the second Schauder exponent replaces the
-higher-dimensional $W^{3,q}$ input.
+The \leanfile{PCF/Release.md}{repository} reviews each hypothesis in Table~\ref{tab:inputs}.
 
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
 \begin{table}[htbp]
 \centering\small
 \caption{External inputs to Theorem~\ref{thm:pcf} by dimension and conclusion.}\label{tab:inputs}
-\renewcommand{\arraystretch}{1.07}
+\renewcommand{\arraystretch}{1.01}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Declaration} & \textbf{Use and specialization}\\
@@ -805,7 +811,7 @@ higher-dimensional $W^{3,q}$ input.
 \multicolumn{2}{@{}l}{\emph{Every positive dimension}}\\
 \code{RiemannianHeat} & Smooth heat evolution with the specified initial trace
 \cite{heat}.\\
-\code{Lunardi} & Whole-space Schauder at $1/4$, also $1/2$ on curves \cite{lunardi}.\\
+\code{Lunardi} & Whole-space Schauder at $1/4$ and, on curves, $1/2$ in place of $W^{3,q}$ \cite{lunardi}.\\
 \code{YauEquation} & Positive-slope equations of Section~\ref{sec:ma} \cite[\S6, Lemma 2]{Yau}.\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Complex dimension at least two}}\\
@@ -818,8 +824,7 @@ matrix in the dual norm \cite{dem}.\\
 \code{LiSchoen} & Local mean bounds on cylinders \cite{lis}.\\
 \code{NashSobolevAt} & Unit-volume background, entropy order $2n$ and
 gain $1+1/(2n)$ \cite{GSS}.\\
-\code{ChenHeReference} & For $q=4n$, a fixed $W^{1,q}$ bound on $F$ gives one
-$W^{3,q}$ bound for all normalized smooth solutions \cite[(4.2)]{CH}.\\
+\code{ChenHeReference} & Uniform $W^{3,4n}$ bound for a fixed $W^{1,4n}$ bound on $F$ \cite[(4.2)]{CH}.\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Only for convergence, in addition to properness}}\\
 \code{DarvasPathBound} & A lower bound on path length after rescaling to
@@ -831,17 +836,15 @@ same class \cite{BB}.\\
 \end{tabularx}
 \end{table}
 
-The cscK comparisons use the original form. Only the path comparison
-uses its unit-volume multiple. For the penalties, \eqref{eq:ma} is used on $A\omega\pm\Ric(\omega)$.
-The independent contact identity also uses \cite{DNT}. The
-projection uses orbit geodesics \cite{mab}, length comparison
-\cite{chengeo} and the $p=2$ inequality of Darvas and Lu \cite{dl}.
+Only the path comparison rescales the original form. The penalties use
+\eqref{eq:ma} on $A\omega\pm\Ric(\omega)$. The contact identity uses
+\cite{DNT}. Projection uses orbit geodesics \cite{mab}, length comparison
+\cite{chengeo} and the $p=2$ inequality in \cite{dl}.
 
 \subsection{Inputs to the elliptic estimates}\label{sec:ellinputs}
-The independent weak theory uses heat evolution and Schauder at
-$1/2$, adding \eqref{eq:ma} and the first five higher-dimensional
-rows when $n\geq2$. The flow uses its own projected solver at $1/4$
-for the smooth trace estimate.
+The weak theory uses heat evolution and Schauder at $1/2$, adding
+\eqref{eq:ma} and the first five higher-dimensional rows for $n\geq2$.
+The flow uses a projected solver at $1/4$.
 
 Power domination uses Dinew's mixed inequality \cite{Dinew}.
 Section~\ref{sec:sources} needs both
@@ -853,21 +856,27 @@ domains \cite[p.~2496]{BN} and zero outer capacity of the exceptional
 set in a ball \cite[Theorems 6.9 and 7.1]{BT}. Super-potentials use
 interior regularity \cite[Theorem 6.17]{GT}.
 
-\subsection{Library dependencies and verification}
+\subsection{Code and verification}\label{sec:verify}
 Iterating Ohsawa--Takegoshi \cite{OT} gives point extension.
 The default build assumes \code{YauEquation}. The separate build in
-\code{scripts/solver} proves it via Section~\ref{sec:ma} using
-\cite{AH} with its own version of TauCeti.
+\leanfile{scripts/solver/README.md}{\code{scripts/solver}} proves it via
+Section~\ref{sec:ma} using \cite{AH} with its own version of TauCeti.
 
-In the \href{https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean}{companion repository},
-\code{sh scripts/verify.sh} independently checks the flow equation and
-the order of quantifiers in \eqref{eq:rate} as in \cite{AK}.
-The proof audit checks that existence uses LCMA and that LCMA imports
-no flow equations. Only \code{propext},
+To reproduce the proof, run these commands in a POSIX shell with Git and \href{https://github.com/leanprover/elan}{\textcolor{codeink}{elan}}.
+{\small
+\begin{verbatim}
+git clone https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean.git
+cd pseudo-calabi-flow-lean
+git checkout --detach c5073090f947
+sh scripts/verify.sh
+\end{verbatim}
+}
+The script checks the flow equation and quantifier order in \eqref{eq:rate} \cite{AK}.
+It verifies that the \leanfile{PCF/Flow/ManifoldTheorems.lean}{flow proof} uses the
+\leanfile{LCMA/Trace.lean}{LCMA estimate} and that LCMA imports no flow equations. Only \code{propext},
 \code{Classical.choice} and \code{Quot.sound} are allowed as axioms.
-Adding \code{--fresh} replays the flow, projection and LCMA with all
-their imports in an empty Lean 4.37.1 kernel. The repository documents
-the mathematical comparison of each hypothesis with its source.
+Append \code{--fresh} to replay the flow, projection, LCMA and all imports
+in an empty Lean 4.37.1 kernel.
 AI assistance was used in the Lean development and this article.
 
 \clearpage
