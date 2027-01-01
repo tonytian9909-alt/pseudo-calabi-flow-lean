@@ -30,10 +30,10 @@ theorem manifold_curve_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
     b.RiemannianHeat → Schauder.Lunardi 2 (1/4) → Schauder.Lunardi 2 (1/2) →
     (∀ i, (ComplexCover.Form.metric (b.onBalls.ricciBackground h.smooth.onBalls i)).YauEquation) →
     ∃ m U, TangentFlow K volume g₀ m U ∧
-      ((ComplexCover.Form.metric b.unitWedge).DarvasPathBound →
-        (ComplexCover.Form.metric b).BermanMinimum →
-        (ComplexCover.Form.metric b).BermanUniqueness →
-        (ComplexCover.Form.metric b).ProperModulo →
+      (g.toForm.unitWedge.DarvasPathBound →
+        g.toForm.BermanMinimum →
+        g.toForm.BermanUniqueness →
+        g.toForm.ProperModulo →
           ∃ gLim ψ, TangentLimit K volume m U gLim ψ) := by
   intro h b
   let := b.chartMetric

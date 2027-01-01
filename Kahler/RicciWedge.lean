@@ -21,6 +21,22 @@ open scoped Topology ComplexOrder
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- The factor n! 2ⁿ in the chart density is constant on the whole germ. -/
+theorem gram_log_topWedgeDensity {T : (ι → ℂ) → Matrix ι ι ℂ} {y : ι → ℂ}
+    (pos : ∀ᶠ z in 𝓝 y, (T z).PosDef) :
+    gram X Y (fun z => (Real.log (topWedgeDensity (T z)) : ℂ)) y =
+      gram X Y (logDet T) y := by
+  let c := ((Fintype.card ι).factorial : ℝ) * 2 ^ Fintype.card ι
+  have hc : 0 < c := by unfold c; positivity
+  apply gram_congr_const X Y (c := (Real.log c : ℂ))
+  filter_upwards [pos] with z hz
+  have det := Complex.pos_iff.mp hz.det_pos
+  have log : logDet T z = (Real.log (T z).det.re : ℂ) := by
+    rw [logDet, Complex.ofReal_log det.1.le]
+    exact congrArg Complex.log (Complex.ext rfl det.2.symm)
+  rw [log, topWedgeDensity_eq hz.posSemidef, mul_comm, Real.log_mul det.1.ne' hc.ne',
+    Complex.ofReal_add]
+
 namespace ComplexCover
 variable {κ M : Type*} [TopologicalSpace M] {a : ComplexCover ι κ M}
   {b u : a.Potential} {f : M → ℝ}
@@ -29,15 +45,9 @@ theorem Potential.ricci_of_topWedgeDensity (u : a.Potential)
     {i : κ} {y : ι → ℂ} (hy : y ∈ (a.e i).source) :
     -gram X Y (fun z => (Real.log (topWedgeDensity (u.metric i z)) : ℂ)) y =
       u.chartRicci i y := by
-  let c := ((Fintype.card ι).factorial : ℝ) * 2 ^ Fintype.card ι
-  have pos : 0 < c := by unfold c; positivity
   apply congrArg Neg.neg
-  apply gram_congr_const X Y (c := (Real.log c : ℂ))
-  filter_upwards [(a.e i).open_source.mem_nhds hy] with z hz
-  have det := (Complex.pos_iff.mp (u.metric_det_pos hz)).1
-  have h : (u.metric i z).PosDef := u.positive i z hz
-  rw [u.logDet_real hz, topWedgeDensity_eq h.posSemidef,
-    mul_comm, Real.log_mul det.ne' pos.ne', Complex.ofReal_add]
+  exact gram_log_topWedgeDensity
+    (((a.e i).open_source.eventually_mem hy).mono fun z hz => u.positive i z hz)
 
 /-- n Ric(ω) ∧ ωⁿ⁻¹ / ωⁿ with ddᶜ = i∂∂̄/d. The argument f is the
 perturbation in geometric units, before multiplying the potential by d. -/

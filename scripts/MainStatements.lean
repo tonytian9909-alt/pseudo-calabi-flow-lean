@@ -10,6 +10,19 @@ set_option warningAsError true
 #check PCF.Flow.manifold_higher_global_and_limit
 #print PCF.Flow.GlobalReferences
 #print PCF.Flow.LimitReferences
+#print PCF.Flow.FormLimitReferences
+#check PCF.Flow.FormLimitReferences.toLocal
+#check PCF.Flow.GlobalReferences.poisson
+#check PCF.Flow.TangentFlow.curvaturePath
+#check PCF.Flow.TangentFlow.potential_iff
+#check PCF.Flow.TangentLimit.potential_iff
+#check Kahler.ComplexCover.Form.LocallyKahler.properModulo_iff
+#check Kahler.ComplexCover.Form.LocallyKahler.unitWedge_mass
+#check Kahler.ComplexCover.Form.LocallyKahler.energySlice_eq
+#check Kahler.ComplexCover.Form.LocallyKahler.kEnergy_eq
+#check Kahler.ComplexCover.Form.LocallyKahler.lengthsL1_eq
+#check Kahler.ComplexCover.Form.LocallyKahler.orbitSlice_eq
+#check Kahler.ComplexCover.Form.LocallyKahler.orbitDistance_eq
 #print LCMA.SpatialInputs
 #print LCMA.HeatTheory
 #print PCF.Flow.MetricPath
@@ -41,3 +54,20 @@ set_option warningAsError true
 #print Kahler.ComplexCover.Form.DarvasPathBound
 #print Kahler.ComplexCover.Form.BermanMinimum
 #print Kahler.ComplexCover.Form.BermanUniqueness
+
+#print Kahler.ComplexCoordinates.IsRealVolumeSolution
+#print Kahler.ComplexCover.Form.RealVolume
+#print Kahler.ComplexCover.Form.PositiveSlopeVolume
+#check Kahler.ComplexCover.Form.positiveSlopeVolume_iff_yauEquation
+#check PCF.Flow.manifold_curve_of_volume
+#check PCF.Flow.manifold_higher_of_volume
+#check PCF.Flow.CoverModel.Analysis.extend_of_scalar_defect
+#check PCF.Flow.CoverModel.Analysis.extend_of_ricci
+#check PCF.Flow.CoverModel.Analysis.ricci_window
+
+#check Kahler.ComplexCover.RealFrame.volume_iff
+#check Kahler.ComplexCover.modelAtlas_smooth
+#check Kahler.ComplexCover.modelJ_chart
+#check Kahler.ComplexCover.Form.modelOmega_chart
+#check Kahler.ComplexCover.Form.IsKahler.modelTangentMetric_smooth
+#check Kahler.ComplexCover.Form.IsKahler.modelMetric_riemannian

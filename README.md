@@ -6,6 +6,8 @@
 
 [基础库和接口](PCF/Dependencies.md)列出直接复用的 Lean 结果及仍需外引的定理。LCMA 的带权 $L^2$ 点延拓已由 [Ohsawa–Takegoshi 延拓库](https://github.com/callitanything/l2-extension-lean/tree/47deb42832d3d83cd31797814ad262438bfa878f)推出。高维入口无需再传入点延拓假设。
 
+[独立陈述检查](scripts/CheckPaper.lean)固定主定理及各阶指数收敛的量词顺序。[正斜率方程接口](PCF/Dependencies.md#正斜率方程的兼容性检查)比较实二形式和复矩阵的表述。[独立求解器构建](scripts/solver/README.md)实际调用上游存在定理并证明 `YauEquation`。默认构建保留这项显式前提，以分开两套 TauCeti 依赖。
+
 ## 证明路线
 
 令 $F=\log(\omega_\varphi^n/\omega_0^n)$，$P$ 为移动体积下均值为零的压力。延拓的关键是从 $F$ 的界得到 $P$ 的共同空间连续模，再把它转化为势的正则性。
@@ -46,6 +48,8 @@ import PCF.Main
 #check PCF.Flow.manifold_global_and_limit
 #check PCF.Flow.manifold_curve_global_and_limit
 #check PCF.Flow.manifold_higher_global_and_limit
+#check PCF.Flow.manifold_curve_of_volume
+#check PCF.Flow.manifold_higher_of_volume
 #print axioms PCF.Flow.manifold_global_and_limit
 ```
 

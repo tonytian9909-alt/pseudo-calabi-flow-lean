@@ -27,6 +27,8 @@ $$
 
 [有限时间估计的组合](Flow/FiniteTimeEstimates.lean)使用同一个概率体积和同一个压力模型。[全时解](Flow/Unified.lean)的构造至此完成，无需 properness。
 
+另有[曲率延拓推论](Continuation/RicciContinuation.lean)。由 $|\bar S-S_t|\le L$ 得 $|F(t,x)-F(0,x)|\le Lt$，再接第 2 至 4 步。双侧 Ricci 界 $-Kg_t\le \operatorname{Ric}_t\le Kg_t$ 允许取 $L=|\bar S|+nK$。统一高阶界取在 $[s,T)$，其中 $s>0$。[测试](../scripts/CheckContinuation.lean)检查端点不可微和负 Einstein 常数两种情形。
+
 ## 三、在同一条解上证明收敛
 
 | 步骤 | 数学作用 | 关键文件 |

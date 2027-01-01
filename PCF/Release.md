@@ -8,6 +8,8 @@ import PCF.Main
 #check PCF.Flow.manifold_global_and_limit
 #check PCF.Flow.manifold_curve_global_and_limit
 #check PCF.Flow.manifold_higher_global_and_limit
+#check PCF.Flow.manifold_curve_of_volume
+#check PCF.Flow.manifold_higher_of_volume
 #check PCF.Flow.TangentFlow.curvatureAt
 #print PCF.Flow.TangentLimit
 ```
@@ -26,9 +28,19 @@ $$
 \le C_k e^{-\delta t}.
 $$
 
-[协变范数](../Kahler/Covariant/CovariantNorm.lean) 固定背景。`ProperModulo` 在由 $g$ 的局部势构造的 `Form.metric b` 上表述，包括能量全局下界及 $d_1$ 轨道距离趋于无穷时能量趋于无穷的条件。见 [定义](../Kahler/FormProper.lean) 和 [模型换算](Properness/FormProperness.lean)。全时存在的证明独立于这些收敛条件。
+[协变范数](../Kahler/Covariant/CovariantNorm.lean) 固定背景。`g.toForm.ProperModulo` 在输入背景的原始有限覆盖上表述，包括能量全局下界及 $d_1$ 轨道距离趋于无穷时能量趋于无穷的条件。见[定义](../Kahler/FormProper.lean)、[局部势图册的等价性](../Kahler/LocalProper.lean)和[模型换算](Properness/FormProperness.lean)。全时存在的证明独立于这些收敛条件。
+
+[收敛的三项静态比较](Flow/OriginalReferences.lean)使用同一个 `g.toForm`。Darvas 下界取[单位体积倍数](../Kahler/PathDistance/LocalUnitD1.lean)。两项 Berman–Berndtsson 比较保留原背景。[流与极限的规范势](Flow/OriginalEnergy.lean)由原始矩阵等式和零能量条件唯一确定。
+
+### 实坐标接口和曲率延拓
+
+[正斜率方程的两种写法](../Kahler/MongeAmpere/PositiveSlopeVolume.lean)在保持同一势函数和右端的条件下等价。[实坐标变换](../Kahler/MongeAmpere/RealVolumeFrame.lean)和[切丛度量](../Kahler/ModelMetric.lean)允许使用不同的模型范数。两个 `_of_volume` 入口只替换 Monge–Ampère 可解性的表述，其他前提和结论保持不变。
+
+[曲率延拓](Continuation/RicciContinuation.lean)单独处理开右端区间。若标量曲率与其平均值之差的绝对值有界，就能通过密度与压力估计延拓。双侧 Ricci 界是其推论。全时存在的证明不要求先给曲率界。
 
 ## 外引边界
+
+下表列出默认入口的参数。其中正斜率 Monge–Ampère 方程另外有[独立的 Lean 证明](../scripts/solver/README.md)。默认构建保留该参数，便于核对两个依赖环境之间的精确接口。
 
 [点延拓](../Kahler/Dbar/ChartPointExtension.lean)由上游超平面延拓定理推出，已从高维入口和空间估计的输入中删除。下表保留独立的带权 $\bar\partial$ 估计。
 

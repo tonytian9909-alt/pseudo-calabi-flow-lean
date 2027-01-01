@@ -4,6 +4,7 @@ public import PCF.Flow.FormProblem
 public import PCF.ShortTime.MetricUniqueness
 public import PCF.Convergence.CovariantLimit
 public import Kahler.ExactPotential
+import PCF.Equation.Charts.ChartClass
 
 /-! # Starting the scalar flow from a cohomologous initial metric
 
@@ -38,9 +39,7 @@ theorem initial_of_metric :
   intro h
   let := h.potential.chartMetric
   intro b heat est
-  let c := chart b ν b.chartMetric_background h.smooth hn pos lt
-  have solve : b.ClassicalPoisson ν :=
-    c.background_poisson ν (c.frozen_of_schauder heat est)
+  have solve := poisson_of_heat b ν b.chartMetric_background h.smooth hn pos lt heat est
   obtain ⟨φ,sm,metric⟩ := h.potential_of_same_class L.locallyKahler solve same
   have eq : HasMetric G H φ := metric
   obtain ⟨u,p⟩ := h.represented (φ := φ) (fun i => (sm i).of_le (by simp))

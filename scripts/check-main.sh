@@ -12,6 +12,8 @@ case "$#:${1:-}" in
 esac
 lake --wfail build LCMA PCF
 lake env lean -DwarningAsError=true scripts/CheckLCMA.lean
+lake env lean -DwarningAsError=true scripts/CheckContinuation.lean
+lake env lean -DwarningAsError=true scripts/CheckPaper.lean
 lake env lean -DwarningAsError=true scripts/MainAudit.lean
 if ! report=$(lake env lean -DwarningAsError=true scripts/MainStatements.lean); then
   printf '%s\n' "$report" >&2

@@ -1,0 +1,578 @@
+diff --git a/DiniEndpoint/ABAUXClosed.lean b/DiniEndpoint/ABAUXClosed.lean
+index b606362..3bed4ce 100644
+--- a/DiniEndpoint/ABAUXClosed.lean
++++ b/DiniEndpoint/ABAUXClosed.lean
+@@ -165 +165 @@ theorem path_closed (hd : finrank ℝ E = 2*n) (hn : 0 < n) (hJ : IsComplexField
+-    ((continuous_subtype_val.tendsto _).comp hlim).mul tendsto_const_nhds
++    ((continuous_subtypeVal.tendsto _).comp hlim).mul tendsto_const_nhds
+diff --git a/DiniEndpoint/ABAUXLinear.lean b/DiniEndpoint/ABAUXLinear.lean
+index 786082b..5e1e2eb 100644
+--- a/DiniEndpoint/ABAUXLinear.lean
++++ b/DiniEndpoint/ABAUXLinear.lean
+@@ -74 +74 @@ private theorem solve_metric [MeasurableSpace M] [BorelSpace M]
+-    let z := G - s • (v : C(M,ℝ))
++    let z := G - s • (ContinuousMap.ofClass v)
+@@ -89 +89 @@ private theorem solve_metric [MeasurableSpace M] [BorelSpace M]
+-    let z := (v : C(M,ℝ))
++    let z := (ContinuousMap.ofClass v)
+diff --git a/DiniEndpoint/ABAUXOpen.lean b/DiniEndpoint/ABAUXOpen.lean
+index ab8f73d..6327236 100644
+--- a/DiniEndpoint/ABAUXOpen.lean
++++ b/DiniEndpoint/ABAUXOpen.lean
+@@ -44 +44 @@ private theorem interpolation (hd : Mollify.ChartDistance E M)
+-    rw [edist_nndist,edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ (NNReal.coe_nonneg _),
++    rw [eDist_nnDist,eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ (NNReal.coe_nonneg _),
+@@ -46 +46 @@ private theorem interpolation (hd : Mollify.ChartDistance E M)
+-      NNReal.coe_rpow, ← dist_nndist, ← dist_nndist]
++      NNReal.coe_rpow, ← dist_nnDist, ← dist_nnDist]
+@@ -102 +102 @@ private theorem inverse_estimate (hd : finrank ℝ E = 2*n) (hJ : IsComplexField
+-    rw [ContinuousMap.sub_apply,ContinuousMap.smul_apply,congrFun he q,hx,smul_eq_mul,
++    rw [_root_.sub_apply,_root_.smul_apply,congrFun he q,hx,smul_eq_mul,
+@@ -174 +174 @@ private theorem local_open (hd : finrank ℝ E = 2*n) (hJ : IsComplexField J)
+-  simpa only [B,map_sub,map_smul,ContinuousMap.sub_apply,ContinuousMap.smul_apply,
++  simpa only [B,map_sub,map_smul,_root_.sub_apply,_root_.smul_apply,
+@@ -227 +227 @@ theorem relative_open (hd : finrank ℝ E = 2*n) (hn : 0 < n) (hJ : IsComplexFie
+-    rw [map_smul,ContinuousMap.smul_apply,hx]
++    rw [map_smul,_root_.smul_apply,hx]
+diff --git a/DiniEndpoint/ABAUXPath.lean b/DiniEndpoint/ABAUXPath.lean
+index 67ebf14..2d317cb 100644
+--- a/DiniEndpoint/ABAUXPath.lean
++++ b/DiniEndpoint/ABAUXPath.lean
+@@ -101 +101 @@ theorem path_open (hd : finrank ℝ E = 2*n) (hn : 0 < n) (hJ : IsComplexField J
+-    simpa using ((continuous_subtype_val.tendsto t).sub_const (t:ℝ))
++    simpa using ((continuous_subtypeVal.tendsto t).sub_const (t:ℝ))
+diff --git a/MAKH/AbpAlgebra.lean b/MAKH/AbpAlgebra.lean
+index 2482475..94f70d0 100644
+--- a/MAKH/AbpAlgebra.lean
++++ b/MAKH/AbpAlgebra.lean
+@@ -87 +87 @@ theorem formOp_det (hd : finrank ℝ E = 2*n) (j : E →L[ℝ] E)
+-  let P := (frameMatrix j A T e).toLin'.restrictScalars ℝ
++  let P := (frameMatrix j A T e).mulVecLin.restrictScalars ℝ
+@@ -107 +107 @@ theorem formOp_det (hd : finrank ℝ E = 2*n) (j : E →L[ℝ] E)
+-  rw [LinearMap.det_restrictScalars, LinearMap.det_toLin', hdet, Algebra.norm_complex_apply,
++  rw [LinearMap.det_restrictScalars, Matrix.det_mulVecLin, hdet, Algebra.norm_complex_apply,
+diff --git a/MAKH/AccelDifferential.lean b/MAKH/AccelDifferential.lean
+index f2ef1f3..83fd662 100644
+--- a/MAKH/AccelDifferential.lean
++++ b/MAKH/AccelDifferential.lean
+@@ -6,0 +7 @@ public import MAKH.PairedSlice
++import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+diff --git a/MAKH/AccelEndpoint.lean b/MAKH/AccelEndpoint.lean
+index a42fcec..1c2d426 100644
+--- a/MAKH/AccelEndpoint.lean
++++ b/MAKH/AccelEndpoint.lean
+@@ -91 +91 @@ theorem scalar_acceleration {φ : M → ℝ} (hφ : ContMDiff I₀ 𝓘(ℝ) 2
+-  rw [hp,← hessian_def] at hdd
++  rw [hp,← ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hdd
+diff --git a/MAKH/AccelGauge.lean b/MAKH/AccelGauge.lean
+index 3218e42..b52c048 100644
+--- a/MAKH/AccelGauge.lean
++++ b/MAKH/AccelGauge.lean
+@@ -101 +101 @@ theorem gauge_smooth (x : M) {F : Frame (I:=I₀) x} (hf : SmoothFrame δ F)
+-  exact ((ContinuousLinearMap.smulRightL ℝ _ _ (innerSL ℝ (b i))).contDiff.contDiffAt.comp 0 (hcol (b i)))
++  exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ _ _ (innerSL ℝ (b i))).contDiff.contDiffAt.comp 0 (hcol (b i)))
+diff --git a/MAKH/AccelGradient.lean b/MAKH/AccelGradient.lean
+index 11d3c79..14d2faa 100644
+--- a/MAKH/AccelGradient.lean
++++ b/MAKH/AccelGradient.lean
+@@ -55 +55 @@ theorem dphi_change (x : M) (V : TangentSpace I₀ x)
+-    rw [hz,h₁,inner_zero_right,add_zero,← hessian_def] at hd
++    rw [hz,h₁,inner_zero_right,add_zero,← ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hd
+diff --git a/MAKH/CTWContinueFrame.lean b/MAKH/CTWContinueFrame.lean
+index 0e0dadd..a9b1509 100644
+--- a/MAKH/CTWContinueFrame.lean
++++ b/MAKH/CTWContinueFrame.lean
+@@ -64 +64 @@ theorem contract_local (ev : Y →L[ℝ] C(M,ℝ))
+-  simp only [_root_.sum_apply,map_sum,ContinuousMap.sum_apply,
++  simp only [_root_.sum_apply,map_sum,
+diff --git a/MAKH/CTWContinueMixed.lean b/MAKH/CTWContinueMixed.lean
+index fbfdfc8..17dabbe 100644
+--- a/MAKH/CTWContinueMixed.lean
++++ b/MAKH/CTWContinueMixed.lean
+@@ -47 +47 @@ theorem mixed_at_solution (hJ : IsComplexField J) (hw : IsPositiveForm J ωg)
+-    rw [map_add,map_add,ContinuousMap.add_apply,hx]
++    rw [map_add,map_add,_root_.add_apply,hx]
+diff --git a/MAKH/CTWContinueOperators.lean b/MAKH/CTWContinueOperators.lean
+index 0e2a6cf..445fcbb 100644
+--- a/MAKH/CTWContinueOperators.lean
++++ b/MAKH/CTWContinueOperators.lean
+@@ -59 +59 @@ theorem dc_entry (ev : Y →L[ℝ] C(M,ℝ))
+-  rw [map_sub,map_neg,ContinuousMap.sub_apply,ContinuousMap.neg_apply,hP _ _ hq,hQ _ _ hq]
++  rw [map_sub,map_neg,_root_.sub_apply,_root_.neg_apply,hP _ _ hq,hQ _ _ hq]
+diff --git a/MAKH/CTWContinuePartials.lean b/MAKH/CTWContinuePartials.lean
+index fe1e590..6711ab3 100644
+--- a/MAKH/CTWContinuePartials.lean
++++ b/MAKH/CTWContinuePartials.lean
+@@ -78,2 +78,2 @@ theorem mixed_of_partials (hd : finrank ℝ E = 2*n)
+-  simp only [one_smul,map_add,map_smul,map_sub,ContinuousMap.add_apply,ContinuousMap.sub_apply,
+-    ContinuousMap.smul_apply,smul_eq_mul,hy q hq.2,hP x q hq,hQ x q hq,hR x q hq,hS x q hq,
++  simp only [one_smul,map_add,map_smul,map_sub,_root_.add_apply,_root_.sub_apply,
++    _root_.smul_apply,smul_eq_mul,hy q hq.2,hP x q hq,hQ x q hq,hR x q hq,hS x q hq,
+diff --git a/MAKH/CTWJetGraph.lean b/MAKH/CTWJetGraph.lean
+index 0c86ca4..b9f188a 100644
+--- a/MAKH/CTWJetGraph.lean
++++ b/MAKH/CTWJetGraph.lean
+@@ -56 +56 @@ def ev (p : ι → M) (K : ι → Set E) (α : ℝ≥0) : space p K α →L[ℝ]
+-  cont := continuous_fst.comp continuous_subtype_val
++  cont := continuous_fst.comp continuous_subtypeVal
+diff --git a/MAKH/CTWLocalEnergy.lean b/MAKH/CTWLocalEnergy.lean
+index c19ae12..18bce37 100644
+--- a/MAKH/CTWLocalEnergy.lean
++++ b/MAKH/CTWLocalEnergy.lean
+@@ -75 +75 @@ theorem chart_energy (hd : Module.finrank ℝ E = 2*n)
+-  simp only [ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.coe_ofClass] at hg' hy' hv'
++  simp only [_root_.smul_apply, smul_eq_mul, ContinuousMap.coe_ofClass] at hg' hy' hv'
+diff --git a/MAKH/CTWLocalIBP.lean b/MAKH/CTWLocalIBP.lean
+index dea2b6d..bb3a12d 100644
+--- a/MAKH/CTWLocalIBP.lean
++++ b/MAKH/CTWLocalIBP.lean
+@@ -3 +3 @@ module
+-public import TauCeti.Analysis.PDE.Regularity.Interior
++public import TauCeti.Analysis.PDE.Regularity.Interior.Basic
+diff --git a/MAKH/CTWLocalWeak.lean b/MAKH/CTWLocalWeak.lean
+index a66e76f..eeaf0ef 100644
+--- a/MAKH/CTWLocalWeak.lean
++++ b/MAKH/CTWLocalWeak.lean
+@@ -3,0 +4 @@ public import MAKH.CTWLocalProduct
++import TauCeti.Analysis.Sobolev.W1p.ContDiff
+diff --git a/MAKH/CTWLowerExistence.lean b/MAKH/CTWLowerExistence.lean
+index 39f3850..c8eb194 100644
+--- a/MAKH/CTWLowerExistence.lean
++++ b/MAKH/CTWLowerExistence.lean
+@@ -73 +73 @@ theorem existence_of_modulus_two
+-    simpa using (((continuous_subtype_val.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
++    simpa using (((continuous_subtypeVal.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
+@@ -77 +77 @@ theorem existence_of_modulus_two
+-    rw [map_smul,ContinuousMap.smul_apply,hx]
++    rw [map_smul,_root_.smul_apply,hx]
+diff --git a/MAKH/CTWPath.lean b/MAKH/CTWPath.lean
+index 4fe2f62..db73c45 100644
+--- a/MAKH/CTWPath.lean
++++ b/MAKH/CTWPath.lean
+@@ -89 +89 @@ theorem path_closed (hd : finrank ℝ E = 2*n) (hJ : IsComplexField J)
+-    ((continuous_subtype_val.tendsto _).comp hlim).mul tendsto_const_nhds
++    ((continuous_subtypeVal.tendsto _).comp hlim).mul tendsto_const_nhds
+diff --git a/MAKH/CTWPathAtlas.lean b/MAKH/CTWPathAtlas.lean
+index e6e09ee..45b8e11 100644
+--- a/MAKH/CTWPathAtlas.lean
++++ b/MAKH/CTWPathAtlas.lean
+@@ -58 +58 @@ theorem local_mixed_power (ev : Y →L[ℝ] C(M,ℝ))
+-    simp only [_root_.sum_apply,map_sum,ContinuousMap.sum_apply,
++    simp only [_root_.sum_apply,map_sum,
+@@ -100 +100 @@ theorem mixed_of_atlas (hd : finrank ℝ E = 2*n) (hJ : IsComplexField J)
+-    rw [_root_.sum_apply,map_sum,ContinuousMap.sum_apply]
++    rw [_root_.sum_apply,map_sum,_root_.sum_apply]
+diff --git a/MAKH/CTWPathOpen.lean b/MAKH/CTWPathOpen.lean
+index da6213c..2f4299a 100644
+--- a/MAKH/CTWPathOpen.lean
++++ b/MAKH/CTWPathOpen.lean
+@@ -100 +100 @@ theorem path_open (hd : finrank ℝ E = 2*n) (hJ : IsComplexField J)
+-    simpa using (((continuous_subtype_val.tendsto t).sub_const (t:ℝ)).smul_const y)
++    simpa using (((continuous_subtypeVal.tendsto t).sub_const (t:ℝ)).smul_const y)
+diff --git a/MAKH/CTWRealAlgebra.lean b/MAKH/CTWRealAlgebra.lean
+index ea4462c..16272b9 100644
+--- a/MAKH/CTWRealAlgebra.lean
++++ b/MAKH/CTWRealAlgebra.lean
+@@ -97 +97 @@ def ev (M : Type*) [MetricSpace M] [CompactSpace M] (α : ℝ≥0) :
+-  cont := continuous_fst.comp continuous_subtype_val
++  cont := continuous_fst.comp continuous_subtypeVal
+diff --git a/MAKH/CTWRealCut.lean b/MAKH/CTWRealCut.lean
+index c9bc596..bb0405f 100644
+--- a/MAKH/CTWRealCut.lean
++++ b/MAKH/CTWRealCut.lean
+@@ -22 +22 @@ theorem of_modulus {f : M → ℝ} {C : ℝ} (hc : 0 ≤ C)
+-  rw [edist_nndist,edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
++  rw [eDist_nnDist,eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
+@@ -24 +24 @@ theorem of_modulus {f : M → ℝ} {C : ℝ} (hc : 0 ≤ C)
+-    NNReal.coe_rpow, ← dist_nndist, ← dist_nndist, Real.dist_eq]
++    NNReal.coe_rpow, ← dist_nnDist, ← dist_nnDist, Real.dist_eq]
+@@ -97 +97 @@ theorem localized (ha : 0 < α) (ha' : α ≤ 1) {s : Set M} (f : X → M →
+-  rw [smul_apply,map_smul,ContinuousMap.smul_apply,hL,he,smul_eq_mul, inv_mul_cancel_left₀ hr.ne']
++  rw [smul_apply,map_smul,_root_.smul_apply,hL,he,smul_eq_mul, inv_mul_cancel_left₀ hr.ne']
+diff --git a/MAKH/CTWRealEndpoint.lean b/MAKH/CTWRealEndpoint.lean
+index 96b1ad5..f13a087 100644
+--- a/MAKH/CTWRealEndpoint.lean
++++ b/MAKH/CTWRealEndpoint.lean
+@@ -66 +66 @@ theorem existence_of_smooth_bounds (hd : finrank ℝ E = 2*n) (hJ : IsComplexFie
+-    simpa using (((continuous_subtype_val.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
++    simpa using (((continuous_subtypeVal.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
+@@ -70 +70 @@ theorem existence_of_smooth_bounds (hd : finrank ℝ E = 2*n) (hJ : IsComplexFie
+-    rw [map_smul,ContinuousMap.smul_apply,hx]
++    rw [map_smul,_root_.smul_apply,hx]
+diff --git a/MAKH/CTWRealExistence.lean b/MAKH/CTWRealExistence.lean
+index 1afcce2..06b5d02 100644
+--- a/MAKH/CTWRealExistence.lean
++++ b/MAKH/CTWRealExistence.lean
+@@ -74 +74 @@ theorem existence_of_modulus {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 3)
+-    simpa using (((continuous_subtype_val.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
++    simpa using (((continuous_subtypeVal.tendsto t).sub_const (t:ℝ)).smul_const (ι x))
+@@ -78 +78 @@ theorem existence_of_modulus {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 3)
+-    rw [map_smul,ContinuousMap.smul_apply,hx]
++    rw [map_smul,_root_.smul_apply,hx]
+diff --git a/MAKH/CTWRealLinear.lean b/MAKH/CTWRealLinear.lean
+index ecfce01..debe998 100644
+--- a/MAKH/CTWRealLinear.lean
++++ b/MAKH/CTWRealLinear.lean
+@@ -44 +44 @@ theorem normalized_smooth_range (hd : finrank ℝ E = 2*n) (hJ : IsComplexField
+-      rw [hL, map_smul, ContinuousMap.smul_apply, he,smul_eq_mul,mul_one]
++      rw [hL, map_smul, _root_.smul_apply, he,smul_eq_mul,mul_one]
+@@ -76 +76 @@ theorem normalized_smooth_range (hd : finrank ℝ E = 2*n) (hJ : IsComplexField
+-  rw [ContinuousMap.sub_apply,ContinuousMap.smul_apply,he,smul_eq_mul,mul_one,
++  rw [_root_.sub_apply,_root_.smul_apply,he,smul_eq_mul,mul_one,
+diff --git a/MAKH/CTWRealModulus.lean b/MAKH/CTWRealModulus.lean
+index a6cd25e..b36557f 100644
+--- a/MAKH/CTWRealModulus.lean
++++ b/MAKH/CTWRealModulus.lean
+@@ -71 +71 @@ theorem closed_of_modulus {m : ℕ} (hM : 2 ≤ m) (hd : finrank ℝ E = 2*n) (h
+-    ((continuous_subtype_val.tendsto _).comp hlim).mul tendsto_const_nhds
++    ((continuous_subtypeVal.tendsto _).comp hlim).mul tendsto_const_nhds
+diff --git a/MAKH/CTWRealNorm.lean b/MAKH/CTWRealNorm.lean
+index 5ada1b7..b053d0e 100644
+--- a/MAKH/CTWRealNorm.lean
++++ b/MAKH/CTWRealNorm.lean
+@@ -57 +57 @@ theorem holder (x : space M α) : HolderWith ‖x‖₊ α (ev M α x) := by
+-  rw [edist_nndist,edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
++  rw [eDist_nnDist,eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
+@@ -59 +59 @@ theorem holder (x : space M α) : HolderWith ‖x‖₊ α (ev M α x) := by
+-    NNReal.coe_rpow, ← dist_nndist, ← dist_nndist]
++    NNReal.coe_rpow, ← dist_nnDist, ← dist_nnDist]
+diff --git a/MAKH/CTWRealPatch.lean b/MAKH/CTWRealPatch.lean
+index e9559d5..cabdc69 100644
+--- a/MAKH/CTWRealPatch.lean
++++ b/MAKH/CTWRealPatch.lean
+@@ -62 +62 @@ theorem patch_jets {I : Type*} {K : Set E} (hK : IsCompact K)
+-  rw [edist_nndist,edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
++  rw [eDist_nnDist,eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg,
+@@ -64 +64 @@ theorem patch_jets {I : Type*} {K : Set E} (hK : IsCompact K)
+-    NNReal.coe_rpow, ← dist_nndist, ← dist_nndist, Real.coe_toNNReal _ (mul_nonneg hcp (hb i))]
++    NNReal.coe_rpow, ← dist_nnDist, ← dist_nnDist, Real.coe_toNNReal _ (mul_nonneg hcp (hb i))]
+diff --git a/MAKH/CTWRecover.lean b/MAKH/CTWRecover.lean
+index ee63100..6691573 100644
+--- a/MAKH/CTWRecover.lean
++++ b/MAKH/CTWRecover.lean
+@@ -63 +63 @@ theorem nonhom_by_energy (hd : Module.finrank ℝ E = 2*n) (hJ : IsComplexField
+-    simpa only [z,ContinuousMap.coe_add,ContinuousMap.coe_smul,ContinuousMap.coe_one,
++    simpa only [z,FunLike.coe_add,FunLike.coe_smul,FunLike.coe_one,
+@@ -70 +70 @@ theorem nonhom_by_energy (hd : Module.finrank ℝ E = 2*n) (hJ : IsComplexField
+-    simp only [ContinuousMap.zero_apply,zero_add] at hc
++    simp only [_root_.zero_apply,zero_add] at hc
+diff --git a/MAKH/CTWRellich.lean b/MAKH/CTWRellich.lean
+index 1cadc89..2f63979 100644
+--- a/MAKH/CTWRellich.lean
++++ b/MAKH/CTWRellich.lean
+@@ -42 +42 @@ theorem rellich_toLp :
+-    let R := (W1p.valueL (mu:=volume) (Omega:=V) (p:=2)).comp (W1p.restrictL hVO)
++    let R := (W1p.value (mu:=volume) (Omega:=V) (p:=2)).comp (W1p.restrictL hVO)
+@@ -44 +44 @@ theorem rellich_toLp :
+-      W1p.isCompactOperator_valueL_restrictL (mu:=volume) (p:=2) hV hv
++      W1p.isCompactOperator_value_restrictL (mu:=volume) (p:=2) hV hv
+@@ -48 +47,0 @@ theorem rellich_toLp :
+-    rw [show R (T w) = W1p.value (W1p.restrictL hVO (T w)) from W1p.valueL_apply _]
+diff --git a/MAKH/CTWSolveCanonical.lean b/MAKH/CTWSolveCanonical.lean
+index 2e53d56..4570ce9 100644
+--- a/MAKH/CTWSolveCanonical.lean
++++ b/MAKH/CTWSolveCanonical.lean
+@@ -62 +62 @@ theorem canonical_H1 (hd : Module.finrank ℝ E = 2*n) (hJ : IsComplexField J)
+-  filter_upwards [ContinuousMap.coeFn_toLp (p:=2) (𝕜:=ℝ) μ₀ (φ : C(M,ℝ))] with p hp
++  filter_upwards [ContinuousMap.coeFn_toLp (p:=2) (𝕜:=ℝ) μ₀ (ContinuousMap.ofClass φ)] with p hp
+diff --git a/MAKH/CTWSolveDrift.lean b/MAKH/CTWSolveDrift.lean
+index b7dad64..8b4876f 100644
+--- a/MAKH/CTWSolveDrift.lean
++++ b/MAKH/CTWSolveDrift.lean
+@@ -54 +54 @@ theorem drift_extension (W : ∀ x : M, TangentSpace I₀ x)
+-        simp only [map_add,ofPreSobolevH1_toPreSobolevH1,ContinuousMap.add_apply,
++        simp only [map_add,ofPreSobolevH1_toPreSobolevH1,_root_.add_apply,
+@@ -60 +60 @@ theorem drift_extension (W : ∀ x : M, TangentSpace I₀ x)
+-        simp only [map_smul,ContinuousMap.coe_mk,ContinuousMap.smul_apply,
++        simp only [map_smul,ContinuousMap.coe_mk,_root_.smul_apply,
+diff --git a/MAKH/CTWSolveSmooth.lean b/MAKH/CTWSolveSmooth.lean
+index 4f855ac..9b1bc23 100644
+--- a/MAKH/CTWSolveSmooth.lean
++++ b/MAKH/CTWSolveSmooth.lean
+@@ -52 +52 @@ theorem smooth_representatives (hd : Module.finrank ℝ E = 2*n) (hJ : IsComplex
+-  let z := F - s • (v : C(M,ℝ))
++  let z := F - s • (ContinuousMap.ofClass v)
+diff --git a/MAKH/CTWSolveTransport.lean b/MAKH/CTWSolveTransport.lean
+index 38df6d7..e975313 100644
+--- a/MAKH/CTWSolveTransport.lean
++++ b/MAKH/CTWSolveTransport.lean
+@@ -81 +81 @@ theorem smooth_of_chartEnergy (hd : Module.finrank ℝ E = 2*n)
+-    exact QuasiMeasurePreserving.of_map_le_smul L.continuous.measurable hL.le
++    exact QuasiMeasurePreserving.of_map_le_smul L.continuous.measurable.aemeasurable hL.le
+@@ -109 +109 @@ theorem smooth_of_chartEnergy (hd : Module.finrank ℝ E = 2*n)
+-      simp only [conj_trivial, ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.coe_ofClass]
++      simp only [conj_trivial, _root_.smul_apply, smul_eq_mul, ContinuousMap.coe_ofClass]
+@@ -142 +142 @@ theorem solve_of_chartEnergy (hd : Module.finrank ℝ E = 2*n)
+-  let z := G - s • (v : C(M,ℝ))
++  let z := G - s • (ContinuousMap.ofClass v)
+diff --git a/MAKH/CTWZero.lean b/MAKH/CTWZero.lean
+index 810f238..81cba67 100644
+--- a/MAKH/CTWZero.lean
++++ b/MAKH/CTWZero.lean
+@@ -122 +122 @@ theorem depth_to_integral (hd : finrank ℝ E = 2*n)
+-  simpa only [ContinuousMap.zero_apply,sub_zero] using hi
++  simpa only [_root_.zero_apply,sub_zero] using hi
+diff --git a/MAKH/Compactness.lean b/MAKH/Compactness.lean
+index a6452df..6385742 100644
+--- a/MAKH/Compactness.lean
++++ b/MAKH/Compactness.lean
+@@ -25 +25 @@ theorem dist_toL1_eq_integral (f g : C(M, ℝ)) :
+-  rw [hx, Real.norm_eq_abs, ContinuousMap.sub_apply]
++  rw [hx, Real.norm_eq_abs, _root_.sub_apply]
+diff --git a/MAKH/Contact.lean b/MAKH/Contact.lean
+index 6384d55..8a7ff4c 100644
+--- a/MAKH/Contact.lean
++++ b/MAKH/Contact.lean
+@@ -124 +124 @@ theorem measurableSet_contactSet [MeasurableSpace E] [OpensMeasurableSpace E]
+-    exact isClosed_le (hw.add (hdw.clm_apply (continuous_const.sub continuous_subtype_val)))
++    exact isClosed_le (hw.add (hdw.clm_apply (continuous_const.sub continuous_subtypeVal)))
+diff --git a/MAKH/DifferenceSchauder.lean b/MAKH/DifferenceSchauder.lean
+index c959ec3..e10429f 100644
+--- a/MAKH/DifferenceSchauder.lean
++++ b/MAKH/DifferenceSchauder.lean
+@@ -16,0 +17,23 @@ set_option maxHeartbeats 1200000
++/-- Specialize the scaled Schauder estimate to zero drift and zero
++zeroth-order coefficient. The constant is chosen before the radius. -/
++theorem principal_schauder {α : ℝ≥0} (hα : 0 < α) (hα' : α < 1)
++    (l L : ℝ) (M : ℝ≥0) :
++    ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : X → Matrix d d ℝ} {x : X} {r : ℝ}
++      {Ka Mu K : ℝ≥0} {u : X → ℝ}, 0 < r → UniformlyEllipticOn (ball x (2*r)) a l L →
++      (∀ i j, HolderOnWith Ka α (fun z => a z i j) (ball x (2*r))) →
++      Ka * r ^ (α : ℝ) ≤ M → ContDiffOn ℝ 2 u (ball x (2*r)) →
++      (∀ z ∈ ball x (2*r), |u z| ≤ Mu) →
++      HolderOnWith K α (fun z => Sharp.pair (a z) (Sharp.N u z)) (ball x (2*r)) →
++      HolderOnWith (C * (r ^ (-(2 + (α : ℝ))) * Mu + K)).toNNReal α
++        (iteratedFDeriv ℝ 2 u) (closedBall x r) := by
++  obtain ⟨C, hC, estimate⟩ :=
++    exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
++      (n:=n) hα hα' l L M
++  refine ⟨C, hC, ?_⟩
++  intro a x r Ka Mu K u hr he ha hka hu hm hf
++  exact estimate (b:=fun _ => 0) (c:=fun _ => 0) (Kb:=0) (Kc:=0) (Mb:=0) (Mc:=0)
++    hr he ha hka
++    (HolderOnWith.of_dist_le fun _ _ _ _ => by simp) (by simp) (by simp) (by simp)
++    (HolderOnWith.of_dist_le fun _ _ _ _ => by simp) (by simp) (by simp) (by simp)
++    hu hm (by simp only [map_zero, zero_mul, add_zero]; exact hf)
++
+@@ -22 +45 @@ theorem derivative_holder (u : X → ℝ) (v p : X) {R : ℝ} (hR : 0 < R)
+-    (hu : ContDiffOn ℝ 2 u (ball p (3*R))) (h2 : HolderOnWith N α (Jet.d2 u) (ball p (3*R)))
++    (hu : ContDiffOn ℝ 2 u (ball p (3*R))) (_h2 : HolderOnWith N α (Jet.d2 u) (ball p (3*R)))
+@@ -32 +55 @@ theorem derivative_holder (u : X → ℝ) (v p : X) {R : ℝ} (hR : 0 < R)
+-  obtain ⟨C,_,hsch⟩ := exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_of_mul_rpow_le
++  obtain ⟨C,_,hsch⟩ := principal_schauder
+@@ -49,6 +72 @@ theorem derivative_holder (u : X → ℝ) (v p : X) {R : ℝ} (hR : 0 < R)
+-    obtain ⟨H,hH⟩ := holder_quotient isOpen_ball hu h2 hsub hd
+-    refine ⟨hs,hb',hsch (Ka:=Ka) (K:=K) hR ha hc le_rfl hs hb' ?_ ?_⟩
+-    · intro ρ hρ
+-      exact ⟨H,(TauCeti.holderOnWith_fderiv_fderiv_iff_iteratedFDeriv_two _).mp
+-        (hH.mono (closedBall_subset_ball hρ))⟩
+-    · exact hf
++    exact ⟨hs,hb',hsch (Ka:=Ka) (K:=K) hR ha hc le_rfl hs hb' hf⟩
+diff --git a/MAKH/EKGood.lean b/MAKH/EKGood.lean
+index dcd8a7c..5838239 100644
+--- a/MAKH/EKGood.lean
++++ b/MAKH/EKGood.lean
+@@ -31 +31,2 @@ theorem deficit_integral {p T : ℝ} (hp : 0 < p) (hT : 0 ≤ T)
+-  have hl : MemLp w (ENNReal.ofReal p) μ := h.trans_lt ENNReal.ofReal_lt_top
++  have hl : MemLp w (ENNReal.ofReal p) μ :=
++    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp)).mpr (h.trans_lt ENNReal.ofReal_lt_top)
+diff --git a/MAKH/GeoPathBase.lean b/MAKH/GeoPathBase.lean
+index 2164df7..42cc080 100644
+--- a/MAKH/GeoPathBase.lean
++++ b/MAKH/GeoPathBase.lean
+@@ -3 +3 @@ module
+-public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment
++public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
+diff --git a/MAKH/GeoPathCompat.lean b/MAKH/GeoPathCompat.lean
+index 830be34..d577556 100644
+--- a/MAKH/GeoPathCompat.lean
++++ b/MAKH/GeoPathCompat.lean
+@@ -25 +25 @@ theorem mvf_bound {φ : M → ℝ} {x : M} {G : ℝ}
+-  rw [mvfderiv_apply_eq_mfderiv_apply]
++  rw [mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply]
+diff --git a/MAKH/GeoPathHessian.lean b/MAKH/GeoPathHessian.lean
+index 056ca50..3b04575 100644
+--- a/MAKH/GeoPathHessian.lean
++++ b/MAKH/GeoPathHessian.lean
+@@ -70 +70 @@ theorem along_geodesic {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) 2 φ)
+-  rw [hacc,hp,inner_zero_right,add_zero,← hessian_def] at hdd
++  rw [hacc,hp,inner_zero_right,add_zero,← ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hdd
+diff --git a/MAKH/GeoPathParallelCoord.lean b/MAKH/GeoPathParallelCoord.lean
+index de7732f..5c2ae9f 100644
+--- a/MAKH/GeoPathParallelCoord.lean
++++ b/MAKH/GeoPathParallelCoord.lean
+@@ -61 +61 @@ theorem base_coord_deriv (p : M) (hp : γ t ∈ (extChartAt I₀ p).source)
+-    TangentBundle.trivializationAt_apply_tangentCoordChange]
++    TangentBundle.trivializationAt_apply]
+diff --git a/MAKH/Intrinsic.lean b/MAKH/Intrinsic.lean
+index fc482b7..96530fa 100644
+--- a/MAKH/Intrinsic.lean
++++ b/MAKH/Intrinsic.lean
+@@ -300 +300 @@ theorem exists_adapted_volume [FiniteDimensional ℝ E] [MeasurableSpace E] [Bor
+-      volume (parallelepiped b) = 1 ∧ MeasurePreserving b.repr volume volume := by
++      volume (parallelepiped ℝ b) = 1 ∧ MeasurePreserving b.repr volume volume := by
+diff --git a/MAKH/IntrinsicVariation.lean b/MAKH/IntrinsicVariation.lean
+index a5e13b7..2380c52 100644
+--- a/MAKH/IntrinsicVariation.lean
++++ b/MAKH/IntrinsicVariation.lean
+@@ -58 +58 @@ def V : E →L[ℝ] E →L[ℝ] E :=
+-  (-p⁻¹) • (smulRightL ℝ E E ξ - (smulRightL ℝ E E (ξ.comp j)).comp j)
++  (-p⁻¹) • (smulRightL ℝ ℝ ℝ E E ξ - (smulRightL ℝ ℝ ℝ E E (ξ.comp j)).comp j)
+diff --git a/MAKH/MaxBaseFrame.lean b/MAKH/MaxBaseFrame.lean
+index 886865a..5fa4879 100644
+--- a/MAKH/MaxBaseFrame.lean
++++ b/MAKH/MaxBaseFrame.lean
+@@ -7,0 +8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Translate
++import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+diff --git a/MAKH/MaxBaseLocal.lean b/MAKH/MaxBaseLocal.lean
+index ac22685..52e9c7d 100644
+--- a/MAKH/MaxBaseLocal.lean
++++ b/MAKH/MaxBaseLocal.lean
+@@ -3,0 +4 @@ public import MAKH.GeoPathSegment
++import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+diff --git a/MAKH/MovingFrame.lean b/MAKH/MovingFrame.lean
+index 89fe450..9e1fbcc 100644
+--- a/MAKH/MovingFrame.lean
++++ b/MAKH/MovingFrame.lean
+@@ -77 +77 @@ theorem variation_derivative (hf : ContDiffAt ℝ 2 F (t, 0))
+-    Pi.zero_apply, _root_.zero_apply, map_zero, zero_add, ContinuousLinearMap.flip_apply]
++    _root_.zero_apply, map_zero, zero_add, ContinuousLinearMap.flip_apply]
+diff --git a/MAKH/OrbitCenterCovLocal.lean b/MAKH/OrbitCenterCovLocal.lean
+index b72f406..16d4c1d 100644
+--- a/MAKH/OrbitCenterCovLocal.lean
++++ b/MAKH/OrbitCenterCovLocal.lean
+@@ -92 +92 @@ theorem connection_bound (he : AtlasSmooth e S) (hx : x ∈ S)
+-  simp only [LinearMap.comp_apply,LinearEquiv.coe_coe,LinearIsometryEquiv.coe_toLinearEquiv,
++  simp only [LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,LinearIsometryEquiv.coe_toLinearEquiv,
+diff --git a/MAKH/OrbitCenterUniform.lean b/MAKH/OrbitCenterUniform.lean
+index ee57ee7..bbdfcf0 100644
+--- a/MAKH/OrbitCenterUniform.lean
++++ b/MAKH/OrbitCenterUniform.lean
+@@ -3,0 +4 @@ public import MAKH.OrbitCenterFrame
++import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+diff --git a/MAKH/OrbitTransportHessian.lean b/MAKH/OrbitTransportHessian.lean
+index b299f23..800a019 100644
+--- a/MAKH/OrbitTransportHessian.lean
++++ b/MAKH/OrbitTransportHessian.lean
+@@ -73 +73 @@ theorem velocity_hessian {φ : M → ℝ} {y : M} (hφ : ContMDiff I₀ 𝓘(ℝ
+-    simp only [hessian_def,map_sub,inner_sub_left,inner_add_right] at *
++    simp only [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,map_sub,inner_sub_left,inner_add_right] at *
+diff --git a/MAKH/OrbitTransportLift.lean b/MAKH/OrbitTransportLift.lean
+index 731ba6b..afe70a6 100644
+--- a/MAKH/OrbitTransportLift.lean
++++ b/MAKH/OrbitTransportLift.lean
+@@ -6,0 +7 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
++import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+diff --git a/MAKH/SectionTwoCompact.lean b/MAKH/SectionTwoCompact.lean
+index 9db7809..91b5994 100644
+--- a/MAKH/SectionTwoCompact.lean
++++ b/MAKH/SectionTwoCompact.lean
+@@ -36,2 +36,2 @@ theorem solution_subsequence (hd : finrank ℝ E = 2*n) (hj : IsComplexField J)
+-      CauchySeq (fun i => ContinuousMap.toLp 1 dV ℝ (u (σ i) : C(M,ℝ))) ∧
+-      CauchySeq (fun i => (u (σ i) : C(M,ℝ))) := by
++      CauchySeq (fun i => ContinuousMap.toLp 1 dV ℝ (ContinuousMap.ofClass (u (σ i)))) ∧
++      CauchySeq (fun i => (ContinuousMap.ofClass (u (σ i)))) := by
+@@ -54 +54 @@ theorem modulus_via_h1 (hd : finrank ℝ E = 2*n) (hj : IsComplexField J)
+-  let u := fun i : ι => (i.val.1 : C(M,ℝ))
++  let u := fun i : ι => ContinuousMap.ofClass i.val.1
+diff --git a/MAKH/SectionTwoRellich.lean b/MAKH/SectionTwoRellich.lean
+index 20f73fd..c6f90e2 100644
+--- a/MAKH/SectionTwoRellich.lean
++++ b/MAKH/SectionTwoRellich.lean
+@@ -70 +70 @@ theorem rellich_smooth (u : ℕ → C^∞⟮I₀,M; ℝ⟯)
+-      CauchySeq (fun i => ContinuousMap.toLp 1 dV ℝ (u (σ i) : C(M,ℝ))) := by
++      CauchySeq (fun i => ContinuousMap.toLp 1 dV ℝ (ContinuousMap.ofClass (u (σ i)))) := by
+@@ -73 +73 @@ theorem rellich_smooth (u : ℕ → C^∞⟮I₀,M; ℝ⟯)
+-      ContinuousMap.toLp 1 dV ℝ (φ : C(M,ℝ)) := by
++      ContinuousMap.toLp 1 dV ℝ (ContinuousMap.ofClass φ) := by
+@@ -76 +76 @@ theorem rellich_smooth (u : ℕ → C^∞⟮I₀,M; ℝ⟯)
+-      (ContinuousMap.coeFn_toLp (p:=1) (𝕜:=ℝ) dV (φ : C(M,ℝ))).symm
++      (ContinuousMap.coeFn_toLp (p:=1) (𝕜:=ℝ) dV (ContinuousMap.ofClass φ)).symm
+diff --git a/MAKH/SharpLinear.lean b/MAKH/SharpLinear.lean
+index 101de8d..da76d97 100644
+--- a/MAKH/SharpLinear.lean
++++ b/MAKH/SharpLinear.lean
+@@ -40 +40 @@ theorem exact_of_planes (p : X) {R : ℝ} (hr : 0 < R) (hr' : R ≤ 1)
+-    exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_of_mul_rpow_le
++    exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
+@@ -72 +72,5 @@ theorem exact_of_planes (p : X) {R : ℝ} (hr : 0 < R) (hr' : R ≤ 1)
+-    have hloc := hsch (u:=u) (Mu:=U) hr₀ ha ha₀ (by simp)
++    have hloc := hsch (u:=u) (Mu:=U) (K:=(L + m * ε * H).toNNReal)
++      (b:=fun _ => 0) (c:=fun _ => 0) (Kb:=0) (Kc:=0) (Mb:=0) (Mc:=0)
++      hr₀ ha ha₀ (by simp)
++      (HolderOnWith.of_dist_le fun _ _ _ _ => by simp) (by simp) (by simp) (by simp)
++      (HolderOnWith.of_dist_le fun _ _ _ _ => by simp) (by simp) (by simp) (by simp)
+@@ -75 +79 @@ theorem exact_of_planes (p : X) {R : ℝ} (hr : 0 < R) (hr' : R ≤ 1)
+-      (fun ρ hρ => ⟨H,hH.mono (closedBall_subset_ball hρ)⟩) hlin
++      (by simp only [map_zero, zero_mul, add_zero]; exact hlin)
+@@ -78 +81,0 @@ theorem exact_of_planes (p : X) {R : ℝ} (hr : 0 < R) (hr' : R ≤ 1)
+-    change C * (_ + (L + m * ε * H)) ≤ _
+diff --git a/MAKH/TraceConverseNorm.lean b/MAKH/TraceConverseNorm.lean
+index f039c5b..7e49994 100644
+--- a/MAKH/TraceConverseNorm.lean
++++ b/MAKH/TraceConverseNorm.lean
+@@ -31 +31 @@ theorem norm_hessian_iff {x : M} {H : ℝ} (hH : 0 ≤ H) :
+-    rw [hessian_def]
++    rw [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient]
+@@ -39 +39 @@ theorem norm_hessian_iff {x : M} {H : ℝ} (hH : 0 ≤ H) :
+-    rw [hX,hY,mul_one,mul_one,hessian_def] at hxy
++    rw [hX,hY,mul_one,mul_one,ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hxy
+@@ -60 +60 @@ theorem norm_hessian_of_diagonal (hφ : ContMDiff I₀ 𝓘(ℝ) 2 φ) {x : M} {
+-    rw [hessian_def] at hhu
++    rw [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hhu
+@@ -66 +66 @@ theorem norm_hessian_of_diagonal (hφ : ContMDiff I₀ 𝓘(ℝ) 2 φ) {x : M} {
+-  rw [hessian_def,hessian_def] at hs'
++  rw [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient] at hs'
+diff --git a/MAKH/TraceGradient.lean b/MAKH/TraceGradient.lean
+index 2f90efa..0e41736 100644
+--- a/MAKH/TraceGradient.lean
++++ b/MAKH/TraceGradient.lean
+@@ -29 +29 @@ private theorem energy_deriv {φ : M → ℝ} (hf : ContMDiff I₀ 𝓘(ℝ) 2
+-  rw [hd,hessian_def,real_inner_comm (mgradient I₀ φ x),two_mul]
++  rw [hd,ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,real_inner_comm (mgradient I₀ φ x),two_mul]
+diff --git a/MAKH/TraceSchauderStep.lean b/MAKH/TraceSchauderStep.lean
+index daeedac..ecc2363 100644
+--- a/MAKH/TraceSchauderStep.lean
++++ b/MAKH/TraceSchauderStep.lean
+@@ -38 +38 @@ theorem recursive_step (p : X) {R : ℝ} (_hR : 0 < R) (hR₁ : R ≤ 1)
+-    exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_of_mul_rpow_le
++    MAKH.Boot.principal_schauder
+@@ -90 +90 @@ theorem recursive_step (p : X) {R : ℝ} (_hR : 0 < R) (hR₁ : R ≤ 1)
+-      (fun ρ hρ ↦ ⟨H,hh.mono ((closedBall_subset_ball hρ).trans hsub')⟩) hhsrc
++      hhsrc
+@@ -113 +112,0 @@ end MAKH.TraceSchauder
+-
+diff --git a/MAKH/TraceWindowHolderData.lean b/MAKH/TraceWindowHolderData.lean
+index 61097ab..0772897 100644
+--- a/MAKH/TraceWindowHolderData.lean
++++ b/MAKH/TraceWindowHolderData.lean
+@@ -25 +25 @@ theorem holder_inputs {X : Type*} [MetricSpace X] {B α : ℝ}
+-    erw [edist_nndist, edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ hα.le,
++    erw [eDist_nnDist, eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ hα.le,
+@@ -27 +27 @@ theorem holder_inputs {X : Type*} [MetricSpace X] {B α : ℝ}
+-      NNReal.coe_rpow, ← dist_nndist, ← dist_nndist, Real.dist_eq]
++      NNReal.coe_rpow, ← dist_nnDist, ← dist_nnDist, Real.dist_eq]
+diff --git a/MAKH/TwoPointFlux.lean b/MAKH/TwoPointFlux.lean
+index 0c9df21..458b34b 100644
+--- a/MAKH/TwoPointFlux.lean
++++ b/MAKH/TwoPointFlux.lean
+@@ -5 +5 @@ public import MAKH.TwoPointVolume
+-public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem
++public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
+diff --git a/MAKH/TwoPointVolumeForm.lean b/MAKH/TwoPointVolumeForm.lean
+index 5c430c0..7095a49 100644
+--- a/MAKH/TwoPointVolumeForm.lean
++++ b/MAKH/TwoPointVolumeForm.lean
+@@ -37 +37 @@ private theorem coframe_gram (T : E ≃L[ℝ] E) (b : OrthonormalBasis (Fin n
+-    ContinuousLinearEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
++    ContinuousLinearEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
+diff --git a/MAKH/ViscInteriorMean.lean b/MAKH/ViscInteriorMean.lean
+index b897df1..bf355b3 100644
+--- a/MAKH/ViscInteriorMean.lean
++++ b/MAKH/ViscInteriorMean.lean
+@@ -59 +59 @@ theorem mean_defect (hr : 0 < r) :
+-        (fun y hy => by simp only [Pi.add_apply,hb g y hy,hb g' y hy,ContinuousMap.add_apply])
++        (fun y hy => by simp only [Pi.add_apply,hb g y hy,hb g' y hy,_root_.add_apply])
+@@ -63 +63 @@ theorem mean_defect (hr : 0 < r) :
+-        (fun y hy => by simp only [Pi.smul_apply,hb g y hy,ContinuousMap.smul_apply]) }
++        (fun y hy => by simp only [Pi.smul_apply,hb g y hy,_root_.smul_apply]) }

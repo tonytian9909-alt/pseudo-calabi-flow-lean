@@ -42,7 +42,7 @@ run_cmd do
     `Kahler.ComplexCover.Form.BermanMinimum, `Kahler.ComplexCover.Form.BermanUniqueness]
   verifyType env `PCF.Flow.manifold_global_and_limit
     (space ++ [`Nat] ++ metrics ++ [`LT.lt, `PCF.Flow.GlobalReferences] ++
-      flow ++ [`PCF.Flow.LimitReferences] ++ limit)
+      flow ++ [`PCF.Flow.FormLimitReferences] ++ limit)
   verifyType env `PCF.Flow.manifold_curve_global_and_limit
     (space ++ metrics ++ [`Kahler.ComplexCover.Potential.RiemannianHeat,
       `Kahler.Schauder.Lunardi, `Kahler.Schauder.Lunardi, `Kahler.ComplexCover.Form.YauEquation] ++
@@ -54,6 +54,27 @@ run_cmd do
       `Kahler.Schauder.Lunardi, `Kahler.ComplexCover.Potential.NashSobolevAt,
       `Kahler.ComplexCover.Potential.ChenHeReference, `Kahler.ComplexCover.Form.YauEquation,
       `Kahler.ComplexCover.Form.YauEquation] ++ flow ++ staticRefs ++ limit)
+
+  -- Keep each public convergence condition on the input form. Only
+  -- the path comparison first applies a unit-volume homothety.
+  for name in #[`PCF.Flow.manifold_global_and_limit, `PCF.Flow.manifold_curve_global_and_limit,
+      `PCF.Flow.manifold_higher_global_and_limit] do
+    let some info := env.checked.get.find? name | throwError "Missing {name}"
+    Elab.Command.liftTermElabM do
+      Meta.forallTelescope info.type fun xs body => do
+        let some g ← xs.findM? fun x => return (← Meta.inferType x).isAppOf `Kahler.HermitianField
+          | throwError "Missing background in {name}"
+        let original (e : Expr) := e.isAppOf `Kahler.HermitianField.toForm && e.getAppArgs.contains g
+        for head in if name == `PCF.Flow.manifold_global_and_limit then
+            [`PCF.Flow.FormLimitReferences, `Kahler.ComplexCover.Form.ProperModulo]
+            else staticRefs ++ [`Kahler.ComplexCover.Form.ProperModulo] do
+          let some cond := body.find? (·.isAppOf head) | throwError "Missing {head}"
+          if head == `Kahler.ComplexCover.Form.DarvasPathBound then
+            let unit := cond.appArg!
+            unless unit.isAppOf `Kahler.ComplexCover.Form.unitWedge && original unit.appArg! do
+              throwError "{name} changed the unit-volume background"
+          else unless cond.getAppArgs.any original do
+            throwError "{name} no longer asks for {head} on the background metric"
 
 -- Check proof-term dependencies, including private definitions. An
 -- import alone does not witness use of a theorem in a proof.
@@ -84,23 +105,34 @@ run_cmd do
     let some value := info.value? (allowOpaque := true) | throwError "Missing proof of {name}"
     for n in #[branch, `PCF.Flow.manifold_global_and_limit] do
       unless value.getUsedConstants.contains n do throwError "{name} no longer applies {n}"
+  for (entry, base) in #[
+      (`PCF.Flow.manifold_curve_of_volume, `PCF.Flow.manifold_curve_global_and_limit),
+      (`PCF.Flow.manifold_higher_of_volume, `PCF.Flow.manifold_higher_global_and_limit)] do
+    let some model := env.checked.get.find? base | throwError "Missing {base}"
+    verifyType env entry ((signature model.type).map fun head =>
+      if head == `Kahler.ComplexCover.Form.YauEquation then
+        `Kahler.ComplexCover.Form.PositiveSlopeVolume else head)
+    let used := proofs env entry
+    for step in #[base, `Kahler.ComplexCover.Form.positiveSlopeVolume_iff_yauEquation,
+        `Kahler.ComplexCover.Form.positive_ratio_iff,
+        `Kahler.ComplexCoordinates.projected_ddc_eq_fundamental,
+        `Kahler.ComplexCoordinates.fundamental_power_eq_iff_det,
+        `Kahler.exteriorTwo_ratio_iff] do
+      unless used.contains step do throwError "{entry} no longer uses {step}"
+  let ricci := proofs env `PCF.Flow.CoverModel.Analysis.extend_of_ricci
+  for step in #[`PCF.Flow.CoverModel.Analysis.extend_of_scalar_defect,
+      `PCF.Flow.Model.InCharts.scalar_defect_of_ricci,
+      `PCF.Flow.Model.InCharts.density_of_scalar_defect] do
+    unless ricci.contains step do throwError "Missing continuation step {step}"
   let existence := proofs env `PCF.Flow.global_metric
   for n in #[`PCF.Flow.GlobalReferences.global, `PCF.Flow.NormalizedChart.global,
       `PCF.Flow.GlobalReferences.potentialEstimate, `PCF.Flow.CoverModel.Analysis.long_time] do
     unless existence.contains n do throwError "Missing existence step {n}"
-  for n in #[`PCF.Flow.GlobalReferences.limit, `PCF.Flow.LimitReferences,
+  for n in #[`PCF.Flow.GlobalReferences.limit, `PCF.Flow.LimitReferences, `PCF.Flow.FormLimitReferences,
       `PCF.Flow.NormalizedChart.original_convergence, `PCF.Flow.NormalizedChart.ProperEnergy,
       `Kahler.ComplexCover.Form.ProperModulo, `Kahler.ComplexCover.Form.BermanMinimum.inClass,
       `Kahler.ComplexCover.Form.BermanUniqueness.inClass] do
     if existence.contains n then throwError "Existence now uses {n}"
-  -- Check the analytic interfaces actually used by the existence proof.
-  for n in #[`PCF.Flow.Estimates.finite_density, `PCF.Flow.Pressure.modulus,
-      `LCMA.UniformResolvent.traceEstimate, `LCMA.CoverEstimates.of_smooth,
-      `PCF.ContinuationEstimates.GradientEstimates.gradient,
-      `PCF.ContinuationEstimates.Analysis.c2_of_gradient,
-      `PCF.ContinuationEstimates.criterion, `PCF.Flow.CriterionInputs.extend,
-      `PCF.Flow.long_time_of_density] do
-    unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
   -- Track external theorem *uses* at the boundary of the local proof graph.
   -- A bare import, or going back to an assumed point extension, fails this check.
   for n in #[`Kahler.ComplexCover.pointL2, `Kahler.pointExtension_chart,
@@ -120,12 +152,25 @@ run_cmd do
       (`Kahler.choose_mul_integral_bernsteinFactor, `Complex.betaIntegral_eq_Gamma_mul_div)] do
     unless (proofs env adapter).contains result do
       throwError "{adapter} no longer uses {result}"
+  -- Check the analytic interfaces actually used by the existence proof.
+  for n in #[`PCF.Flow.Estimates.finite_density, `PCF.Flow.Pressure.modulus,
+      `LCMA.UniformResolvent.traceEstimate, `LCMA.CoverEstimates.of_smooth,
+      `PCF.ContinuationEstimates.GradientEstimates.gradient,
+      `PCF.ContinuationEstimates.Analysis.c2_of_gradient,
+      `PCF.ContinuationEstimates.criterion, `PCF.Flow.CriterionInputs.extend,
+      `PCF.Flow.long_time_of_density] do
+    unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
   let equation := proofs env `PCF.Flow.TangentFlow.curvatureAt
   for n in #[`PCF.Flow.ScalarFlowAt.iff_pressure, `PCF.Flow.ScalarFlowAt.iff_curvature] do
     unless equation.contains n do throwError "Missing velocity identity {n}"
   let main := proofs env `PCF.Flow.manifold_global_and_limit
   for n in #[`PCF.Flow.global_metric, `PCF.Flow.GlobalReferences.limit,
       `PCF.Flow.UniqueMetricFlow.tangentFlow, `PCF.Flow.TangentFlow.limit,
+      `PCF.Flow.FormLimitReferences.toLocal, `PCF.Flow.GlobalReferences.poisson,
+      `Kahler.ComplexCover.Form.LocallyKahler.properModulo_iff,
+      `Kahler.ComplexCover.Form.LocallyKahler.bermanMinimum,
+      `Kahler.ComplexCover.Form.LocallyKahler.bermanUniqueness,
+      `Kahler.ComplexCover.Form.LocallyKahler.darvasPathBound,
       `PCF.Flow.NormalizedChart.original_convergence, `PCF.Flow.CscKLimitOn.covariant] do
     unless main.contains n do throwError "Missing main proof step {n}"
   logInfo "Checked the dimension split, hypothesis order and proof dependencies."
@@ -161,8 +206,15 @@ run_cmd do
   if count == 0 then throwError "Empty project audit"
   logInfo m!"PCF.Main audit passed ({files} project modules, {count} theorem declarations including generated lemmas)."
 
+#print axioms PCF.Flow.TangentFlow.potential_iff
+#print axioms PCF.Flow.TangentLimit.potential_iff
 #print axioms Kahler.ComplexCover.pointL2
 #print axioms PCF.Flow.TangentFlow.curvatureAt
 #print axioms PCF.Flow.manifold_global_and_limit
 #print axioms PCF.Flow.manifold_curve_global_and_limit
 #print axioms PCF.Flow.manifold_higher_global_and_limit
+
+#print axioms PCF.Flow.manifold_curve_of_volume
+#print axioms PCF.Flow.manifold_higher_of_volume
+#print axioms PCF.Flow.CoverModel.Analysis.extend_of_ricci
+#print axioms PCF.Flow.CoverModel.Analysis.ricci_window

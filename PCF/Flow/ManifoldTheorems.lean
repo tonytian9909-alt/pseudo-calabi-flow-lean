@@ -2,9 +2,11 @@ module
 
 public import Kahler.Covariant.CovariantGerm
 public import Kahler.FullScalar
+public import Kahler.LocalProper
 public import PCF.Flow.ManifoldProblem
 public import PCF.Flow.MetricProblem
 public import PCF.Properness.FormProperness
+public import PCF.Flow.OriginalReferences
 
 /-! # The pseudo-Calabi flow and its limit on the original tangent bundle
 
@@ -164,8 +166,8 @@ theorem TangentFlow.limit (flow : TangentFlow h ν g₀ m U) :
     exact bound t ht u p
 
 /-- From two smooth cohomologous Kähler metrics to a unique global
-flow. Properness modulo automorphisms is used only for convergence
-of this very flow to a cscK metric. -/
+flow. Properness is read from g on the original finite cover and
+is used only for convergence of this flow to a cscK metric. -/
 theorem manifold_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
     (same : Nonempty (g₀.toForm.diff g.toForm).DeRhamPrimitive) (hn : 0 < n) :
     let h := K.toForm.locallyKahler
@@ -173,7 +175,7 @@ theorem manifold_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
     letI := b.chartMetric
     GlobalReferences b h.smooth →
       ∃ m U, TangentFlow K volume g₀ m U ∧
-        (LimitReferences b → (ComplexCover.Form.metric b).ProperModulo →
+        (FormLimitReferences g.toForm → g.toForm.ProperModulo →
           ∃ gLim ψ, TangentLimit K volume m U gLim ψ) := by
   intro h
   let := h.potential.chartMetric
@@ -181,6 +183,7 @@ theorem manifold_global_and_limit (K : g.IsKahler) (L : g₀.IsKahler)
   obtain ⟨U,sol,_,conv⟩ := global_and_limit K.toForm volume L.toForm same hn ref
   obtain ⟨m,flow⟩ := sol.tangentFlow (h := K) (g₀ := g₀)
   exact ⟨m,U,flow,fun extra proper =>
-    flow.limit (conv extra ((NormalizedChart.formProper_iff volume b).mp proper))⟩
+    flow.limit (conv (extra.toLocal h (ref.poisson hn b.chartMetric_background volume))
+      ((NormalizedChart.formProper_iff volume b).mp (h.properModulo_iff.mpr proper)))⟩
 
 end PCF.Flow

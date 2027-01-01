@@ -21,12 +21,18 @@ variable {X κ : Type*} [MetricSpace X] [CompactSpace X] [Nonempty X] [Fintype �
   {β : ℝ} (pos : 0 < β) (lt : β < 1)
 
 include ν hd hb hn pos lt in
+/-- The frozen heat problem supplies the same Poisson solver for
+class preservation, lifting the initial metric and cscK comparison. -/
+theorem poisson_of_heat (heat : b.HeatExistence)
+    (est : Schauder.WholeSpace (Fin n → ℂ) β) : b.ClassicalPoisson ν := by
+  let c := chart b ν hd hb hn pos lt
+  exact c.background_poisson ν (c.frozen_of_schauder heat est)
+
+include ν hd hb hn pos lt in
 theorem preserves_of_heat (heat : b.HeatExistence)
     (est : Schauder.WholeSpace (Fin n → ℂ) β) :
     ∀ g : a.Aut₀, b.PreservesClass (fun x => g • x) := by
-  let c := chart b ν hd hb hn pos lt
-  have solve : b.ClassicalPoisson ν :=
-    c.background_poisson ν (c.frozen_of_schauder heat est)
+  have solve := poisson_of_heat b ν hd hb hn pos lt heat est
   exact solve.aut₀_preserves hb
 
 end PCF.Flow.NormalizedChart
