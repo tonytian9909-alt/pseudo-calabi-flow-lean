@@ -10,10 +10,11 @@ case "$#:${1:-}" in
   0:|1:--fresh) ;;
   *) echo "usage: sh scripts/check-main.sh [--fresh]" >&2; exit 2 ;;
 esac
-lake --wfail build LCMA PCF
+lake --wfail build LCMA PCF PCF.Projection
 lake env lean -DwarningAsError=true scripts/CheckLCMA.lean
 lake env lean -DwarningAsError=true scripts/CheckContinuation.lean
 lake env lean -DwarningAsError=true scripts/CheckPaper.lean
+lake env lean -DwarningAsError=true scripts/CheckProjection.lean
 lake env lean -DwarningAsError=true scripts/MainAudit.lean
 if ! report=$(lake env lean -DwarningAsError=true scripts/MainStatements.lean); then
   printf '%s\n' "$report" >&2
@@ -23,6 +24,7 @@ echo "Public theorem and literature statements checked."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 if [ "$#" -eq 1 ]; then
   lake env leanchecker --fresh -v PCF.Main
+  lake env leanchecker --fresh -v PCF.Projection
 else
-  lake env leanchecker -v PCF.Main
+  lake env leanchecker -v PCF.Main PCF.Projection
 fi

@@ -40,3 +40,7 @@ $$
 | 返回原坐标 | 得到原始度量和规范势的协变范数估计，并处理初始时间区间 | [原坐标](Flow/OriginalProblem.lean) · [协变导数](Convergence/CovariantLimit.lean) · [初始区间](Convergence/InitialLimit.lean) |
 
 [最终陈述](Flow/ManifoldTheorems.lean)先选一个指数衰减率，再对每一阶选择常数。复维一与高维所用的[外部前提](Release.md)分别在[曲线入口](Flow/CurveTheorems.lean)和[高维入口](Main.lean)展开。
+
+## 四、到 cscK 轨道的投影
+
+[独立入口](Projection.lean)给出最近势、连续性、空间界、自同构界以及重心化后的低能量估计。[详细证明](Stability/Projection/README.md)区分投影的唯一性与提升的选择。此分支与上面的固定坐标稳定性共用正时间估计。

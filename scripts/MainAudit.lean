@@ -185,6 +185,9 @@ run_cmd do
     if (`ChenCheng).isPrefixOf n || (`ToricKahler).isPrefixOf n ||
         #[`PCF, `PCF.ToricFlow, `PCF.Regularity, `Kahler.Lieberman].contains n then
       throwError "Unexpected main-line import {n}"
+    if n == `PCF.Projection || (`PCF.Stability.Projection).isPrefixOf n ||
+        n == `Kahler.PathDistance.MabuchiReferences then
+      throwError "Orbit projection entered the main import closure via {n}"
     unless (`Kahler).isPrefixOf n || (`LCMA).isPrefixOf n || (`PCF).isPrefixOf n do continue
     for i in data.imports do
       if (`Kahler).isPrefixOf n &&

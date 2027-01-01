@@ -40,16 +40,24 @@ flowchart TD
 
 [Kahler](Kahler) 提供共用的几何分析工具。[LCMA](LCMA/README.md) 只依赖共用工具和基础库，可在独立的椭圆问题中使用。
 
+## 投影与稳定性
+
+[轨道投影](PCF/Projection.lean)是独立入口。在给定 cscK 背景上，它选取唯一的最近势，再选取实现它的自同构。参见[投影证明与三项测地线外引](PCF/Stability/Projection/README.md)。主定理采用固定坐标下的稳定性，未引入这三项假设。两个入口均由下方命令构建和审计。
+
 ## 检查定理
 
 ```lean
 import PCF.Main
+import PCF.Projection
 
 #check PCF.Flow.manifold_global_and_limit
 #check PCF.Flow.manifold_curve_global_and_limit
 #check PCF.Flow.manifold_higher_global_and_limit
 #check PCF.Flow.manifold_curve_of_volume
 #check PCF.Flow.manifold_higher_of_volume
+#check PCF.Flow.manifoldProjection
+#check PCF.Flow.manifold_projection_retraction
+#check PCF.Flow.manifold_projection_window
 #print axioms PCF.Flow.manifold_global_and_limit
 ```
 
