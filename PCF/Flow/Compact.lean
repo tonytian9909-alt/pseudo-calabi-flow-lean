@@ -9,8 +9,9 @@ public import LCMA.Testing
 /-! # Both theorems over one compact metric probability background
 
 The same volume is used to normalize weak solutions, to test the
-resolvent, and to integrate all the flow functionals. Instantiating the
-analytic hypotheses on a Kähler manifold remains separate work.
+resolvent, and to integrate all the flow functionals.
+`CoverModel.Estimates.inputs` constructs these data on a Kähler cover.
+`CoverModel.Analysis.assembled` supplies the energy identities.
 -/
 
 @[expose] public section

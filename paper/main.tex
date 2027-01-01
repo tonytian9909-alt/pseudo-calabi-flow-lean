@@ -1,0 +1,989 @@
+\documentclass[11pt,letterpaper,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage[hmarginratio=1:1,textwidth=6.02in,textheight=8.85in,headheight=13pt,headsep=18pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={Formalization of Pseudo-Calabi Flow in Lean},
+  pdfauthor={Junhao Tian}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 3pt}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\MAname}{Monge--Amp\`ere}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\ddc}{\mathrm{d}\mathrm{d}^{\mathrm{c}}}
+
+\newenvironment{leanblock}{\par\begingroup\small\ttfamily\begin{tabbing}\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\kill}{\end{tabbing}\endgroup}
+
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\tikzset{
+  pfbox/.style={draw, line width=.4pt, inner xsep=4pt, inner ysep=5pt,
+    align=center, font=\small, minimum width=6.2cm},
+  pfresult/.style={pfbox, line width=.65pt, fill=black!4},
+  pfarrow/.style={-{Latex[length=2mm,width=1.45mm]}, line width=.46pt}
+}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\MA}{\mathrm{MA}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Formalization of pseudo-Calabi flow in Lean]{Formalization of Pseudo-Calabi Flow in Lean}
+\author{Junhao Tian}
+\begin{document}
+
+\begin{abstract}
+We formalize in Lean the long-time existence of the pseudo-Calabi flow
+on compact K\"ahler manifolds and its exponential convergence under
+properness of the Mabuchi energy modulo automorphisms, with the
+analytic inputs stated as explicit hypotheses.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The pseudo-Calabi flow evolves a K\"ahler metric within its class by
+solving a Poisson equation for the velocity of its potential. If
+$\omega_\varphi=\omega+\ii\partial\dbar\varphi$ and $S_\varphi$ denotes
+its scalar curvature, the equation is
+\begin{equation}\label{eq:intro}
+  \Delta_{\varphi}\dot\varphi=\bar S-S_\varphi .
+\end{equation}
+Here $\bar S$ is the mean scalar curvature of the class. The equation
+determines the velocity up to a constant. Its stationary metrics have
+constant scalar curvature (cscK).
+
+Xiuxiong Chen and Kai Zheng \cite{CZ} introduced the flow in 2010.
+They proved short-time existence, uniqueness and regularity, and
+exponential convergence near a cscK metric. How can an arbitrary
+smooth initial metric reach such a stability neighborhood?
+
+In March 2026, Jingrui Cheng and Junhao Tian \cite{CT} proved a
+continuation criterion. Given a bound on the log volume ratio $F$,
+it suffices to approximate the pressures $P$ within a fixed small
+error by functions sharing a spatial modulus of continuity.
+In October, Junhao Tian and Kai Zheng \cite{toric} proved long-time
+existence for torus-invariant data on compact toric manifolds and
+exponential convergence under properness modulo automorphisms.
+
+In December 2026, two groups independently resolved the general problem
+within days of each other. Xiuxiong Chen, Jingrui Cheng and Yulun Xu
+\cite[Theorems 1.1 and 1.2]{CCX} estimated a modified pressure via
+a trace equation with a fixed closed form. Junhao Tian and Kai Zheng
+\cite[Theorems 6.5 and 6.6]{TZ} used plurisubharmonic envelopes for
+density moments and elliptic resolvents for the pressure itself.
+
+We formalize the second argument. The main theorem fixes a single
+trajectory before imposing properness. Sections~\ref{sec:prelim}
+and~\ref{sec:pcf} explain this choice and the proof. The flow uses
+one trace estimate from the independent theory of the linearized
+complex \MAname{} equation (LCMA) in Section~\ref{sec:lcma}.
+Section~\ref{sec:boundary} lists the external inputs.
+
+\section{Geometric data and formal statements}\label{sec:prelim}
+
+\subsection{Metrics and potentials}
+Let $X$ be a compact connected complex manifold of complex dimension
+$n>0$. Fix a smooth K\"ahler metric $g$ with fundamental form $\omega$
+and let $g_0$ be a smooth initial K\"ahler metric in its class. We write
+$\ddc=\ii\partial\dbar$ on functions. Equality of classes is the existence of a smooth real
+one-form $\xi$ with $\dd\xi=\omega_{g_0}-\omega$. The Lean type
+\code{DeRhamPrimitive} lets the proof
+recover the normalized potential from the metric. Competing solutions
+can therefore be specified directly as metric families.
+
+Put $\HH=\{u\in C^\infty(X,\R):\omega_u=\omega+\ddc u>0\}$. We use
+two probability measures and a log density,
+\begin{equation}\label{eq:dens}
+ V=\int_X\omega^n,\qquad \dd\nu=\frac{\omega^n}{V},\qquad
+ \dd\mu_u=\frac{\omega_u^n}{V}=e^{F_u}\dd\nu .
+\end{equation}
+Write $\nu(f)=\int_X f\,\dd\nu$ and $\av f_u=\int_X f\,\dd\mu_u$.
+The reference volume $\nu$ need not equal the initial volume. A spatial
+constant in $u$ is fixed by the Aubin--Mabuchi energy
+\begin{equation}\label{eq:gauge}
+ E(u)=\frac{1}{(n+1)V}\sum_{j=0}^n\int_X u\,\omega_u^j\wedge\omega^{n-j},
+ \qquad \HH_0=\{u\in\HH:E(u)=0\}.
+\end{equation}
+Since $E(u+c)=E(u)+c$ and $\dd E_u(v)=\av v_u$, a path starting in
+$\HH_0$ stays there exactly when its velocity has zero moving mean.
+
+\subsection{The pressure and the velocity}\label{sec:pressure}
+We take $\Delta_u v=\tr_{\omega_u}\ddc v$. In a fixed time slice the
+pressure $P_u$ is determined by
+\begin{equation}\label{eq:pressure}
+ \Delta_u P_u=\bar S-\tr_{\omega_u}\Ric(\omega),\qquad
+ \av{P_u}_u=0 .
+\end{equation}
+Since $\Delta_u F_u=\tr_{\omega_u}\Ric(\omega)-S_u$, the normalized
+velocity is
+\begin{equation}\label{eq:speed}
+ v_u=F_u+P_u-\av{F_u}_u,\qquad
+ \Delta_u v_u=\bar S-S_u,\qquad \av{v_u}_u=0 .
+\end{equation}
+The local equation uses $v_u=F_u-Q_u$ with the opposite Poisson
+source. The conversion $Q_u=\av{F_u}_u-P_u$ preserves the energy
+constraint and can be proved on a single metric.
+
+\subsection{The same trajectory in both conclusions}\label{sec:logic}
+Let $G=\Aut_0(X)$ and let $\sigma\cdot u$ be the normalized potential
+of $(\sigma^{-1})^*\omega_u$. Denote by $d_1$ the infimum over smooth
+paths of the lengths $\int_0^1\av{|\dot u_s|}_{u_s}\,\dd s$, and put
+\[
+ d_{1,G}(0,u)=\inf_{\sigma\in G}d_1(0,\sigma\cdot u).
+\]
+Following \cite[Definition 6.1]{TZ}, the Mabuchi energy $\K$ is
+\emph{proper modulo automorphisms} if it is bounded below on $\HH_0$
+and if every sequence $u_j\in\HH_0$ satisfies
+\begin{equation}\label{eq:proper}
+ d_{1,G}(0,u_j)\longrightarrow\infty
+ \quad\Longrightarrow\quad \K(u_j)\longrightarrow\infty .
+\end{equation}
+No rate of growth is prescribed. In \code{scripts/CheckPaper.lean}
+the conclusion of \code{Survey.global_and_limit} reads as follows,
+where $K$ witnesses that $g$ is K\"ahler and $h$ gives its local data.
+
+\begin{leanblock}
+\>GlobalReferences h.potential h.smooth $\to$\\
+\>\>$\exists$ m U, TangentFlow K volume g$_0$ m U $\wedge$\\
+\>\>\>(FormLimitReferences g.toForm $\to$ g.toForm.ProperModulo $\to$\\
+\>\>\>\>$\exists$ gLim $\psi$, TangentLimit K volume m U gLim $\psi$)
+\end{leanblock}
+The convergence hypotheses occur inside the scope of both witnesses
+\code{m} and \code{U}. The limit thus concerns the original trajectory.
+
+\subsection{Transporting the complex \MAname{} equation}\label{sec:ma}
+The auxiliary problems require a positive slope $s$ and a smooth
+forcing $H$,
+\begin{equation}\label{eq:ma}
+ (\omega+\ddc\phi)^n=e^{H+s\phi}\omega^n,\qquad
+ \omega+\ddc\phi>0,\qquad s>0 .
+\end{equation}
+The positive slope fixes the additive constant. Compare
+\cite{AH} with the prescribed-density theorem in \cite{CY}. To use
+the real-form formulation of \cite{AH}, set $\lambda=-\dd\phi\circ J$.
+In holomorphic coordinates $\dd\lambda=2\ii\partial\dbar\phi$, so
+$\tfrac14(\dd\lambda(v,w)+\dd\lambda(Jv,Jw))=\ddc\phi(v,w)$.
+The top exterior power of a Hermitian form with matrix $A$ evaluates
+to $2^n n!\det A$ in the associated real coordinate frame. This
+factor cancels from \eqref{eq:ma}. Lean transports positivity and
+both volume forms with $\phi,H,s$ unchanged.
+
+\section{Formalization of the pseudo-Calabi flow}\label{sec:pcf}
+
+Figure~\ref{fig:pcf} outlines the proof of
+\code{PCF.Flow.manifold_global_and_limit}, the smooth case of
+\cite[Theorems 6.5 and 6.6]{TZ} with the data of Section~\ref{sec:prelim}.
+
+\begin{theorem}\label{thm:pcf}
+Assume the existence inputs in Table~\ref{tab:inputs} for the given
+dimension. There is a smooth family of K\"ahler metrics $m(t)$,
+$t\geq0$, with $m(0)=g_0$ and a jointly smooth potential $U$ such that
+\begin{equation}\label{eq:flow}
+ \omega_{m(t)}=\omega_{U_t},\qquad U_t\in\HH_0,\qquad
+ \Delta_{U_t}\dot U_t=\bar S-S_{U_t},\quad \av{\dot U_t}_{U_t}=0 .
+\end{equation}
+Here $U_t=U(t,\cdot)$ and the derivative at zero is a right derivative.
+The metric flow is unique among smooth cohomologous solutions of the
+trace equation \eqref{eq:trace} with initial metric $g_0$, on any common forward interval.
+
+Assume in addition the three static comparisons in
+Table~\ref{tab:inputs} and properness modulo $G$. There are a smooth
+cscK metric $g_\infty$ in the class, its normalized potential
+$\psi\in\HH_0$, and $\delta>0$ such that for each integer $k\geq0$
+some $C_k\geq0$ satisfies, for all $t\geq0$,
+\begin{equation}\label{eq:rate}
+ \|U_t-\psi\|_{C^{k+2}(g)}
+ +\|\omega_{m(t)}-\omega_{g_\infty}\|_{C^k(g)}
+ \leq C_k e^{-\delta t}.
+\end{equation}
+The norms use covariant derivatives with respect to the original $g$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=3.8mm and 11mm]
+\node[pfbox] (start) {Smooth initial metric $g_0$\\Local existence and uniqueness};
+\node[pfbox,below=of start] (density) {Density moments and waiting time\\$|F|\leq B_T$ on finite intervals};
+\node[pfbox,below=of density] (pressure) {Trace estimate (\S\ref{sec:trace})\\A common spatial modulus for $P$};
+\node[pfbox,below=of pressure] (grad) {Time cutoff and gradient estimate\\$F$ bounded in $W^{1,q}$};
+\node[pfbox,below=of grad] (restart) {Spatial $C^{2,\beta}$ control\\A uniform restart time};
+\node[pfresult,below=of restart] (global) {Long-time existence\\of the unique smooth flow};
+\node[pfbox,right=of start] (proper) {Mabuchi energy proper\\modulo $\Aut_0(X)$};
+\node[pfbox,right=of density] (orb) {Bounded $d_1$ orbit distance\\Choice of pullbacks};
+\node[pfbox,right=of pressure] (reg) {Uniform estimates on translated\\positive-time intervals};
+\node[pfbox,right=of grad] (energy) {Energy dissipation and compactness\\A smooth cscK cluster point};
+\node[pfbox,right=of restart] (stable) {Fix one pullback at a late time\\Local stability near the cscK limit};
+\node[pfresult,right=of global] (end) {Exponential convergence\\in the original coordinates};
+\foreach \a/\b in {start/density,density/pressure,pressure/grad,grad/restart,restart/global,
+proper/orb,orb/reg,reg/energy,energy/stable,stable/end}
+  \draw[pfarrow] (\a) -- (\b);
+\draw[pfarrow] (global.east) -- ++(5.5mm,0) |- (orb.west);
+\end{tikzpicture}
+\caption{The left column gives global existence. The right column uses translated intervals of the same trajectory.}
+\label{fig:pcf}
+\end{figure}
+
+\subsection{Local solutions and the initial time}\label{sec:local}
+Differentiating $F$ at $a$ in direction $h$ gives $\Delta_a h$. Thus
+\begin{equation}\label{eq:trace}
+ \partial_t F_{U_t}=\tr\bigl(m(t)^{-1}\dot m(t)\bigr)
+             =\Delta_{U_t}\dot U_t=\bar S-S_{U_t}.
+\end{equation}
+For a competing metric family, \eqref{eq:trace} and equality of classes
+recover the normalized scalar equation. The linearization of
+\eqref{eq:speed} contains the variation of the normalized Poisson
+inverse. Following \cite{CZ}, separate it from the frozen heat
+operator $D=\Delta_a$. For $b$ near $a$ solve
+\[
+ (\partial_t-D)z=v_{a+z}-Dz,\qquad z(0)=b-a .
+\]
+The linear estimate gains two spatial derivatives. Controlling the
+remainder on a closed ball of admissible states gives a common
+existence time for nearby data. Uniqueness on overlaps gives a
+maximal trajectory.
+
+For ordinary $C^{2,\alpha}$ initial data the local theory uses the
+little H\"older space $h^{2,\beta}$, $0<\beta<\alpha<1$. Below scale
+$r$ the Hessian's $\beta$-quotient gains $r^{\alpha-\beta}$.
+At equal exponents, $f''(x)=|x|^\alpha$ shows why this fails. The
+solution depends smoothly on the initial potential in the weaker
+path norms. The scalar solution retaining the given initial
+constant uses $\dot U_t=F_{U_t}-Q_t^{\exp}$ with
+$\Delta_{U_t}Q_t^{\exp}=-\Delta_{U_t}P_t$ and
+$\nu(e^{Q_t^{\exp}})=1$. Its global and stability theorems in
+\code{PCF.Applications} are separate from the smooth endpoint
+statement \eqref{eq:rate}.
+
+\subsection{Density moments and a waiting time}\label{sec:moments}
+Write $F_t=F_{U_t}$, $P_t=P_{U_t}$. The density estimate uses two
+integrals for each real $p>1$,
+\begin{equation}\label{eq:moments}
+ M_p(t)=\int_X e^{pF_t}\,\dd\nu,\qquad
+ I_p(t)=\int_X e^{p(F_t-AU_t)}\,\dd\nu .
+\end{equation}
+The constant $A>0$ depends only on the background. Choose it so that
+$\theta_\pm=A\omega\pm\Ric(\omega)$ are positive, and take the
+$\theta_\pm$-plurisubharmonic envelopes $w_\pm$ of $AU_t\pm P_t$.
+On the contact sets $D_\pm$ the obstacle forms have trace
+$nA\pm\bar S$ with respect to $\omega_{U_t}$ by \eqref{eq:pressure}.
+The exact contact formula from \cite[(6.20)]{TZ} gives
+\begin{align*}
+ (\theta_\pm+\ddc w_\pm)^n
+ &=\mathbf1_{D_\pm}
+    \bigl(A\omega_{U_t}\pm(\Ric(\omega)+\ddc P_t)\bigr)^n\\
+ &\leq (A\pm\bar S/n)^n\mathbf1_{D_\pm}\omega_{U_t}^n .
+\end{align*}
+The equality uses \cite{DNT}. Penalization and weak convergence
+prove the domination needed for the flow independently.
+
+Let $J(u)=\nu(u)-E(u)$ and $\Ent(u)=\av{F_u}_u$. On an interval
+$[s,t]$ where $J+\Ent\leq B$, the envelope estimate and an integration
+by parts with the exponential weight of \eqref{eq:moments} yield
+\begin{equation}\label{eq:decay}
+ \log I_p(t)\leq e^{-A(t-s)}\log I_p(s)
+              +C_{p,B}\bigl(1-e^{-A(t-s)}\bigr).
+\end{equation}
+A differential inequality bounds $J+\Ent$ on finite intervals.
+Thus for fixed $p,T$ and upper bounds on $(J+\Ent)(U_0)$ and
+$\log I_p(0)$, one constant bounds $M_p(t)$ for every such solution
+and $0\leq t<T$. We reuse the decay factor in \eqref{eq:decay}
+after changing coordinates.
+
+For continuation it suffices to set $p=2$. Jensen's inequality gives
+$0\leq\Ent(U_t)\leq\log M_2(t)$. The moving Sobolev and Poincar\'e
+estimates with the two normalizations give bounds for $U_t$ and $P_t$.
+The time-weighted argument of \cite[Proposition 3.2]{toric} then gives
+\begin{equation}\label{eq:wait}
+   |(t-s)F_t(x)|\leq C(B_2,L)\qquad (s\leq t\leq b)
+\end{equation}
+on closed windows of length at most $L$ where $M_2\leq B_2$.
+If the maximal time $T$ were finite, use $[t-T/2,t]$ for
+$T/2\leq t<T$. Compactness handles $[0,T/2]$. This proves a single
+bound $|F_t|\leq B_T$ without evaluating the flow at $T$.
+
+\subsection{From the pressure to continuation}\label{sec:continuation}
+Write $T_t=\tr_{\omega_{U_t}}\omega$. A log density bound
+$|F_t|\leq B$ allows a small eigenvalue to offset a large one.
+This is where the flow needs the uniform LCMA estimate.
+
+Choose $L$ with $-L\omega\leq\Ric(\omega)\leq L\omega$.
+The arithmetic--geometric mean inequality gives $T_t\geq n e^{-B/n}$.
+It follows from \eqref{eq:pressure} that
+\[
+ |\Delta_{U_t}P_t|\leq K_B T_t,\qquad
+ K_B=L+\frac{|\bar S|}{n}e^{B/n}.
+\]
+Apply Theorem~\ref{thm:trace} to
+$P_t-\nu(P_t)$ with density bounds $e^{-B}$ and $e^B$. Its constants
+are chosen before $t$. Since $\av{P_t}_{U_t}=0$, averaging the centered
+function in the moving measure bounds $|\nu(P_t)|$ as well. Hence
+\begin{equation}\label{eq:modulus}
+ [P_t]_{C^{\alpha\eta}(g)}\leq C_* K_B,\qquad
+ \|P_t\|_\infty\leq 2C_* K_B.
+\end{equation}
+For a prescribed gradient order, the criterion of
+\cite[Theorem 4.3 and Corollary 4.7]{CT} allows a sup norm error
+$\eps_*$ in approximating each $P_t$ by functions with a common
+spatial modulus. By \eqref{eq:modulus} we may take $P_t$ itself.
+
+To fix $\eps_*$ before smoothing, write $p$ for an internal moment order
+and choose $\theta>0$, $p\geq2$ with $32\theta B^2\leq1$ and
+$1/(p-1)\leq\theta$. With the fixed geometric cost $C$ and the
+coefficient $A_0$ in the static pressure estimate, set
+\[
+ c=\theta e^{-\theta B^2},\qquad
+ D=2C(6C/c)^p+C,\qquad K=\max\{2,4DA_0/c\}.
+\]
+Then $DA_0\leq cK/4$. The potential estimate at order $n(p+1)$
+supplies a tolerance $\eta_0$ and an error coefficient $D_0$. One takes
+\[
+ \eps_*=\min\{\eta_0,\,1/(4(16+D_0)K)\}.
+\]
+Only now is a smoothing radius chosen from the modulus. Allowing
+$A_0$ to depend on that radius would make the choice circular. The
+remaining trace coefficient may depend on it. The slice estimate
+requires no derivative in time of the smooth approximations.
+
+\subsubsection*{The evolution estimate and restart}
+The evolution estimate uses a time cutoff and
+$\partial_t(\dd\mu_{U_t})=(\partial_t F_t)\dd\mu_{U_t}$.
+Equation~\eqref{eq:trace} and the preceding absorption yield interior
+$W^{1,q}$ control of $F_t$. The alternative small-$F$ criterion
+\cite[Theorem 4.4]{CT} requires smallness throughout a space-time
+window. Theorem~\ref{thm:pcf} uses the pressure criterion.
+
+For $n\geq2$ the smooth theorem takes $q=4n$. After comparison with
+background norms the elliptic $W^{3,q}$ estimate of \cite{CH} gives
+a spatial $C^{2,\beta}$ bound with room for the local exponent $1/4$.
+For $n=1$ the equation for $U_t$ is a background Poisson equation.
+The upper eigenvalue bound and determinant lower bound give uniform
+ellipticity. The local solution now has a uniform restart time
+$\tau>0$ on a final portion of $[0,T)$. Starting at $s<T$ with
+$T-s<\tau$ and using uniqueness on the overlap extends the solution
+past $T$. This proves global existence.
+
+In particular, a bounded scalar curvature defect suffices on a finite
+interval, since \eqref{eq:trace} then bounds $F_t$. A two-sided Ricci
+bound gives this defect bound \cite[Theorem 6.1]{CZ}.
+
+\subsection{Convergence in the original coordinates}\label{sec:convergence}
+By the variation of the Mabuchi energy and \eqref{eq:flow},
+\begin{equation}\label{eq:diss}
+ \frac{\dd}{\dd t}\K(U_t)
+ =\int_X \dot U_t(\bar S-S_{U_t})\,\dd\mu_{U_t}
+ =-\int_X|\partial\dot U_t|_{\omega_{U_t}}^2\,\dd\mu_{U_t}.
+\end{equation}
+The energy lower bound makes the dissipation integrable.
+Equation~\eqref{eq:proper} bounds the orbit distance since
+$\K(U_t)\leq\K(U_0)$.
+
+Choose near-minimizers of the orbit distance at the integer times.
+With $\sigma_0=1$, put $U_{j,t}=\sigma_j\cdot U_t$ and
+$F_{j,t}=F_{U_{j,t}}$. The same automorphism is used throughout
+$[j,j+2]$, so the evolution acquires no transport term.
+The window estimate \cite[Proposition 6.7]{TZ} has the quantifiers
+\begin{equation}\label{eq:window}
+ \exists(\sigma_j)_{j\geq0}\quad\forall p>1\quad\exists B_p>0\quad
+ \forall j,\quad\sup_{j\leq t\leq j+2}\int_X e^{pF_{j,t}}\,\dd\nu\leq B_p .
+\end{equation}
+
+At $j+1$ the relative automorphism $\sigma_{j+1}\sigma_j^{-1}$ has
+bounded orbit displacement. Changing coordinates in \eqref{eq:moments}
+and applying \eqref{eq:decay} gives
+$\log I_{p,j+1}(j+1)\leq e^{-A}\log I_{p,j}(j)+C_p$,
+where $I_{p,j}$ uses the $j$-th coordinates. Iteration and a second
+application of \eqref{eq:decay} give \eqref{eq:window}. The same
+sequence of pullbacks works for every $p$.
+
+At $p=2$, the waiting estimate \eqref{eq:wait} gives uniform bounds
+on $[j+1,j+2]$. Repeating the pressure and gradient arguments and
+waiting for higher regularity gives uniform estimates of every order
+on $[j+3/2,j+2)$. Integrability in \eqref{eq:diss} supplies times in
+these intervals at which dissipation tends to zero. To identify the limit, test \eqref{eq:flow} against
+$S_{U_t}-\bar S$. Cauchy--Schwarz gives
+\[
+ \int_X(S_{U_t}-\bar S)^2\,\dd\mu_{U_t}
+ \leq \|\partial S_{U_t}\|_{L^2(\omega_{U_t})}
+      \|\partial\dot U_t\|_{L^2(\omega_{U_t})} .
+\]
+The first factor is uniformly bounded and the second tends to zero
+at the selected times. Smooth compactness gives a cscK cluster point
+in the pulled-back coordinates.
+
+Fix the pullback of one return sufficiently close to this point.
+A spectral gap after accounting for the symmetry directions gives
+local stability. Uniqueness identifies the entire forward tail in
+these fixed coordinates. If the potential decays in $C^0$ at rate
+$\delta_0$, interpolation with a uniform $C^{2k+4}$ bound gives
+$C^{k+2}$ decay at rate $\delta_0/2$ for every $k$. Undoing the
+single pullback, shifting time and including the compact initial
+interval change only $C_k$ in \eqref{eq:rate}.
+
+\subsection{A separate projection onto the cscK orbit}\label{sec:projection}
+For a cscK background, \code{PCF.Projection} gives the alternative
+centering of \cite[\S7.2]{CZ}. With the geodesic inputs of
+Section~\ref{sec:boundary}, each $u\in\HH_0$ has a unique nearest
+potential $\Pi u\in G\cdot0$ for the moving $L^2$ path distance $d_2$,
+and
+\[
+ d_2(u,\Pi u)^2+d_2(\Pi u,y)^2\leq d_2(u,y)^2
+ \qquad(y\in G\cdot0).
+\]
+Bounded orbit balls are compact. The midpoint comparison improves
+the coefficient of the second term from $c$ to $(1+c)/2$, giving
+the displayed inequality by iteration. For $e=d_2(u,v)$ and
+$a=d_2(u,\Pi u)$ it gives $d_2(\Pi u,\Pi v)^2\leq4e(a+e)$ and hence
+continuity. Any lift $\sigma^*\omega=\omega_{\Pi u}$ recenters
+$(u-\Pi u)\circ\sigma^{-1}$ at zero.
+
+Under $|F_t|\leq L$ on $[s,s+2\tau)$, the low-energy estimate
+\cite[Lemma 7.7]{CZ} gives one threshold for $\K(U_t)$ throughout
+the second half, for fixed $L,\tau,k,\eps$. Below it the recentered
+potential has local $C^{k,\alpha}$ norm at most $\eps$ for
+$0\leq\alpha\leq1$. The lift may vary with $t$. The proof of
+\eqref{eq:rate} is independent of this construction.
+
+\section{The linearized complex \MAname{} equation}\label{sec:lcma}
+
+\subsection{The estimate used by the flow}\label{sec:trace}
+Let $\omega_h$ be a smooth K\"ahler metric in $[\omega]$. Write
+\[
+ \rho=\frac{\omega_h^n}{\omega^n},\quad \dd\mu_h=\rho\,\dd\nu,\quad
+ T_h=\tr_{\omega_h}\omega,\quad L_h=\rho\Delta_h .
+\]
+The volume ratio has linearization $L_h$, symmetric for $\nu$.
+All distances and H\"older seminorms use the fixed background.
+
+\begin{theorem}[Trace-controlled source]\label{thm:trace}
+Under the static hypotheses in Section~\ref{sec:ellinputs}, fix
+$0<\lambda\leq\Lambda$. There exist $\alpha,\eta\in(0,1)$ and
+$C_*\geq0$ such that for every $\lambda\leq\rho\leq\Lambda$ and
+every $C^2$ solution of
+$\Delta_h u=f$, $\nu(u)=0$, with $|f|\leq K T_h$ and $K\geq0$,
+\begin{equation}\label{eq:tracebound}
+    \max\{\|u\|_\infty,[u]_{C^{\alpha\eta}}\}\leq C_* K.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=4.5mm and 10mm]
+\node[pfbox,minimum width=11.4cm] (data)
+{Fixed background and $\lambda\leq\rho\leq\Lambda$\\
+$R_s=(I-sL_h)^{-1}$,\quad $u_s=R_su$,\quad $0<s\leq1$};
+\node[pfbox,below=7mm of data,xshift=-3.55cm] (bar)
+{Trace barrier $Z_s=sR_s(\rho T_h)$\\
+$0\leq Z_s\leq C_Ts^\eta$};
+\node[pfbox,below=7mm of data,xshift=3.55cm] (reg)
+{Local barriers and energy estimates\\
+Oscillation decay with exponent $\alpha$};
+\node[pfbox,below=of bar] (err)
+{Comparison for $|f|\leq KT_h$\\
+$E_f(s)=\|u-u_s\|_\infty\leq KC_Ts^\eta$};
+\node[pfbox,below=of reg] (smooth)
+{Regularity of $u_s$\\
+$[u_s]_{C^\alpha}\leq Ds^{-1}E_f(s)$};
+\node[pfbox,minimum width=11.4cm,below=7mm of $(err.south)!0.5!(smooth.south)$] (mix)
+{At distance $0<r\leq1$, take $s=r^\alpha$\\
+$|u(x)-u(y)|\leq (2+D)E_f(r^\alpha)$};
+\node[pfresult,below=of mix] (pcf)
+{Trace source\\
+$C^{\alpha\eta}$ bound for the pressure};
+\foreach \b in {bar,reg} \draw[pfarrow] (data.south -| \b.north) -- (\b.north);
+\draw[pfarrow] (bar) -- (err);
+\draw[pfarrow] (reg) -- (smooth);
+\foreach \b in {err,smooth} \draw[pfarrow] (\b.south) -- (\b.south |- mix.north);
+\draw[pfarrow] (mix) -- (pcf);
+\end{tikzpicture}
+\caption{The source bound enters on the left. Other estimates for
+$E_f$ combine with the same regularity argument on the right.}\label{fig:lcma}
+\end{figure}
+
+On curves $\rho T_h=1$ and $Z_s=s$. In higher dimension an auxiliary
+\MAname{} equation controls the trace barrier, while holomorphic
+tests and energy estimates give oscillation decay. The constants
+$C_T,D$ in Figure~\ref{fig:lcma} are uniform in $h,u,f,s$.
+
+\subsection{Resolvent errors and weak solutions}\label{sec:weak}
+For $f\in L^1(\mu_h)$ a normalized weak solution is locally
+$W^{1,2}$, with $\nu(u)=0$ and
+$\int u\,\Delta_h\xi\,\dd\mu_h=\int \xi f\,\dd\mu_h$ for every
+smooth real test $\xi$. Such a solution exists uniquely up to null
+sets precisely when $\int f\,\dd\mu_h=0$ and $-\rho f$ belongs to
+the energy dual. Indeed, solve $(1-L_h)z=-\rho f$. The constant test
+gives $\nu(z)=0$, so the centered Green operator $G=(-L_h)^{-1}$
+yields $u=z+Gz$. The converse follows by testing the weak equation.
+
+For $s>0$, $z_s=u-R_su$ satisfies $(s^{-1}-L_h)z_s=-\rho f$.
+This defines the source error $E_f(s)=\|z_s\|_{L^\infty(\nu)}$,
+taken to be infinite if the shifted problem has no energy solution.
+Finiteness at one scale supplies the dual condition. In particular
+a measurable trace-controlled source of zero moving mean has a
+unique continuous weak solution with \eqref{eq:tracebound}
+(\code{LCMA.SourceEstimates.solve_trace}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+Comparison with $\pm K Z_s$ gives $E_f(s)\leq KC_Ts^\eta$.
+The centered Poisson estimate yields
+\[
+ \max\{\|u_s\|_\infty,[u_s]_{C^\alpha}\}
+             \leq Ds^{-1}E_f(s).
+\]
+Taking $s=1$ bounds $\|u\|_\infty$ by $(1+D)KC_T$. At distance
+$r=d(x,y)\in(0,1]$, choose $s=r^\alpha$. Inserting $u_s$ at both
+points gives
+\[
+ |u(x)-u(y)|\leq 2 E_f(s)+Ds^{-1}E_f(s)r^\alpha
+                \leq (2+D)KC_T r^{\alpha\eta}.
+\]
+For $r>1$ twice the sup norm suffices. Thus $C_*=2(1+D)C_T$ works.
+On a pseudometric space the zero-distance case follows by letting
+$s$ decrease to zero.
+\end{proof}
+
+For $v\in C(X)$ let $\Omega_v(r)=\sup_{d(x,y)\leq r}|v(x)-v(y)|$.
+If $v=u$ almost everywhere, the two-sided comparison is
+\begin{equation}\label{eq:two}
+ \Omega_v(s^{1/\alpha})\leq(2+D)E_f(s)
+       \leq (2+D) C_\Omega\Omega_v(s^{\eta/2}),\qquad 0<s\leq1 .
+\end{equation}
+For compatible sources, bounded, continuous and H\"older solvability
+are equivalent, respectively, to $E_f(1)<\infty$, $E_f(s)\to0$ and
+$E_f(s)=O(s^\sigma)$ for some $\sigma>0$ \cite[Theorem 1.4]{TZ}.
+Indeed, vanishing error makes the continuous approximants uniformly
+Cauchy by full support. Power decay gives exponent $\alpha\sigma$
+by the scale choice above.
+
+\subsection{Testing the metric family by distance functions}
+Given a family of shifted resolvents and $\eta>0$, the following
+estimates are equivalent, uniformly in the member and $0<s\leq1$
+\cite[Proposition 5.9]{TZ}.
+\begin{align}
+ \|Z_s\|_\infty&\leq C_1s^\eta,\label{eq:z}\\
+ \|R_s v-v\|_\infty&\leq C_2\Omega_v(s^{\eta/2})\quad(v\in C(X)),\label{eq:all}\\
+ \|R_s d(x,\cdot)-d(x,\cdot)\|_\infty
+       &\leq C_3s^{\eta/2}\quad(x\in X).\label{eq:dist}
+\end{align}
+The last test is equivalent, with the same constant, to a diagonal
+first-moment bound. Positivity and preservation of constants give
+\[
+ R_s d(x,\cdot)(x)=
+ \sup_{\operatorname{Lip}(v)\leq1}|R_sv(x)-v(x)|.
+\]
+To recover \eqref{eq:z}, remove the affine Taylor polynomial of a
+local background potential and cut off. On a ball of radius
+$r\leq r_0$ this gives a test with Laplacian $T_h$ and size
+at most $B_0r^2$. At a maximum of $Z_{\theta s}$ choose
+$r=3C_3(\theta s)^{\eta/2}$ and
+$\theta=\min\{1,(r_0/(3C_3))^{2/\eta}\}$ for $C_3>0$.
+The distance test controls the outer contribution. Absorption
+gives $C_1=18B_0C_3^2/\theta$.
+
+\subsection{Mixed measures and bounded potentials}\label{sec:mixed}
+Return to the fixed class and density bounds of Theorem~\ref{thm:trace}.
+For a bounded $\omega$-plurisubharmonic (PSH) potential $\psi$ write
+$\omega_\psi=\omega+\ddc\psi$. Suppose
+\[
+ |f|\leq a+K T_h+|r|,\qquad
+ |r|\,\dd\mu_h\leq nB\,\omega_\psi\wedge\omega_h^{n-1}/V
+ \quad(a,K,B\geq0).
+\]
+For continuous $\psi$, \cite[Theorem 1.7]{TZ} gives
+\begin{equation}\label{eq:mixed}
+ E_f(s)\leq \Lambda a s+(K+B)C_Ts^\eta
+           +B C_\Omega\Omega_\psi(s^{\eta/2}).
+\end{equation}
+For bounded $\psi$ replace the last term by $B\osc\psi$.
+A $\gamma$-H\"older potential gives exponent $\alpha\eta\gamma/2$.
+It suffices to test the mixed measure on smooth nonnegative
+functions with $|r|=(|f|-a-K T_h)_+$.
+
+A different hypothesis on the residual is
+\begin{equation}\label{eq:power}
+ |r|^n\,\dd\nu\leq B^n\,\omega_\psi^n/V .
+\end{equation}
+For $n\geq2$ the mixed inequality \cite[Theorem 5.1]{Dinew}
+converts \eqref{eq:power} to mixed domination with coefficient
+$\Lambda^{1/n}B/n$. Only the residual incurs this factor. The
+curve case and $B=0$ follow directly.
+
+For discontinuous bounded $\psi$ both measures are defined by
+smooth decreasing approximation using \eqref{eq:ma}. To see why
+the top power is intrinsic, let $\phi_j\downarrow\psi$ and take
+admissible endpoints $b_i$ with $0\leq b_i-\phi_j\leq M$ and
+$b_1-b_0=\eps a$ for a smooth test $a$. For $0<t<1$,
+\[
+ \left|\frac{E((1-t)\phi_j+t b_i)-E(\phi_j)}t
+ -\int_X(b_i-\phi_j)\frac{\omega_{\phi_j}^n}{V}\right|
+ \leq M(1-(1-t)^n).
+\]
+Subtracting cancels the unknown integral of $\phi_j$. Monotone
+energy limits at fixed $t$, followed by $t\downarrow0$, determine
+the limiting integral of $a$ independently of the approximation.
+
+\subsection{Capacity control and integrable sources}\label{sec:sources}
+Suppose $|f|\leq K T_h+|r|$ with $0<\|r\|_{L^n(\nu)}<\infty$.
+Normalize $H=|r|^n/\|r\|_n^n$. In Condition~(A) of
+\cite[Definition 5.10]{TZ}, the data include a fixed strictly
+pseudoconvex coordinate cover, a constant $A>0$ and a nondecreasing
+function $h_0>1$ on the positive axis with
+\[
+ \int_1^\infty\frac{\dd y}{y\,h_0(y)^{1/n}}<\infty .
+\]
+There must be smooth positive $H_j\to H$ in $L^1(\nu)$ such that
+for each regular compact set $K'$ of relative capacity $c$ in a patch,
+\[
+ \int_{K'} H_j\,\dd\nu\leq\frac{Ac}{h_0(c^{-1/n})},
+\]
+with right side zero at $c=0$. Passing to the conventions of
+\cite{Kol} replaces $c$ by $2^n c$, $A$ by $VA/2^n$ and $h_0(y)$
+by $h_0(2y)$. The auxiliary solution and its oscillation bound yield
+a continuous representative with $\|u\|_\infty\leq C(K+\|r\|_n)$.
+The constant is chosen after the capacity data and before the metric,
+the approximations and the residual.
+
+\subsubsection*{The range of power exponents}
+
+For $p>n$ and $n<q<p$, put $G=\|r\|_{L^p(\nu)}$. At scale $s$, truncate
+at height $G s^{-q/p}$. The remaining tail has $L^q$ norm at most
+$G s^{1-q/p}$. Its normalized $n$-th power, with any missing mass
+supplied by a constant, has a uniform $L^{q/n}$ bound. If $O_q$ is the
+resulting oscillation bound, the estimate becomes
+\begin{equation}\label{eq:lp}
+ E_f(s)\leq K C_T s^\eta+
+  \left(\Lambda+\frac{\Lambda^{1/n}}{n}(C_T+O_q)\right)G s^{1-q/p}.
+\end{equation}
+The pure source admits $0<\gamma<\alpha(1-n/p)$ by choosing
+$q=p(1-\gamma/\alpha)$. The mixed exponent is
+$\min\{\gamma,\alpha\eta\}$. More generally $s a_s\to0$ and
+$B_s(1+\osc\psi_s)\to0$ in the scale-dependent decomposition
+give continuity \cite[Claim 5.12]{TZ}.
+
+These estimates apply to given weak solutions. For $p>n$ with
+$p\geq2$, \code{PCF.Flow.manifold_lcma_sources} also gives
+solvability from compatible data. In dimensions $n\geq2$ the same
+holds for Condition~(A) and the supercritical logarithmic moments
+below. The $L^2$ argument uses boundedness of $T_h$ on one slice
+only. The final constants are uniform in the family.
+
+\subsection{Logarithmic moduli and counterexamples}\label{sec:sharp}
+Suppose $\int_X |f|^n\log^m(e+|f|)\,\dd\nu\leq K$. For $0<r\leq1$
+the logarithmic estimate has the form
+\[
+ \Omega_u(r)\leq C\log(e/r)^{-\delta},\qquad
+ \delta=\begin{cases}
+ (m-n+1)/n & n\geq2,\ m>n-1,\\
+ m-1 & n=1,\ m>1 .
+ \end{cases}
+\]
+On a curve $m=1$ still gives continuity. The proof sums
+logarithmic bands with ratio $2^{-\delta}$ in the strict range,
+using projected capacity estimates in higher dimension.
+
+Two periodic examples distinguish the hypotheses
+\cite[\S5.3.5 and Proposition 5.24]{TZ}. On a product of $n\geq2$
+square elliptic curves of period $8$, take $2r-r^2$ in the unit
+disc of the first factor and $1$ outside. After centering, this is
+a Lipschitz solution. The derivative vanishes at the boundary and
+the flux vanishes at the vertex. Its source lies in
+$L^1\setminus L^n$ with mixed density $n+f\geq0$, ruling out
+\eqref{eq:power} even though mixed domination holds.
+
+On a flat compact quotient of real dimension $2n$, $n\geq2$, let
+$\delta=(m-n+1)/n\geq0$. The singular part of the radial profile in
+a small ball is
+\[
+ u_\delta(r)=\int_e^{-\log r}\frac{\dd y}{y^{1+\delta}\log y}.
+\]
+A quadratic correction cancels the boundary derivative. The centered
+weak solution is essentially unbounded at $m=n-1$. For $m>n-1$ it
+is continuous, yet $\log(e/r)^\gamma\Omega_u(r)\to\infty$ as
+$r\downarrow0$ for every $\gamma>\delta$. Rescaling realizes any
+prescribed positive moment bound.
+
+\subsection{Linearized super-potentials}\label{sec:super}
+Fix the metric and define, as in \cite[\S5.5]{TZ},
+\[
+ \mathcal P_h=\{v\in C^\infty(X,\R):\nu(v)=0,\ 1+L_hv\geq0\},
+ \qquad \mathcal F_f(v)=\int_X vf\,\dd\mu_h .
+\]
+The map $v\mapsto q_v=1+L_hv$ bijects these tests with smooth
+probability densities by the centered Poisson solve and interior
+regularity. Since $\mathcal F_f(v)=\int_X u q_v\,\dd\nu$, smooth
+averages give
+\[
+ \sup_v|\mathcal F_f(v)|=\|u\|_{L^\infty(\nu)},\qquad
+ \sup_{v,w}|\mathcal F_f(v)-\mathcal F_f(w)|
+          =\operatorname*{ess\,osc}_\nu u .
+\]
+The suprema may be infinite. Write $D_f$ for the modulus of
+$\mathcal F_f$ in the fixed $L^1(\nu)$ distance on $\mathcal P_h$.
+
+\begin{proposition}[Comparison of errors]\label{prop:super}
+For every $s>0$ one has
+\begin{equation}\label{eq:comparison}
+                E_f(s)\leq D_f(2s)\leq4E_f(s).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $w=R_s v$ we have $q_w=R_s q_v$ and
+$\|w-v\|_1=s\|q_w-1\|_1\leq2s$. Symmetry gives
+$\mathcal F_f(v)-\mathcal F_f(w)=\int z_s q_v\,\dd\nu$.
+Taking the supremum over smooth densities gives the lower bound.
+For the upper bound we may assume $E_f(s)<\infty$ and use
+\[
+ \mathcal F_f(v)=\int_X z_s q_v\,\dd\nu-s^{-1}\int_X z_s v\,\dd\nu .
+\]
+For tests at distance at most $2s$ each term changes by at most
+$2E_f(s)$, since each density has mass one.
+\end{proof}
+
+Thus continuity of a representative corresponds to uniform continuity
+of $\mathcal F_f$. H\"older exponents may change under this comparison.
+
+For $0<\gamma\leq1$, let
+\[
+ d_{h,\gamma}(v,w)=
+ \sup_{\substack{a\in C(X)\\ [a]_{C^\gamma}\leq1}}
+           \left|\int_X a\,L_h(v-w)\,\dd\nu\right|.
+\]
+The dual distance preserves the exponent and the optimal constant.
+Indeed, a $\gamma$-H\"older representative with seminorm $K$ gives
+a $K$-Lipschitz super-potential by the pairing identity. Conversely,
+the same bound recovers the representative. Thus
+
+\begin{equation}\label{eq:best}
+       [u]_{C^\gamma}=\operatorname{Lip}_{d_{h,\gamma}}(\mathcal F_f),
+\end{equation}
+where the left side is infinite if there is no $\gamma$-H\"older representative.
+
+For the converse, \code{LCMA.Probe.extend} constructs point values by
+\[
+ \widetilde u(x)=\inf_q\left\{
+       \int_X u q\,\dd\nu + K\int_X d(x,y)^\gamma q(y)\,\dd\nu(y)\right\},
+\]
+over smooth probability densities $q$. Here $K$ bounds the Lipschitz constant for $d_{h,\gamma}$. The triangle inequality for
+$d^\gamma$ gives the desired seminorm. Smooth averages identify $\widetilde u=u$ almost everywhere.
+The infimum over admissible $K$ gives \eqref{eq:best}, attained
+when finite by the unique continuous representative.
+
+\clearpage
+\section{External theorems and verification}\label{sec:boundary}
+
+\subsection{Inputs to the smooth flow}
+The predicates in Table~\ref{tab:inputs} are explicit
+hypotheses. On curves the second Schauder exponent replaces the
+higher-dimensional $W^{3,q}$ input.
+
+\begin{table}[htbp]
+\centering\small
+\caption{External inputs to Theorem~\ref{thm:pcf} by dimension and conclusion.}\label{tab:inputs}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Declaration} & \textbf{Use and specialization}\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Every positive dimension}}\\
+\code{RiemannianHeat} & Smooth heat evolution with the specified initial trace
+\cite{heat}.\\
+\code{Lunardi} & Whole-space Schauder at $1/4$, also $1/2$ on curves \cite{lunardi}.\\
+\code{YauEquation} & Positive-slope equations of Section~\ref{sec:ma} \cite[\S6, Lemma 2]{Yau}.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Complex dimension at least two}}\\
+\code{BallReference} & Volume and Poincar\'e comparisons on balls under
+a Ricci lower bound \cite{balls}.\\
+\code{LiYauReference} & Positive heat solutions at positive times,
+with Harnack parameter $2$ \cite{liyau}.\\
+\code{DemaillyC2} & Weighted $\bar\partial$ estimate with the inverse
+matrix in the dual norm \cite{dem}.\\
+\code{LiSchoen} & Local mean bounds on cylinders \cite{lis}.\\
+\code{NashSobolevAt} & Unit-volume background, entropy order $2n$ and
+gain $1+1/(2n)$ \cite{GSS}.\\
+\code{ChenHeReference} & Uniform $W^{3,q}$ estimate for attained smooth
+densities at $q=4n$ \cite{CH}.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Only for convergence, in addition to properness}}\\
+\code{DarvasPathBound} & A lower bound on path length after rescaling to
+unit top-power volume \cite{darvas}.\\
+\code{BermanMinimum} & Minimality of a smooth cscK metric \cite{BB}.\\
+\code{BermanUniqueness} & Uniqueness modulo the identity component in the
+same class \cite{BB}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The cscK comparisons use the original form. Only the path comparison
+uses its unit-volume multiple. For the penalties, \eqref{eq:ma} is used on $A\omega\pm\Ric(\omega)$.
+The independent contact identity also uses \cite{DNT}. The
+projection uses orbit geodesics \cite{mab}, length comparison
+\cite{chengeo} and the $p=2$ inequality of Darvas and Lu \cite{dl}.
+
+\subsection{Inputs to the elliptic estimates}\label{sec:ellinputs}
+The independent weak theory uses heat evolution and Schauder at
+$1/2$, adding \eqref{eq:ma} and the first five higher-dimensional
+rows when $n\geq2$. The flow uses its own projected solver at $1/4$
+for the smooth trace estimate.
+
+Power domination uses the mixed inequality \cite{Dinew}. The
+auxiliary problems in Section~\ref{sec:sources} use Ko{\l}odziej's
+existence and oscillation bounds \cite{Kol}. The logarithmic estimates
+use Li--Yau on curves and local pluripotential theory in dimension
+$n-1$ for $n\geq2$, including comparison, relative extremal measures
+and weighted decreasing convergence \cite{BT,Blocki,Klimek}.
+Super-potentials use smooth interior regularity \cite[Theorem 6.17]{GT}.
+
+\subsection{Library dependencies and verification}
+The formalized Ohsawa--Takegoshi theorem \cite{OT} supplies point
+extension by iteration along a flag of hyperplanes. The positive-slope
+solver \cite{AH} uses a different version of TauCeti. We apply it
+in \code{scripts/solver} via Section~\ref{sec:ma} and retain
+\code{YauEquation} as a hypothesis of the default build.
+
+Following \cite{AK}, we check the main statements independently.
+In the \href{https://github.com/tonytian9909-alt/pseudo-calabi-flow-lean}{companion repository},
+\code{sh scripts/verify.sh} uses Lean 4.37.1 to check the equations,
+the quantifiers of \eqref{eq:rate} and the use of LCMA in the
+existence proof. The elliptic library \code{LCMA} imports no
+flow equations. The audits allow only \code{propext},
+\code{Classical.choice} and \code{Quot.sound} as axioms.
+Matching hypotheses to the literature requires mathematical review.
+AI assistance was used in the Lean development and this article.
+
+\clearpage
+\begin{thebibliography}{99}
+\fontsize{9.4}{11.35}\selectfont\raggedright\setlength{\itemsep}{1.35pt}\setlength{\parskip}{0pt}
+\bibitem{CZ} X. Chen and K. Zheng.
+Pseudo-Calabi flow. \arxiv{1004.2663v3}.
+
+\bibitem{CT} J. Cheng and J. Tian.
+An improvement of regularity result for pseudo Calabi flow.
+\arxiv{2603.19405v1}.
+
+\bibitem{toric} J. Tian and K. Zheng.
+Pseudo-Calabi flow on toric variety. \arxiv{2610.34340v1}.
+
+\bibitem{CCX} X. Chen, J. Cheng and Y. Xu.
+Long-time existence of the pseudo-Calabi flow. \arxiv{2612.25792v2}.
+
+\bibitem{TZ} J. Tian and K. Zheng.
+Moduli of continuity for the linearized complex Monge--Amp\`ere
+equation on compact K\"ahler manifolds. \arxiv{2612.44063v1}.
+
+\bibitem{AK} S. Armstrong and J. Kempe.
+Formalization of De Giorgi--Nash--Moser theory in Lean.
+\arxiv{2604.05984}.
+
+\bibitem{AH} Almost Hermitian Monge--Amp\`ere in Lean.
+\href{https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fcbe2e3cb1556454cc6346fcf4466dfc6b2ba100}{Commit \texttt{fcbe2e3cb155}},
+\code{DiniEndpoint/ABAUXSolve.lean}.
+
+\bibitem{CY} Calabi--Yau in Lean.
+\href{https://github.com/wxkj99/calabi-yau/tree/91b1ddf000c7028bc42ae6102eba0e2042eb37ff}{Commit \texttt{91b1ddf000c7}},
+\code{Comparator/Challenge.lean}.
+
+\bibitem{OT} Ohsawa--Takegoshi extension in Lean.
+\href{https://github.com/callitanything/l2-extension-lean/tree/47deb42832d3d83cd31797814ad262438bfa878f}{Commit \texttt{47deb42832d3}},
+\code{KahlerExtension/OhsawaTakegoshi/Flag.lean}.
+
+\bibitem{BB} R. J. Berman and B. Berndtsson.
+Convexity of the K-energy on the space of K\"ahler metrics and
+uniqueness of extremal metrics. \arxiv{1405.0401v3}.
+
+\bibitem{BT} E. Bedford and B. A. Taylor.
+\href{https://www.math.stonybrook.edu/~ebedford/PapersForM655/BTNewCapacity.pdf}{A new capacity for plurisubharmonic functions}.
+\emph{Acta Math.} 149 (1982), 1--40.
+
+\bibitem{Blocki} Z. B{\l}ocki.
+\href{https://gamma.im.uj.edu.pl/~blocki/publ/ln/ln-vienna.pdf}{Minicourse on pluripotential theory}.
+University of Vienna, 2012.
+
+\bibitem{chengeo} X. Chen.
+The space of K\"ahler metrics. \arxiv{math/0007057}.
+
+\bibitem{CH} X. Chen and W. He.
+The complex Monge--Amp\`ere equation on compact K\"ahler manifolds.
+\arxiv{1004.0543}.
+
+\bibitem{darvas} T. Darvas.
+The Mabuchi geometry of finite energy classes. \arxiv{1409.2072v2}.
+
+\bibitem{dl} T. Darvas and C. H. Lu.
+Geodesic stability, the space of rays, and uniform convexity in Mabuchi
+geometry. \arxiv{1810.04661}.
+
+\bibitem{dem} J.-P. Demailly.
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/trieste.pdf}{Multiplier ideal sheaves and analytic methods in algebraic geometry},
+Corollary 5.3.
+
+\bibitem{DNT} E. Di Nezza and S. Trapani.
+\MAname{} measures on contact sets. \arxiv{1912.12720}.
+
+\bibitem{Dinew} S. Dinew. An inequality for mixed \MAname{} measures.
+\arxiv{0705.0974}.
+
+\bibitem{GT} D. Gilbarg and N. S. Trudinger.
+\href{https://doi.org/10.1007/978-3-642-61798-0}{\emph{Elliptic Partial Differential Equations of Second Order}}.
+Classics in Mathematics, Springer, 2001.
+
+\bibitem{heat} A. Grigor'yan.
+\href{https://www.math.uni-bielefeld.de/~grigor/anman1.pdf}{Analysis on Manifolds},
+Theorem 4.6 and equation (4.4).
+
+\bibitem{GSS} B. Guo, J. Song and J. Sturm.
+A short proof of the uniform Sobolev inequality on K\"ahler spaces.
+\arxiv{2612.34995v1}.
+
+\bibitem{balls} A. Hassannezhad, G. Kokarev and I. Polterovich.
+\href{https://doi.org/10.4171/JST/143}{Eigenvalue inequalities on Riemannian manifolds with a lower Ricci curvature bound}.
+\emph{J. Spectr. Theory} 6 (2016), 807--835.
+
+\bibitem{Klimek} M. Klimek.
+\emph{Pluripotential Theory}. Oxford University Press, 1991, \S4.5.
+
+\bibitem{Kol} S. Ko{\l}odziej.
+\href{https://doi.org/10.1007/BF02392879}{The complex \MAname{} equation}.
+\emph{Acta Math.} 180 (1998), 69--117.
+
+\bibitem{lis} P. Li and R. Schoen.
+$L^p$ and mean value properties of subharmonic functions on Riemannian
+manifolds. \emph{Acta Math.} 153 (1984), 279--301.
+
+\bibitem{liyau} P. Li and S.-T. Yau.
+On the parabolic kernel of the Schr\"odinger operator.
+\emph{Acta Math.} 156 (1986), 153--201.
+
+\bibitem{lunardi} A. Lunardi.
+\emph{Analytic Semigroups and Optimal Regularity in Parabolic Problems}.
+\href{https://doi.org/10.1007/978-3-0348-0557-5_6}{Chapter 5}, Theorem 5.1.4(iv).
+
+\bibitem{mab} T. Mabuchi.
+\href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/7518/ojm24_02_01.pdf}{Some symplectic geometry on compact K\"ahler manifolds (I)}.
+\emph{Osaka J. Math.} 24 (1987), 227--252.
+
+\bibitem{Yau} S.-T. Yau.
+\href{https://doi.org/10.1002/cpa.3160310304}{On the Ricci curvature of a compact K\"ahler manifold and the complex Monge--Amp\`ere equation, I}.
+\emph{Comm. Pure Appl. Math.} 31 (1978), 339--411.
+\end{thebibliography}
+\end{document}

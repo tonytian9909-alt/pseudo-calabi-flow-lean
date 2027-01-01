@@ -1,0 +1,4 @@
+# Keep the byte-level release manifest valid across Git clients.
+* text=auto eol=lf
+*.pdf binary
+*.gz binary

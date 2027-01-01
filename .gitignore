@@ -1,10 +1,18 @@
 /.lake/
 .DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
 
-# Keep local papers and their sources outside the Lean release.
+# Keep the accompanying manuscript, without importing reference papers.
 *.pdf
 *.tex
 *.bib
 *.zip
 *.tar.gz
-*.synctex.gz
+!/paper/main.tex
+!/paper/Formalization-of-Pseudo-Calabi-Flow-in-Lean.pdf
+!/paper/PCF-arXiv-source.tar.gz

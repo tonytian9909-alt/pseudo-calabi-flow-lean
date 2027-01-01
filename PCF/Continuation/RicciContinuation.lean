@@ -6,7 +6,7 @@ public import PCF.C0Estimate.CoverMomentEvolution
 import Kahler.CoverJacobianBound
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-! # Continuation under a curvature bound
+/-! # Continuation of a flow under a curvature bound
 
 Chen–Zheng, §6. The trace estimate and the time integration below do not
 use a pressure modulus. The extension step uses the LCMA resolvent and the

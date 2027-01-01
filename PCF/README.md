@@ -44,3 +44,19 @@ $$
 ## 四、到 cscK 轨道的投影
 
 [独立入口](Projection.lean)给出最近势、连续性、空间界、自同构界以及重心化后的低能量估计。[详细证明](Stability/Projection/README.md)区分投影的唯一性与提升的选择。此分支与上面的固定坐标稳定性共用正时间估计。
+
+## 初值正则性、密度矩和接触集
+
+下列结果可以单独导入 `PCF.Applications`。所有附加文献输入按结论分开，光滑解的延拓无需接触集等式。
+
+| 输入与结论 | Lean 入口 |
+| --- | --- |
+| 对每个实数 $p>1$ 给出有限时间的密度矩估计，系数 $A$ 在选 $p$ 之前固定 | [manifold_volume_form](C0Estimate/ManifoldMoments.lean) |
+| 在 properness 下，移动时间窗上的所有 $p>1$ 共用一列自同构，每阶矩的界允许依赖 $p$ | [manifold_window_moments](C0Estimate/ManifoldMoments.lean) |
+| 两种符号的障碍在接触集上的精确测度等式 (6.20)，单独使用接触限制定理 | [ContactEstimates.contact_eq](C0Estimate/ContactCorollary.lean) |
+| 普通 $C^{2,\alpha}$ 标量初值、初时右导数、指数规范的压力和同一条流的收敛 | [manifold_classical_flow](ShortTime/ClassicalInitialEquation.lean) |
+| 短时光滑依赖与 cscK 附近的稳定性 | [manifold_classical_short_time 和 manifold_classical_stability](ShortTime/ManifoldClassicalInitial.lean) |
+
+初值满足 $0<\alpha<1$ 且扰动后的形式正定。先取任意 $0<\beta<\alpha$，再选 $q>2n$ 使 $\beta<1-2n/q$。初值按普通 $C^{2,\alpha}$ 范数度量，轨道在小 Hölder 空间 $h^{2,\beta}$ 中连续。局部例子 $f''(x)=|x|^\alpha$ [说明同指数嵌入的障碍](../Kahler/HolderSpaces/ClassicalHolderEndpoint.lean)。这个例子只排除该嵌入方法，不能据此断言同指数的所有解概念都不成立。
+
+静态流形结果可单独导入 `PCF.StaticEstimates`。[开头的弱解估计](StaticEstimates/StaticLCMA.lean)和[线性化超势入口](StaticEstimates/ManifoldSuperPotential.lean)共用投影 Poisson 求解器。

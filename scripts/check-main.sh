@@ -14,6 +14,9 @@ lake --wfail build LCMA PCF PCF.Projection
 lake env lean -DwarningAsError=true scripts/CheckLCMA.lean
 lake env lean -DwarningAsError=true scripts/CheckContinuation.lean
 lake env lean -DwarningAsError=true scripts/CheckPaper.lean
+lake env lean -DwarningAsError=true scripts/CheckPCFStatement.lean
+lake env lean -DwarningAsError=true scripts/CheckEllipticStatement.lean
+lake env lean -DwarningAsError=true scripts/CheckApplications.lean
 lake env lean -DwarningAsError=true scripts/CheckProjection.lean
 lake env lean -DwarningAsError=true scripts/MainAudit.lean
 if ! report=$(lake env lean -DwarningAsError=true scripts/MainStatements.lean); then
@@ -23,8 +26,11 @@ fi
 echo "Public theorem and literature statements checked."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 if [ "$#" -eq 1 ]; then
-  lake env leanchecker --fresh -v PCF.Main
+  lake env leanchecker --fresh -v PCF
   lake env leanchecker --fresh -v PCF.Projection
+  lake env leanchecker --fresh -v LCMA
 else
-  lake env leanchecker -v PCF.Main PCF.Projection
+  lake env leanchecker -v PCF.Main PCF.Projection PCF.Applications PCF.StaticEstimates \
+    PCF.ShortTime.ClassicalInitialEquation PCF.StaticEstimates.ManifoldSuperPotential \
+    PCF.StaticEstimates.ManifoldSources LCMA Kahler.SmoothMeasureOrder
 fi

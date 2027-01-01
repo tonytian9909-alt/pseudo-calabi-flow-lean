@@ -169,7 +169,8 @@ end Stable
 variable [CompleteSpace E] [CompleteSpace F]
 
 /-- The projected action and regularity of the conjugated coefficients
-remain to be supplied for the prescribed changes of variables. -/
+for each chart translation. `CoverChart.canonicalCoefficients` constructs
+these data for the flow. -/
 def ChartCoefficients : Prop :=
   ∀ i y (hy : y ∈ (a.e i).source),
     Nonempty (Stable.Coefficients c (chartTranslation (a.e i) y hy))

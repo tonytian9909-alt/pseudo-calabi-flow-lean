@@ -1,6 +1,22 @@
 # Pseudo-Calabi flow in Lean 4
 
-紧 Kähler 流形上的 pseudo-Calabi flow 从同一 Kähler 类的光滑初始度量出发，能否一直演化下去？若 Mabuchi 能量模自同构群 proper，这条流是否指数收敛到常标量曲率 Kähler 度量？
+On a compact connected Kähler manifold of positive complex dimension, the pseudo-Calabi flow from a smooth metric in the given class exists for all time. Under properness of the Mabuchi energy modulo automorphisms and the stated comparison theorems, the same flow converges exponentially to a cscK metric in the original coordinates. Lean checks these conclusions **conditional on the explicit literature hypotheses** in the [theorem statement and references](PCF/Release.md).
+
+[Read the paper](paper/Formalization-of-Pseudo-Calabi-Flow-in-Lean.pdf) · [LaTeX](paper/main.tex) · [arXiv source](paper/PCF-arXiv-source.tar.gz) · [Flow proof](PCF/README.md) · [Independent LCMA library](LCMA/README.md)
+
+## Verify the project
+
+With [elan](https://github.com/leanprover/elan), Git and a POSIX shell installed, run this from the repository root.
+
+```sh
+sh scripts/verify.sh
+```
+
+The first run needs network access and disk space for Lean and the locked dependencies. The script checks file hashes, builds the libraries with warnings as errors, checks the statements and proof dependencies, audits axioms, and replays selected modules. For a full replay of the three entry points and all their imports from an empty kernel, use `sh scripts/verify.sh --fresh`. This takes considerably more time and memory. To build just the elliptic theory, use `lake --wfail build LCMA`.
+
+The [expanded statement](scripts/CheckPCFStatement.lean) checks the metric equation, the unique normalized pressure and the quantifiers of the rate. A single $\delta>0$ works for every derivative order $k$, with a separate $C_k$ for each order. The [audit](scripts/MainAudit.lean) checks that the existence proof uses the [LCMA trace estimate](LCMA/Trace.lean) and does not use properness. The [optional solver build](scripts/solver/README.md) discharges the positive-slope Monge–Ampère input in a separate dependency environment.
+
+## 主定理
 
 [主定理](PCF/Flow/ManifoldTheorems.lean)把两个结论写在同一个 Lean 命题里。先构造唯一的全时光滑度量流，再对**同一条流**加入收敛条件。两部分都使用[显式列出的外部定理](PCF/Release.md)，其中 properness 只用于收敛。
 
@@ -42,30 +58,32 @@ flowchart TD
 
 ## 投影与稳定性
 
-[轨道投影](PCF/Projection.lean)是独立入口。在给定 cscK 背景上，它选取唯一的最近势，再选取实现它的自同构。参见[投影证明与三项测地线外引](PCF/Stability/Projection/README.md)。主定理采用固定坐标下的稳定性，未引入这三项假设。两个入口均由下方命令构建和审计。
+[轨道投影](PCF/Projection.lean)是独立入口。在给定 cscK 背景上，它选取唯一的最近势，再选取实现它的自同构。参见[投影证明与三项测地线外引](PCF/Stability/Projection/README.md)。主定理采用固定坐标下的稳定性，未引入这三项假设。下方命令还检查[普通 Hölder 初值、体积矩和接触集](PCF/README.md#初值正则性密度矩和接触集)与[独立静态估计](PCF/StaticEstimates.lean)。
 
 ## 检查定理
 
 ```lean
 import PCF.Main
 import PCF.Projection
+import PCF.Applications
+import PCF.StaticEstimates
 
 #check PCF.Flow.manifold_global_and_limit
 #check PCF.Flow.manifold_curve_global_and_limit
 #check PCF.Flow.manifold_higher_global_and_limit
 #check PCF.Flow.manifold_curve_of_volume
 #check PCF.Flow.manifold_higher_of_volume
+#check PCF.Flow.manifold_classical_flow
+#check PCF.Flow.manifold_volume_form
+#check PCF.Flow.manifold_window_moments
+#check PCF.Flow.manifold_lcma_sources
+#check PCF.Flow.manifold_lcma_superpotential
 #check PCF.Flow.manifoldProjection
 #check PCF.Flow.manifold_projection_retraction
 #check PCF.Flow.manifold_projection_window
 #print axioms PCF.Flow.manifold_global_and_limit
 ```
 
-在仓库根目录运行以下命令。首次使用需要安装 [Lean 工具链管理器 elan](https://github.com/leanprover/elan)。Lake 会根据锁文件下载依赖。
-
-```sh
-lake exe cache get
-sh scripts/check-main.sh
-```
+首次安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录运行 `sh scripts/verify.sh`。脚本先校验发布文件，再获取所需缓存并运行 Lean。修改源码后，可以运行 `sh scripts/check-main.sh` 跳过文件校验。使用 `--fresh` 可从空内核环境重放 PCF、投影及 LCMA 和它们的全部依赖。
 
 [主线审计](scripts/MainAudit.lean)检查定理参数顺序、证明依赖和允许的公理。[范围与外部前提](PCF/Release.md)列出不同维数所需的分析结果及其来源。

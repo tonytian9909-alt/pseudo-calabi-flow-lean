@@ -128,6 +128,21 @@ run_cmd do
   for n in #[`PCF.Flow.GlobalReferences.global, `PCF.Flow.NormalizedChart.global,
       `PCF.Flow.GlobalReferences.potentialEstimate, `PCF.Flow.CoverModel.Analysis.long_time] do
     unless existence.contains n do throwError "Missing existence step {n}"
+  -- Follow the uniform restart back to the local construction, then
+  -- check that the maximal solution is built from this short-time theory.
+  for n in #[`PCF.ParabolicTheory.Operator.Chart.short_time, `PCF.ParabolicTheory.Operator.Ready.uniform,
+      `PCF.Flow.ParabolicTheory.Realization.uniform, `PCF.Flow.CriterionInputs.localInputs,
+      `PCF.Flow.CompactInputs.shortTime, `PCF.Flow.LocalInputs.localTheory] do
+    unless existence.contains n do throwError "Missing local existence step {n}"
+  -- The finite-time bound and the pressure estimate meet at the
+  -- continuation criterion. They do not require any asymptotic data.
+  for n in #[`PCF.Flow.Model.InCharts.waiting, `PCF.Flow.Estimates.finite_moment,
+      `PCF.Flow.Estimates.finite_density, `LCMA.CoverEstimates.of_smooth,
+      `LCMA.scaleResolvent_of_tested, `LCMA.UniformResolvent.traceEstimate,
+      `PCF.Flow.Pressure.modulus, `PCF.ContinuationEstimates.GradientEstimates.gradient,
+      `PCF.ContinuationEstimates.Analysis.c2_of_gradient, `PCF.ContinuationEstimates.criterion,
+      `PCF.Flow.CriterionInputs.extend, `PCF.Flow.long_time_of_density] do
+    unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
   for n in #[`PCF.Flow.GlobalReferences.limit, `PCF.Flow.LimitReferences, `PCF.Flow.FormLimitReferences,
       `PCF.Flow.NormalizedChart.original_convergence, `PCF.Flow.NormalizedChart.ProperEnergy,
       `Kahler.ComplexCover.Form.ProperModulo, `Kahler.ComplexCover.Form.BermanMinimum.inClass,
@@ -152,17 +167,19 @@ run_cmd do
       (`Kahler.choose_mul_integral_bernsteinFactor, `Complex.betaIntegral_eq_Gamma_mul_div)] do
     unless (proofs env adapter).contains result do
       throwError "{adapter} no longer uses {result}"
-  -- Check the analytic interfaces actually used by the existence proof.
-  for n in #[`PCF.Flow.Estimates.finite_density, `PCF.Flow.Pressure.modulus,
-      `LCMA.UniformResolvent.traceEstimate, `LCMA.CoverEstimates.of_smooth,
-      `PCF.ContinuationEstimates.GradientEstimates.gradient,
-      `PCF.ContinuationEstimates.Analysis.c2_of_gradient,
-      `PCF.ContinuationEstimates.criterion, `PCF.Flow.CriterionInputs.extend,
-      `PCF.Flow.long_time_of_density] do
-    unless existence.contains n do throwError "Missing estimate in the existence proof {n}"
   let equation := proofs env `PCF.Flow.TangentFlow.curvatureAt
   for n in #[`PCF.Flow.ScalarFlowAt.iff_pressure, `PCF.Flow.ScalarFlowAt.iff_curvature] do
     unless equation.contains n do throwError "Missing velocity identity {n}"
+  -- Inspect the convergence branch itself. A high-order estimate used
+  -- only in a separate application would not suffice here.
+  let convergence := proofs env `PCF.Flow.GlobalReferences.limit
+  for n in #[`PCF.Flow.CoverModel.Analysis.restart_smoothing,
+      `PCF.Flow.CoverModel.Analysis.higher_by_restart, `PCF.Flow.CoverModel.HigherData.higher,
+      `PCF.Flow.CompactInputs.global_and_convergence_of_stability,
+      `PCF.Flow.Gauge.late_density, `PCF.Flow.ParabolicTheory.StrongInputs.regular_windows,
+      `PCF.Flow.ParabolicTheory.Limits.cluster, `PCF.Flow.ParabolicTheory.Reference.tail,
+      `PCF.Flow.ParabolicTheory.StrongInputs.positive, `PCF.Flow.CscKLimit.with_initial] do
+    unless convergence.contains n do throwError "Missing convergence step {n}"
   let main := proofs env `PCF.Flow.manifold_global_and_limit
   for n in #[`PCF.Flow.global_metric, `PCF.Flow.GlobalReferences.limit,
       `PCF.Flow.UniqueMetricFlow.tangentFlow, `PCF.Flow.TangentFlow.limit,

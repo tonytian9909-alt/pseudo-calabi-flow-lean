@@ -3,8 +3,9 @@ module
 public import PCF.Equation.Charts.CoverSpaces
 public import PCF.Continuation.PotentialEstimate
 public import LCMA.Inverse
-public import LCMA
+public import LCMA.SmoothFamily
 public import Kahler.PoissonGauge
+import LCMA.PoissonSmoothing
 import Kahler.Energy.CoverAubinCocycleSegment
 import Kahler.CoverShift
 import Mathlib.Tactic.NormNum

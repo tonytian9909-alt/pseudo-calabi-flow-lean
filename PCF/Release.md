@@ -53,7 +53,7 @@ $$
 | 两种维数 | [YauEquation](../Kahler/MongeAmpere/PositiveSlopeEquation.lean) · [Yau §6 引理 2](https://doi.org/10.1002/cpa.3160310304) | 两个带符号背景上的罚方程，高维还使用辅助方程 |
 | $n\ge2$ | [BallReference](../Kahler/RiemannianBalls.lean) · [HKP 命题 2.2 的证明与 (2.4)](https://ems.press/content/serial-article-files/33588#page=15) | Ricci 下界下的两条球估计 |
 | $n\ge2$ | [LiYauReference](../Kahler/Heat/RiemannianHarnack.lean) · [Li–Yau 2.3](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6384-11511_2006_Article_BF02399203.pdf#page=17) | 无边界情形，对正时间的正热解取 $\alpha=2$ |
-| $n\ge2$ | [DemaillyC2](../Kahler/Dbar/WeightedDbarVolume.lean) · [Demailly 5.3](https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/pdf/trieste.pdf) | 带矩阵权的 $\bar\partial$，体积取 $\omega^n/n!$ |
+| $n\ge2$ | [DemaillyC2](../Kahler/Dbar/WeightedDbarVolume.lean) · [Demailly 5.3](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/trieste.pdf#page=33) | 带矩阵权的 $\bar\partial$，体积取 $\omega^n/n!$ |
 | $n\ge2$ | [LiSchoen](../Kahler/Heat/CylinderMean.lean) · [Li–Schoen 1.1、2.1](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6362-11511_2006_Article_BF02392380.pdf#page=4) | 闭柱上的局部均值估计 |
 | $n\ge2$ | [NashSobolevAt](../Kahler/Sobolev/EntropySobolevReference.lean) · [Guo–Song–Sturm 1.1](https://arxiv.org/pdf/2612.34995v1#page=2) | 单位背景，熵阶数 $2n$，增益 $1+1/(2n)$。阈值先于常数 |
 | $n\ge2$ | [ChenHeReference](../Kahler/MongeAmpere/W3Reference.lean) · [陈–何 (4.2) 及上一行](https://arxiv.org/pdf/1004.0543#page=14) | 可解光滑密度，$q=4n$。固定背景和上界后先取常数，再取时间切片 |
@@ -69,7 +69,7 @@ $$
 - [压力近似、梯度估计和延拓判据](https://arxiv.org/abs/2603.19405v1)
 - [线性化复 Monge–Ampère 估计及长时间存在和收敛的陈述](https://arxiv.org/abs/2612.44063v1)
 
-光滑主定理的适用范围限于上面给出的解类。一般弱解以及低正则性初值下的全部稳定性结论不在本版范围内。
+光滑主定理的适用范围限于上面给出的解类。[普通 Hölder 初值](ShortTime/ClassicalInitialEquation.lean)与[稳定性](ShortTime/ManifoldClassicalInitial.lean)有独立入口，轨道使用严格较低的指数。一般弱流的唯一性不在本版范围内。
 
 ## 复核方法
 
